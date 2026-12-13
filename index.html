@@ -821,6 +821,62 @@
             <pre id="xpost-output" class="flex-1 whitespace-pre-wrap text-xs leading-relaxed text-[#D8DEE9] p-4 bg-[#0B1422] border border-[#1E3354] font-sans"></pre>
           </div>
         </div>
+
+        <!-- Gemini用 共有ビジュアルスタイル -->
+        <div id="gemini-style" class="mt-8 p-7 sm:p-8 stitched-box bg-[#101D30]/90">
+          <p class="text-[10px] font-mono-tech tracking-[0.28em] text-[#F5A638] uppercase mb-2">GEMINI SHARED STYLE — 任意</p>
+          <h3 class="text-xl md:text-2xl text-[#F4EFE6] mb-3"><span class="inline-block">Gemini用</span> <span class="inline-block">共有ビジュアルスタイル</span></h3>
+          <p class="text-xs sm:text-sm text-[#D8DEE9] leading-relaxed max-w-3xl">
+            手仕事の舞台セットと、冬の夜の灯り。このサーカスの空気を、Geminiで再現しやすくする共有スタイルです。使わなくても参加できます。
+          </p>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-6">
+            <div>
+              <h4 class="text-sm text-[#F4EFE6] mb-3">使い方</h4>
+              <ol class="list-decimal pl-5 space-y-2 text-xs text-[#D8DEE9] leading-relaxed">
+                <li>「スタイルを追加する」から共有リンクを開く（ログインを求められることがあります）</li>
+                <li>「ライブラリに追加」（Add to Library）を押す</li>
+                <li>OCの画像を添付し、下の文を送る</li>
+              </ol>
+              <a href="https://gemini.google.com/shared-style/90a121b6-350f-4225-bb8c-b262a330efbd.hzx6siY58k_pCpJYCo8deg" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-4 px-4 py-2.5 text-xs bg-[#F5A638] text-[#0B1422] hover:bg-[#F4EFE6] transition-colors">
+                <i data-lucide="external-link" class="w-4 h-4"></i><span>スタイルを追加する</span>
+              </a>
+            </div>
+            <div class="flex flex-col">
+              <div class="flex items-center justify-between gap-3 mb-3">
+                <h4 class="text-sm text-[#F4EFE6]">使う文</h4>
+                <button id="copy-style-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[11px] font-mono-tech tracking-wider bg-[#F4EFE6] text-[#0B1422] hover:bg-[#F5A638] transition-colors">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i><span>コピー</span>
+                </button>
+              </div>
+              <pre id="style-prompt" class="whitespace-pre-wrap break-words text-xs leading-relaxed text-[#D8DEE9] p-4 bg-[#0B1422] border border-[#1E3354] font-sans">@cirque_des_clochettes 添付したキャラクターを、冬の夜の移動サーカスの広場に立たせてください。絵柄、髪型、目の色、服、持ち物は変えないでください。横長16:9。</pre>
+              <ul class="mt-4 space-y-1.5 text-[11px] text-[#9BA6B8] leading-relaxed">
+                <li>・18歳以上で、Geminiへのログインと履歴の保存オンが必要です</li>
+                <li>・仕事・学校のアカウントでは使えない場合があります</li>
+                <li>・キャラクターを人形風にする指定は入っていません</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-6 stitched-divider">
+            <h4 class="text-sm text-[#F4EFE6] mb-1">作例</h4>
+            <p class="text-[11px] text-[#9BA6B8] mb-4">1枚目が元の画像、2枚目が共有スタイルで生成した例です。2人は元から人形のキャラクターです。</p>
+            <div class="grid grid-cols-1 md:grid-cols-[3fr_4fr] gap-4 items-start">
+              <figure class="m-0 min-w-0">
+                <button type="button" data-open-style-sample="0" aria-label="元の画像を拡大表示" class="block w-full overflow-hidden border border-[#2A4369] hover:border-[#F5A638] transition-colors focus:outline-none">
+                  <img src="images/style_sample_source.jpg" alt="白いうさぎ耳の子と、青い髪の子の人形" loading="lazy" decoding="async" class="block w-full h-auto" />
+                </button>
+                <figcaption class="text-[11px] text-[#9BA6B8] mt-2">元の画像</figcaption>
+              </figure>
+              <figure class="m-0 min-w-0">
+                <button type="button" data-open-style-sample="1" aria-label="生成例を拡大表示" class="block w-full overflow-hidden border border-[#2A4369] hover:border-[#F5A638] transition-colors focus:outline-none">
+                  <img src="images/style_sample_result.jpg" alt="雪の降るサーカス広場に立つ2人と、シルクハットの団長" loading="lazy" decoding="async" class="block w-full h-auto" />
+                </button>
+                <figcaption class="text-[11px] text-[#9BA6B8] mt-2">生成例</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -2492,6 +2548,17 @@ ${ocLine}${memoLine}
       // Copy buttons
       document.getElementById('copy-muse-btn').addEventListener('click', () => {
         copyToClipboard(document.getElementById('muse-output').textContent, 'プロンプトをコピーしました');
+      });
+
+      document.getElementById('copy-style-btn').addEventListener('click', () => {
+        copyToClipboard(document.getElementById('style-prompt').textContent, '共有スタイル用の文をコピーしました');
+      });
+      const styleSamples = [
+        { src: 'images/style_sample_source.jpg', title: '元の画像', code: 'STYLE SAMPLE', filename: 'cirque_style_sample_source.jpg' },
+        { src: 'images/style_sample_result.jpg', title: '共有スタイルの生成例', code: 'STYLE SAMPLE', filename: 'cirque_style_sample_result.jpg' },
+      ];
+      document.querySelectorAll('[data-open-style-sample]').forEach((btn) => {
+        btn.addEventListener('click', () => openLightbox(styleSamples, Number(btn.dataset.openStyleSample)));
       });
 
       document.getElementById('copy-xpost-btn').addEventListener('click', () => {
