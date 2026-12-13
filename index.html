@@ -4,6 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cirque des Clochettes — 移動サーカス《シルク・デ・クロシェット》</title>
+  <meta name="description" content="12月の新月の夜、音もなく現れる小さな移動サーカス《シルク・デ・クロシェット》。配布背景・三面図・生成プロンプトを使って、あなたのOC（うちの子）と夜の散策記録を楽しめるX参加型企画サイト。" />
+  <meta name="theme-color" content="#10213A" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%2310213A'/><path d='M36 14a18 18 0 1 0 11 32.3A14.5 14.5 0 1 1 36 14z' fill='%23F4EFE6'/><path d='M45 16l1.3 4.2L50.5 21.5l-4.2 1.3L45 27l-1.3-4.2-4.2-1.3 4.2-1.3z' fill='%23F5A638'/></svg>" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Cirque des Clochettes" />
+  <meta property="og:title" content="Cirque des Clochettes — 移動サーカス《シルク・デ・クロシェット》" />
+  <meta property="og:description" content="12月の新月の夜に現れる手仕事の移動サーカス。配布背景・三面図・生成プロンプトでOCの夜の散策記録を楽しめるX参加型企画（#シルクデクロシェット散策）。" />
+  <meta property="og:image" content="images/top_circus_bg.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cirque des Clochettes — 移動サーカス《シルク・デ・クロシェット》" />
+  <meta name="twitter:description" content="配布背景・三面図・生成プロンプトでOCの夜の散策記録を楽しめるX参加型企画（#シルクデクロシェット散策）。" />
+  <meta name="twitter:image" content="images/top_circus_bg.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Shippori+Mincho:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
@@ -293,6 +305,18 @@
         opacity: 0.45;
       }
     }
+    @keyframes bgmBar {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .bgm-eq-bar {
+      transform-origin: bottom center;
+      transform: scaleY(0.35);
+      transition: transform 0.25s ease;
+    }
+    .is-playing .bgm-eq-bar-1 { animation: bgmBar 0.9s ease-in-out infinite; }
+    .is-playing .bgm-eq-bar-2 { animation: bgmBar 0.75s ease-in-out 0.2s infinite; }
+    .is-playing .bgm-eq-bar-3 { animation: bgmBar 1.05s ease-in-out 0.4s infinite; }
   </style>
 </head>
 <body class="riso-grain antialiased selection:bg-[#F5A638] selection:text-[#0B1422]">
@@ -307,6 +331,8 @@
         <img
           src="images/top_circus_bg.jpg"
           alt=""
+          fetchpriority="high"
+          decoding="async"
           class="w-full h-full object-cover object-center opacity-90"
         />
       </div>
@@ -317,7 +343,7 @@
     <!-- AREAS Overview / Bird's-Eye Circus Map Backdrop -->
     <div id="bg-areas-intro" class="bg-slide">
       <img
-        src="images/areas_overview_map.jpg"
+        src="images/areas_overview_map.jpg" loading="lazy" decoding="async"
         alt=""
         class="w-full h-full object-cover object-center opacity-95"
       />
@@ -341,21 +367,91 @@
       </span>
     </button>
 
-    <nav aria-label="セクションナビゲーション" class="flex items-center gap-4 sm:gap-6 md:gap-8 overflow-x-auto no-scrollbar">
-      <button type="button" data-nav="overview" data-scroll-to="overview" class="nav-btn text-[10px] font-mono-tech tracking-[0.22em] uppercase text-[#F4EFE6] transition-colors whitespace-nowrap">
-        TOP
+    <div class="flex items-center gap-3 sm:gap-5 md:gap-7 shrink-0">
+      <!-- Desktop / Tablet Horizontal Navigation (5 Items) -->
+      <nav aria-label="セクションナビゲーション" class="hidden md:flex items-center gap-6 lg:gap-8">
+        <button type="button" data-nav="overview" data-scroll-to="overview" class="nav-btn text-[10px] font-mono-tech tracking-[0.22em] uppercase text-[#F4EFE6] transition-colors whitespace-nowrap">
+          TOP
+        </button>
+        <button type="button" data-nav="areas" data-scroll-to="areas-intro" class="nav-btn text-[10px] font-mono-tech tracking-[0.22em] uppercase text-[#8F9BB0] hover:text-[#F4EFE6] transition-colors whitespace-nowrap">
+          AREAS
+        </button>
+        <button type="button" data-nav="prompt" data-scroll-to="prompt" class="nav-btn text-[10px] font-mono-tech tracking-[0.22em] uppercase text-[#8F9BB0] hover:text-[#F4EFE6] transition-colors whitespace-nowrap">
+          PROMPT
+        </button>
+        <button type="button" data-nav="materials" data-scroll-to="materials" class="nav-btn text-[10px] font-mono-tech tracking-[0.22em] uppercase text-[#8F9BB0] hover:text-[#F4EFE6] transition-colors whitespace-nowrap">
+          ASSETS
+        </button>
+        <button type="button" data-nav="host" data-scroll-to="host" class="nav-btn text-[10px] font-mono-tech tracking-[0.22em] uppercase text-[#8F9BB0] hover:text-[#F4EFE6] transition-colors whitespace-nowrap">
+          CHARACTER
+        </button>
+      </nav>
+
+      <!-- Ultra-Minimal Icon-Only BGM Toggle -->
+      <button
+        id="bgm-toggle-btn"
+        type="button"
+        aria-pressed="false"
+        aria-label="BGMを再生"
+        title="BGM"
+        class="w-7 h-7 inline-flex items-center justify-center text-[#8F9BB0] hover:text-[#F4EFE6] transition-colors focus:outline-none shrink-0"
+      >
+        <span class="inline-flex items-end gap-[2.5px] h-3" aria-hidden="true">
+          <span class="bgm-eq-bar bgm-eq-bar-1 block w-[1.5px] h-full bg-current"></span>
+          <span class="bgm-eq-bar bgm-eq-bar-2 block w-[1.5px] h-full bg-current"></span>
+          <span class="bgm-eq-bar bgm-eq-bar-3 block w-[1.5px] h-full bg-current"></span>
+        </span>
       </button>
-      <button type="button" data-nav="areas" data-scroll-to="areas-intro" class="nav-btn text-[10px] font-mono-tech tracking-[0.22em] uppercase text-[#8F9BB0] hover:text-[#F4EFE6] transition-colors whitespace-nowrap">
-        AREAS
+
+      <!-- Mobile Minimal Menu Toggle Button -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="メニューを開く"
+        class="md:hidden w-9 h-9 inline-flex flex-col items-center justify-center gap-1.5 text-[#F4EFE6] hover:text-[#F5A638] transition-colors focus:outline-none shrink-0"
+      >
+        <span id="mobile-menu-line-1" class="block w-5 h-px bg-current transition-transform duration-300 origin-center"></span>
+        <span id="mobile-menu-line-2" class="block w-5 h-px bg-current transition-transform duration-300 origin-center"></span>
       </button>
-      <button type="button" data-nav="prompt" data-scroll-to="prompt" class="nav-btn text-[10px] font-mono-tech tracking-[0.22em] uppercase text-[#8F9BB0] hover:text-[#F4EFE6] transition-colors whitespace-nowrap">
-        PROMPT
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Overlay Drawer -->
+  <div
+    id="mobile-nav-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="モバイルメニュー"
+    class="fixed inset-0 z-40 hidden md:hidden bg-[#0B1422]/94 backdrop-blur-md pt-24 px-6 pb-10 flex-col justify-between"
+  >
+    <nav aria-label="モバイルセクションナビゲーション" class="flex flex-col border-t border-[#1E3354]">
+      <button type="button" data-nav="overview" data-scroll-to="overview" data-close-mobile-nav class="mobile-nav-btn flex items-baseline justify-between py-4 border-b border-[#1E3354]/80 text-left transition-colors">
+        <span class="mobile-nav-label text-xs font-mono-tech tracking-[0.24em] uppercase text-[#F5A638]">TOP</span>
+        <span class="text-[11px] text-[#8F9BB0]">はじめに・遊び方</span>
       </button>
-      <button type="button" data-nav="materials" data-scroll-to="materials" class="nav-btn text-[10px] font-mono-tech tracking-[0.22em] uppercase text-[#8F9BB0] hover:text-[#F4EFE6] transition-colors whitespace-nowrap">
-        ASSETS
+      <button type="button" data-nav="areas" data-scroll-to="areas-intro" data-close-mobile-nav class="mobile-nav-btn flex items-baseline justify-between py-4 border-b border-[#1E3354]/80 text-left transition-colors">
+        <span class="mobile-nav-label text-xs font-mono-tech tracking-[0.24em] uppercase text-[#F4EFE6]">AREAS</span>
+        <span class="text-[11px] text-[#8F9BB0]">サーカス会場案内（全6エリア）</span>
+      </button>
+      <button type="button" data-nav="prompt" data-scroll-to="prompt" data-close-mobile-nav class="mobile-nav-btn flex items-baseline justify-between py-4 border-b border-[#1E3354]/80 text-left transition-colors">
+        <span class="mobile-nav-label text-xs font-mono-tech tracking-[0.24em] uppercase text-[#F4EFE6]">PROMPT</span>
+        <span class="text-[11px] text-[#8F9BB0]">生成プロンプト・X投稿文</span>
+      </button>
+      <button type="button" data-nav="materials" data-scroll-to="materials" data-close-mobile-nav class="mobile-nav-btn flex items-baseline justify-between py-4 border-b border-[#1E3354]/80 text-left transition-colors">
+        <span class="mobile-nav-label text-xs font-mono-tech tracking-[0.24em] uppercase text-[#F4EFE6]">ASSETS</span>
+        <span class="text-[11px] text-[#8F9BB0]">設定資料・素材アーカイブ</span>
+      </button>
+      <button type="button" data-nav="host" data-scroll-to="host" data-close-mobile-nav class="mobile-nav-btn flex items-baseline justify-between py-4 border-b border-[#1E3354]/80 text-left transition-colors">
+        <span class="mobile-nav-label text-xs font-mono-tech tracking-[0.24em] uppercase text-[#F4EFE6]">CHARACTER</span>
+        <span class="text-[11px] text-[#8F9BB0]">サーカス案内人・団員</span>
       </button>
     </nav>
-  </header>
+    <p class="text-[10px] font-mono-tech tracking-[0.2em] text-[#64748B] uppercase">
+      Cirque des Clochettes — #シルクデクロシェット散策
+    </p>
+  </div>
 
   <!-- Minimal Right-Edge Hairline Indicator (Label-free, Edge-aligned) -->
   <aside id="rail-indicator" aria-label="現在位置インジケーター" class="fixed right-1.5 sm:right-2.5 md:right-4 top-1/2 -translate-y-1/2 z-40 pointer-events-none flex flex-col items-center gap-2">
@@ -386,18 +482,24 @@
             data-ringmaster-pose="0"
             src="images/ringmaster_sprite.png"
             alt="サーカス案内人・歓迎ポーズ"
+            fetchpriority="high"
+            decoding="async"
             class="ringmaster-pose absolute inset-0 w-full h-full object-contain transition-opacity duration-500 opacity-95 drop-shadow-[0_22px_32px_rgba(6,12,22,0.82)]"
           />
           <img
             data-ringmaster-pose="1"
             src="images/ringmaster_guide.png"
             alt="サーカス案内人・会場案内ポーズ"
+            loading="lazy"
+            decoding="async"
             class="ringmaster-pose absolute inset-0 w-full h-full object-contain transition-opacity duration-500 opacity-0 drop-shadow-[0_22px_32px_rgba(6,12,22,0.82)]"
           />
           <img
             data-ringmaster-pose="2"
             src="images/ringmaster_bow.png"
             alt="サーカス案内人・お辞儀ポーズ"
+            loading="lazy"
+            decoding="async"
             class="ringmaster-pose absolute inset-0 w-full h-full object-contain transition-opacity duration-500 opacity-0 drop-shadow-[0_22px_32px_rgba(6,12,22,0.82)]"
           />
         </div>
@@ -834,6 +936,8 @@
               <img
                 id="host-ringmaster-portrait"
                 src="images/ringmaster_theater.webp"
+                loading="lazy"
+                decoding="async"
                 alt="サーカス案内人（布製ミニチュア劇場の団長）"
                 class="w-auto max-h-[460px] sm:max-h-[520px] md:max-h-[560px] object-contain drop-shadow-[0_26px_42px_rgba(4,9,18,0.82)] group-hover:scale-[1.02] transition-transform duration-500"
               />
@@ -908,6 +1012,8 @@
             ></span>
             <img
               src="images/footer_paper_moon.webp"
+              loading="lazy"
+              decoding="async"
               alt="紙粘土の三日月"
               class="w-20 sm:w-24 h-auto drop-shadow-[0_10px_18px_rgba(4,9,18,0.8)] group-hover:-translate-y-1.5 transition-transform duration-500"
             />
@@ -1347,7 +1453,7 @@
               <img
                 src="${v.image}"
                 alt=""
-                data-area-view-img="${area.id}"
+                data-area-view-img="${area.id}" loading="lazy" decoding="async"
                 data-view-idx="${vIdx}"
                 class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ease-out ${vIdx === 0 ? 'opacity-90' : 'opacity-0'}"
               />
@@ -1665,7 +1771,7 @@
               class="relative aspect-video w-full overflow-hidden bg-[#0B1422] focus:outline-none"
             >
               <img
-                data-archive-img="${area.id}"
+                data-archive-img="${area.id}" loading="lazy" decoding="async"
                 src="${first.src}"
                 alt="${first.title}"
                 class="w-full h-full object-cover group-hover:scale-[1.03] transition-all duration-500"
@@ -1712,6 +1818,90 @@
         `;
       }).join('');
       if (window.lucide) lucide.createIcons();
+
+      // Mobile Navigation Drawer Controller
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+      const mobileLine1 = document.getElementById('mobile-menu-line-1');
+      const mobileLine2 = document.getElementById('mobile-menu-line-2');
+      let mobileNavOpen = false;
+
+      window.setMobileNavOpen = function setMobileNavOpen(open) {
+        mobileNavOpen = !!open;
+        if (!mobileNavDrawer || !mobileMenuBtn) return;
+        mobileNavDrawer.classList.toggle('hidden', !mobileNavOpen);
+        mobileNavDrawer.classList.toggle('flex', mobileNavOpen);
+        mobileMenuBtn.setAttribute('aria-expanded', String(mobileNavOpen));
+        mobileMenuBtn.setAttribute('aria-label', mobileNavOpen ? 'メニューを閉じる' : 'メニューを開く');
+        if (mobileLine1 && mobileLine2) {
+          mobileLine1.style.transform = mobileNavOpen ? 'translateY(3.5px) rotate(45deg)' : '';
+          mobileLine2.style.transform = mobileNavOpen ? 'translateY(-3.5px) rotate(-45deg)' : '';
+        }
+      };
+
+      if (mobileMenuBtn && mobileNavDrawer) {
+        mobileMenuBtn.addEventListener('click', () => window.setMobileNavOpen(!mobileNavOpen));
+        mobileNavDrawer.addEventListener('click', (e) => {
+          if (e.target === mobileNavDrawer) window.setMobileNavOpen(false);
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && mobileNavOpen) window.setMobileNavOpen(false);
+        });
+      }
+
+      // Site BGM Controller (Hummable Circus Waltz, gentle fade in/out)
+      const bgmAudio = document.getElementById('site-bgm');
+      const bgmBtn = document.getElementById('bgm-toggle-btn');
+      let bgmFadeTimer = null;
+
+      function setBgmUI(playing) {
+        if (!bgmBtn) return;
+        bgmBtn.classList.toggle('is-playing', playing);
+        bgmBtn.classList.toggle('text-[#F5A638]', playing);
+        bgmBtn.classList.toggle('text-[#8F9BB0]', !playing);
+        bgmBtn.setAttribute('aria-pressed', String(playing));
+        bgmBtn.setAttribute('aria-label', playing ? 'BGMを停止' : 'BGMを再生');
+      }
+
+      if (bgmAudio && bgmBtn) {
+        const TARGET_VOL = 0.42;
+        bgmBtn.addEventListener('click', () => {
+          if (bgmFadeTimer) clearInterval(bgmFadeTimer);
+          if (bgmAudio.paused) {
+            bgmAudio.volume = 0.02;
+            const playPromise = bgmAudio.play();
+            if (playPromise && typeof playPromise.then === 'function') {
+              playPromise.then(() => {
+                setBgmUI(true);
+                bgmFadeTimer = setInterval(() => {
+                  if (bgmAudio.volume + 0.04 >= TARGET_VOL) {
+                    bgmAudio.volume = TARGET_VOL;
+                    clearInterval(bgmFadeTimer);
+                    bgmFadeTimer = null;
+                  } else {
+                    bgmAudio.volume = Math.min(TARGET_VOL, bgmAudio.volume + 0.04);
+                  }
+                }, 45);
+              }).catch(() => {
+                setBgmUI(false);
+                showToast('BGMを再生できませんでした');
+              });
+            }
+          } else {
+            bgmFadeTimer = setInterval(() => {
+              if (bgmAudio.volume - 0.05 <= 0.02) {
+                bgmAudio.volume = 0;
+                bgmAudio.pause();
+                clearInterval(bgmFadeTimer);
+                bgmFadeTimer = null;
+                setBgmUI(false);
+              } else {
+                bgmAudio.volume = Math.max(0, bgmAudio.volume - 0.05);
+              }
+            }, 35);
+          }
+        });
+      }
     }
 
     function renderPalette() {
@@ -1756,11 +1946,19 @@
     }
 
     function syncActiveUI() {
-      // Header nav
+      // Header nav (Desktop & Mobile)
       document.querySelectorAll('.nav-btn').forEach((btn) => {
         const isActive = btn.getAttribute('data-nav') === state.activeNav;
         btn.classList.toggle('text-[#F4EFE6]', isActive);
         btn.classList.toggle('text-[#8F9BB0]', !isActive);
+      });
+      document.querySelectorAll('.mobile-nav-btn').forEach((btn) => {
+        const isActive = btn.getAttribute('data-nav') === state.activeNav;
+        const label = btn.querySelector('.mobile-nav-label');
+        if (label) {
+          label.classList.toggle('text-[#F5A638]', isActive);
+          label.classList.toggle('text-[#F4EFE6]', !isActive);
+        }
       });
 
       // Right hairline rail
@@ -1955,19 +2153,28 @@ ${ocLine}${memoLine}
     // ============================================================
     // Lightbox Controller
     // ============================================================
+    let lightboxLastFocus = null;
+
     function openLightbox(items, index) {
+      lightboxLastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       state.lightboxList = items;
       state.lightboxIndex = index;
       renderLightboxSlide();
       const modal = document.getElementById('lightbox-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      const closeBtn = document.getElementById('lightbox-close');
+      if (closeBtn) closeBtn.focus();
     }
 
     function closeLightbox() {
       const modal = document.getElementById('lightbox-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+      if (lightboxLastFocus && typeof lightboxLastFocus.focus === 'function') {
+        lightboxLastFocus.focus();
+      }
+      lightboxLastFocus = null;
     }
 
     function stepLightbox(delta) {
@@ -2029,6 +2236,7 @@ ${ocLine}${memoLine}
       document.addEventListener('click', (e) => {
         const scrollBtn = e.target.closest('[data-scroll-to]');
         if (scrollBtn) {
+          if (typeof setMobileNavOpen === 'function') setMobileNavOpen(false);
           scrollToSection(scrollBtn.getAttribute('data-scroll-to'));
           return;
         }
@@ -2238,11 +2446,28 @@ ${ocLine}${memoLine}
 
       // Keyboard shortcuts (Lightbox navigation)
       document.addEventListener('keydown', (e) => {
-        const lbOpen = !document.getElementById('lightbox-modal').classList.contains('hidden');
+        const modal = document.getElementById('lightbox-modal');
+        const lbOpen = !modal.classList.contains('hidden');
         if (!lbOpen) return;
-        if (e.key === 'Escape') closeLightbox();
-        if (e.key === 'ArrowLeft') stepLightbox(-1);
-        if (e.key === 'ArrowRight') stepLightbox(1);
+        if (e.key === 'Escape') { closeLightbox(); return; }
+        if (e.key === 'ArrowLeft') { stepLightbox(-1); return; }
+        if (e.key === 'ArrowRight') { stepLightbox(1); return; }
+        if (e.key === 'Tab') {
+          const focusables = Array.from(modal.querySelectorAll('button, a[href]')).filter((el) => {
+            const style = window.getComputedStyle(el);
+            return style.display !== 'none' && style.visibility !== 'hidden';
+          });
+          if (!focusables.length) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
       });
 
       // Reliable vertical snap tracking (IntersectionObserver + rAF scroll sync)
@@ -2308,10 +2533,13 @@ ${ocLine}${memoLine}
         setRingmasterPose(dialogueIdx);
       }
 
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
       function resetDialogueTimer() {
         if (dialogueTimer) clearInterval(dialogueTimer);
+        if (prefersReducedMotion) return;
         dialogueTimer = setInterval(() => {
-          if (state.activeRail === 'overview' && !hoverPaused) {
+          if (!document.hidden && state.activeRail === 'overview' && !hoverPaused) {
             setIntroDialogue(dialogueIdx + 1);
           }
         }, 5500);
@@ -2366,8 +2594,9 @@ ${ocLine}${memoLine}
       let areaViewTimer = null;
       function resetAreaViewTimer() {
         if (areaViewTimer) clearInterval(areaViewTimer);
+        if (prefersReducedMotion) return;
         areaViewTimer = setInterval(() => {
-          if (areaViewState[state.activeRail] !== undefined) {
+          if (!document.hidden && areaViewState[state.activeRail] !== undefined) {
             setAreaView(state.activeRail, areaViewState[state.activeRail] + 1);
           }
         }, 5500);
@@ -2385,31 +2614,37 @@ ${ocLine}${memoLine}
 
       resetAreaViewTimer();
 
-      // Smooth Mouse Parallax on TOP (Background Circus vs Foreground Ringmaster)
+      // Smooth On-Demand Mouse Parallax on TOP (stops rAF when settled; disabled on touch & reduced-motion)
       const pBg = document.getElementById('parallax-bg');
       const pChar = document.getElementById('parallax-ringmaster');
-      if (pBg && pChar) {
+      const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+      if (pBg && pChar && isFinePointer && !prefersReducedMotion) {
         let targetX = 0, targetY = 0, curX = 0, curY = 0;
-        window.addEventListener('pointermove', (e) => {
-          if (state.activeRail !== 'overview') return;
-          const nx = (e.clientX / window.innerWidth - 0.5) * 2;
-          const ny = (e.clientY / window.innerHeight - 0.5) * 2;
-          targetX = nx;
-          targetY = ny;
-        }, { passive: true });
+        let parallaxRaf = null;
 
         function tickParallax() {
-          if (state.activeRail === 'overview' || Math.abs(targetX - curX) > 0.002 || Math.abs(targetY - curY) > 0.002) {
-            curX += (targetX - curX) * 0.06;
-            curY += (targetY - curY) * 0.06;
-            pBg.style.transform = `scale(1.06) translate3d(${(-curX * 14).toFixed(2)}px, ${(-curY * 9).toFixed(2)}px, 0)`;
-            pChar.style.transform = `translate3d(${(curX * 22).toFixed(2)}px, ${(curY * 12).toFixed(2)}px, 0)`;
+          curX += (targetX - curX) * 0.07;
+          curY += (targetY - curY) * 0.07;
+          pBg.style.transform = `scale(1.06) translate3d(${(-curX * 14).toFixed(2)}px, ${(-curY * 9).toFixed(2)}px, 0)`;
+          pChar.style.transform = `translate3d(${(curX * 22).toFixed(2)}px, ${(curY * 12).toFixed(2)}px, 0)`;
+          if (Math.abs(targetX - curX) > 0.001 || Math.abs(targetY - curY) > 0.001) {
+            parallaxRaf = requestAnimationFrame(tickParallax);
+          } else {
+            parallaxRaf = null;
           }
-          requestAnimationFrame(tickParallax);
         }
-        requestAnimationFrame(tickParallax);
+
+        window.addEventListener('pointermove', (e) => {
+          if (document.hidden || state.activeRail !== 'overview') return;
+          targetX = (e.clientX / window.innerWidth - 0.5) * 2;
+          targetY = (e.clientY / window.innerHeight - 0.5) * 2;
+          if (!parallaxRaf) {
+            parallaxRaf = requestAnimationFrame(tickParallax);
+          }
+        }, { passive: true });
       }
     });
   </script>
+  <audio id="site-bgm" loop preload="none" src="audio/hummable_circus_waltz.mp3"></audio>
 </body>
 </html>
