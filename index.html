@@ -892,6 +892,49 @@
           </div>
         </div>
 
+        <!-- 会場全景の背景（TOP / AREAS） -->
+        <div id="materials-venue" class="mb-12">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+            <div>
+              <h3 class="text-xl md:text-2xl text-[#F4EFE6]">会場全景の背景（2点）</h3>
+              <p class="text-xs text-[#9BA6B8] mt-1">TOPと会場案内で使っている背景です。サムネイルで拡大、右下の保存アイコンで画像を保存できます。</p>
+            </div>
+            <span class="text-[10px] font-mono-tech tracking-widest text-[#F5A638] uppercase shrink-0">JPG / 16:9</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="group border border-[#1E3354] hover:border-[#D69A32]/70 bg-[#101D30]/85 flex flex-col transition-colors">
+              <button type="button" data-open-venue="0" aria-label="夜のサーカス全景を拡大表示" class="relative aspect-video w-full overflow-hidden bg-[#0B1422] focus:outline-none">
+                <img src="images/top_circus_bg.jpg" alt="夜のサーカス全景" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-[1.03] transition-all duration-500" />
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 text-[9px] font-mono-tech tracking-widest bg-[#0B1422]/80 border border-white/15 text-[#F5A638]">TOP</span>
+              </button>
+              <div class="p-4 flex items-start justify-between gap-3 flex-1 border-t border-[#1E3354]">
+                <div class="min-w-0 flex-1">
+                  <div class="text-sm text-[#F4EFE6] leading-snug">夜のサーカス全景</div>
+                  <p class="text-[11px] text-[#9BA6B8] leading-relaxed mt-1.5">TOPページの背景。テントが並ぶ夜の入口の景色です。</p>
+                </div>
+                <a href="images/top_circus_bg.jpg" download="cirque_top_background.jpg" aria-label="夜のサーカス全景の画像を保存" title="画像を保存" class="shrink-0 w-10 h-10 inline-flex items-center justify-center border border-[#2A4369] text-[#F4EFE6] hover:border-[#F5A638] hover:text-[#F5A638] hover:bg-[#F5A638]/10 transition-colors">
+                  <i data-lucide="download" class="w-4 h-4"></i>
+                </a>
+              </div>
+            </div>
+            <div class="group border border-[#1E3354] hover:border-[#D69A32]/70 bg-[#101D30]/85 flex flex-col transition-colors">
+              <button type="button" data-open-venue="1" aria-label="サーカス会場マップを拡大表示" class="relative aspect-video w-full overflow-hidden bg-[#0B1422] focus:outline-none">
+                <img src="images/areas_overview_map.jpg" alt="サーカス会場マップ" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-[1.03] transition-all duration-500" />
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 text-[9px] font-mono-tech tracking-widest bg-[#0B1422]/80 border border-white/15 text-[#F5A638]">MAP</span>
+              </button>
+              <div class="p-4 flex items-start justify-between gap-3 flex-1 border-t border-[#1E3354]">
+                <div class="min-w-0 flex-1">
+                  <div class="text-sm text-[#F4EFE6] leading-snug">サーカス会場マップ</div>
+                  <p class="text-[11px] text-[#9BA6B8] leading-relaxed mt-1.5">AREASの背景。6つのエリアを見渡す俯瞰の景色です。</p>
+                </div>
+                <a href="images/areas_overview_map.jpg" download="cirque_area_map.jpg" aria-label="サーカス会場マップの画像を保存" title="画像を保存" class="shrink-0 w-10 h-10 inline-flex items-center justify-center border border-[#2A4369] text-[#F4EFE6] hover:border-[#F5A638] hover:text-[#F5A638] hover:bg-[#F5A638]/10 transition-colors">
+                  <i data-lucide="download" class="w-4 h-4"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- 統合アーカイブ：全6エリア 背景・三面図・背景生成プロンプト 一括ZIP配布 -->
         <div id="materials-backgrounds" class="mb-12">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
@@ -2250,6 +2293,13 @@ ${ocLine}${memoLine}
       renderAreas();
       renderPalette();
       renderAreaDownloads();
+      const venueItems = [
+        { src: 'images/top_circus_bg.jpg', title: '夜のサーカス全景', code: 'TOP', filename: 'cirque_top_background.jpg' },
+        { src: 'images/areas_overview_map.jpg', title: 'サーカス会場マップ', code: 'MAP', filename: 'cirque_area_map.jpg' },
+      ];
+      document.querySelectorAll('[data-open-venue]').forEach((btn) => {
+        btn.addEventListener('click', () => openLightbox(venueItems, Number(btn.dataset.openVenue)));
+      });
       buildRail();
 
       const areaSelect = document.getElementById('muse-area-select');
