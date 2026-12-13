@@ -872,16 +872,16 @@
             <h4 class="text-sm text-[#F4EFE6] mb-1">作例</h4>
             <p class="text-[11px] text-[#9BA6B8] mb-4">それぞれ1枚目が元の画像、2枚目が共有スタイルで生成した例です。</p>
             <h5 class="text-xs text-[#F4EFE6] mb-2">人形のキャラクター</h5>
-            <div class="grid grid-cols-1 md:grid-cols-[3fr_4fr] gap-4 items-start">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
               <figure class="m-0 min-w-0">
                 <button type="button" data-open-style-sample="0" aria-label="元の画像を拡大表示" class="block w-full overflow-hidden border border-[#2A4369] hover:border-[#F5A638] transition-colors focus:outline-none">
-                  <img src="images/style_sample_source.jpg" alt="白いうさぎ耳の子と、青い髪の子の人形" loading="lazy" decoding="async" class="block w-full h-auto" />
+                  <img src="images/style_sample_wolf_source.jpg" alt="青いコートを着た狼の子の人形の三面図" loading="lazy" decoding="async" class="block w-full h-auto" />
                 </button>
                 <figcaption class="text-[11px] text-[#9BA6B8] mt-2">元の画像</figcaption>
               </figure>
               <figure class="m-0 min-w-0">
                 <button type="button" data-open-style-sample="1" aria-label="生成例を拡大表示" class="block w-full overflow-hidden border border-[#2A4369] hover:border-[#F5A638] transition-colors focus:outline-none">
-                  <img src="images/style_sample_result.jpg" alt="雪の降るサーカス広場に立つ2人と、シルクハットの団長" loading="lazy" decoding="async" class="block w-full h-auto" />
+                  <img src="images/style_sample_wolf_result.jpg" alt="雪の積もるサーカス広場で手を振る狼の子と、帽子を上げる団長" loading="lazy" decoding="async" class="block w-full h-auto" />
                 </button>
                 <figcaption class="text-[11px] text-[#9BA6B8] mt-2">生成例</figcaption>
               </figure>
@@ -2587,8 +2587,8 @@ ${ocLine}${memoLine}
         copyToClipboard(document.getElementById('style-prompt').textContent, '共有スタイル用の文をコピーしました');
       });
       const styleSamples = [
-        { src: 'images/style_sample_source.jpg', title: '元の画像', code: 'STYLE SAMPLE', filename: 'cirque_style_sample_source.jpg' },
-        { src: 'images/style_sample_result.jpg', title: '共有スタイルの生成例', code: 'STYLE SAMPLE', filename: 'cirque_style_sample_result.jpg' },
+        { src: 'images/style_sample_wolf_source.jpg', title: '元の画像', code: 'STYLE SAMPLE', filename: 'cirque_style_sample_source.jpg' },
+        { src: 'images/style_sample_wolf_result.jpg', title: '共有スタイルの生成例', code: 'STYLE SAMPLE', filename: 'cirque_style_sample_result.jpg' },
         { src: 'images/style_sample_2d_source.jpg', title: '元の画像（2D）', code: 'STYLE SAMPLE', filename: 'cirque_style_sample_2d_source.jpg' },
         { src: 'images/style_sample_2d_result.jpg', title: '共有スタイルの生成例（2D）', code: 'STYLE SAMPLE', filename: 'cirque_style_sample_2d_result.jpg' },
       ];
