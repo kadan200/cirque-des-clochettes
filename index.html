@@ -853,14 +853,15 @@
               <ul class="mt-4 space-y-1.5 text-[11px] text-[#9BA6B8] leading-relaxed">
                 <li>・18歳以上で、Geminiへのログインと履歴の保存オンが必要です</li>
                 <li>・仕事・学校のアカウントでは使えない場合があります</li>
-                <li>・キャラクターを人形風にする指定は入っていません</li>
+                <li>・キャラクターを人形風にする指定はありません。2Dイラストのまま生成した例もあります</li>
               </ul>
             </div>
           </div>
 
           <div class="mt-8 pt-6 stitched-divider">
             <h4 class="text-sm text-[#F4EFE6] mb-1">作例</h4>
-            <p class="text-[11px] text-[#9BA6B8] mb-4">1枚目が元の画像、2枚目が共有スタイルで生成した例です。2人は元から人形のキャラクターです。</p>
+            <p class="text-[11px] text-[#9BA6B8] mb-4">それぞれ1枚目が元の画像、2枚目が共有スタイルで生成した例です。</p>
+            <h5 class="text-xs text-[#F4EFE6] mb-2">人形のキャラクター</h5>
             <div class="grid grid-cols-1 md:grid-cols-[3fr_4fr] gap-4 items-start">
               <figure class="m-0 min-w-0">
                 <button type="button" data-open-style-sample="0" aria-label="元の画像を拡大表示" class="block w-full overflow-hidden border border-[#2A4369] hover:border-[#F5A638] transition-colors focus:outline-none">
@@ -873,6 +874,21 @@
                   <img src="images/style_sample_result.jpg" alt="雪の降るサーカス広場に立つ2人と、シルクハットの団長" loading="lazy" decoding="async" class="block w-full h-auto" />
                 </button>
                 <figcaption class="text-[11px] text-[#9BA6B8] mt-2">生成例</figcaption>
+              </figure>
+            </div>
+            <h5 class="text-xs text-[#F4EFE6] mt-6 mb-2">2Dフラットイラストのキャラクター</h5>
+            <div class="grid grid-cols-1 md:grid-cols-[3fr_8fr] gap-4 items-start">
+              <figure class="m-0 min-w-0 w-2/3 mx-auto md:w-full">
+                <button type="button" data-open-style-sample="2" aria-label="元の画像（2D）を拡大表示" class="block w-full overflow-hidden border border-[#2A4369] hover:border-[#F5A638] transition-colors focus:outline-none">
+                  <img src="images/style_sample_2d_source.jpg" alt="巻き角と三つ編みの子の2Dイラスト" loading="lazy" decoding="async" class="block w-full h-auto" />
+                </button>
+                <figcaption class="text-[11px] text-[#9BA6B8] mt-2">元の画像（2D）</figcaption>
+              </figure>
+              <figure class="m-0 min-w-0 ">
+                <button type="button" data-open-style-sample="3" aria-label="生成例（2D）を拡大表示" class="block w-full overflow-hidden border border-[#2A4369] hover:border-[#F5A638] transition-colors focus:outline-none">
+                  <img src="images/style_sample_2d_result.jpg" alt="2Dの絵柄のまま、サーカス広場で団長と並ぶ子" loading="lazy" decoding="async" class="block w-full h-auto" />
+                </button>
+                <figcaption class="text-[11px] text-[#9BA6B8] mt-2">生成例（2D）</figcaption>
               </figure>
             </div>
           </div>
@@ -2556,6 +2572,8 @@ ${ocLine}${memoLine}
       const styleSamples = [
         { src: 'images/style_sample_source.jpg', title: '元の画像', code: 'STYLE SAMPLE', filename: 'cirque_style_sample_source.jpg' },
         { src: 'images/style_sample_result.jpg', title: '共有スタイルの生成例', code: 'STYLE SAMPLE', filename: 'cirque_style_sample_result.jpg' },
+        { src: 'images/style_sample_2d_source.jpg', title: '元の画像（2D）', code: 'STYLE SAMPLE', filename: 'cirque_style_sample_2d_source.jpg' },
+        { src: 'images/style_sample_2d_result.jpg', title: '共有スタイルの生成例（2D）', code: 'STYLE SAMPLE', filename: 'cirque_style_sample_2d_result.jpg' },
       ];
       document.querySelectorAll('[data-open-style-sample]').forEach((btn) => {
         btn.addEventListener('click', () => openLightbox(styleSamples, Number(btn.dataset.openStyleSample)));
