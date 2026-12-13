@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cirque des Clochettes — 移動サーカス《シルク・デ・クロシェット》</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Shippori+Mincho:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --prussian-deep: #0B1422;
+      --prussian-night: #122138;
+      --prussian-blue: #172A46;
+      --sepia-brown: #5A3E2B;
+      --peacock: #286B70;
+      --cranberry: #9A2B36;
+      --forest: #2E5339;
+      --saffron: #D69A32;
+      --amber: #F5A638;
+      --parchment: #F4EFE6;
+      --ink-muted: #B6BCC8;
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: var(--prussian-deep);
+      color: var(--parchment);
+      font-family: 'Cormorant Garamond', 'Shippori Mincho', Georgia, serif;
+    }
+
+    .font-serif-jp {
+      font-family: 'Cormorant Garamond', 'Shippori Mincho', Georgia, serif;
+    }
+
+    .font-mono-tech {
+      font-family: 'Space Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    /* Subtle risograph uncoated paper grain overlay */
+    .riso-grain::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.045;
+      background-image: radial-gradient(rgba(244, 239, 230, 0.72) 0.6px, transparent 0.6px);
+      background-size: 4px 4px;
+    }
+
+    /* Flat Minimal Thin Clear Glass (blur 6px, no saturate boost, ultra-light veil) */
+    .liquid-glass {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      text-shadow: 0 1px 4px rgba(7, 14, 24, 0.55);
+    }
+
+    .liquid-glass-btn {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      text-shadow: 0 1px 4px rgba(7, 14, 24, 0.55);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .liquid-glass-btn:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.36);
+    }
+
+    /* Clean hairline border accent */
+    .stitched-box {
+      border: 1px solid rgba(42, 67, 105, 0.85);
+    }
+
+    .stitched-divider {
+      border-top: 1px solid rgba(244, 239, 230, 0.14);
+    }
+
+    /* Warm amber lantern glow */
+    .amber-halo {
+      background: radial-gradient(circle at 50% 50%, rgba(245, 166, 56, 0.16), transparent 68%);
+    }
+
+    /* Subtle risograph misregistration */
+    .riso-shift {
+      text-shadow: -1px 0.5px 0 rgba(40, 107, 112, 0.45), 1px -0.5px 0 rgba(154, 43, 54, 0.35);
+    }
+
+    /* ============================================================
+       Layer 1: Fixed Background Crossfade (Mosslet-style)
+    ============================================================ */
+    .bg-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: scale(1.06);
+      transition: opacity 1.5s var(--ease-expo), transform 1.6s var(--ease-expo);
+      will-change: opacity, transform;
+    }
+
+    @keyframes marionette-sway {
+      0%, 100% { transform: translateY(0px) rotate(-0.6deg); }
+      50% { transform: translateY(-7px) rotate(0.7deg); }
+    }
+
+    .marionette-float {
+      animation: marionette-sway 6.5s ease-in-out infinite;
+      transform-origin: top center;
+    }
+
+    .parallax-layer {
+      will-change: transform;
+    }
+
+    .bg-slide.is-visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .stage-vignette {
+      background:
+        linear-gradient(to top, rgba(11, 20, 34, 0.84) 0%, rgba(11, 20, 34, 0.32) 32%, rgba(11, 20, 34, 0.10) 64%, rgba(11, 20, 34, 0.48) 100%);
+    }
+
+    /* ============================================================
+       Layer 3: Scrollable 100dvh Snap Container
+    ============================================================ */
+    #scroll-container {
+      height: 100dvh;
+      width: 100%;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+    }
+
+    .snap-full {
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
+      height: 100dvh;
+    }
+
+    .snap-flow {
+      scroll-snap-align: start;
+      scroll-snap-stop: normal;
+      min-height: 100dvh;
+    }
+
+    /* Staggered reveal choreography inside active snap sections */
+    .reveal-title {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 1.4s var(--ease-expo) 0.08s, transform 1.4s var(--ease-expo) 0.08s;
+    }
+    .reveal-meta {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 1.1s var(--ease-expo) 0.24s, transform 1.1s var(--ease-expo) 0.24s;
+    }
+    .reveal-actions {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 1.1s var(--ease-expo) 0.42s, transform 1.1s var(--ease-expo) 0.42s;
+    }
+
+    .is-active .reveal-title,
+    .is-active .reveal-meta,
+    .is-active .reveal-actions {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Right-edge hairline indicator (Mosslet signature) */
+    .rail-bar {
+      width: 1px;
+      height: 12px;
+      background-color: rgba(143, 155, 176, 0.42);
+      transition: height 0.7s var(--ease-expo), background-color 0.5s ease, width 0.4s ease;
+    }
+
+    .rail-item.is-active .rail-bar {
+      width: 2px;
+      height: 34px;
+      background-color: var(--amber);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Custom subtle select arrow */
+    select.circus-select {
+      appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, #D69A32 50%), linear-gradient(135deg, #D69A32 50%, transparent 50%);
+      background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+    }
+  </style>
+</head>
+<body class="riso-grain antialiased selection:bg-[#F5A638] selection:text-[#0B1422]">
+
+  <!-- =========================================================
+       Layer 1: Fixed Backgrounds (クロスフェード＆微ズーム)
+  ========================================================= -->
+  <div id="fixed-bg-layer" class="fixed inset-0 z-0 pointer-events-none bg-[#0B1422]">
+    <!-- TOP / Nocturnal Circus Panorama Backdrop (Parallax Back Layer) -->
+    <div id="bg-overview" class="bg-slide is-visible">
+      <div id="parallax-bg" class="parallax-layer w-full h-full scale-[1.06]">
+        <img
+          src="images/top_circus_bg.jpg"
+          alt=""
+          class="w-full h-full object-cover object-center opacity-90"
+        />
+      </div>
+      <div class="absolute inset-0 stage-vignette"></div>
+      <div class="absolute -bottom-24 left-1/4 w-[520px] h-[320px] amber-halo"></div>
+    </div>
+
+    <!-- AREAS Overview / Bird's-Eye Circus Map Backdrop -->
+    <div id="bg-areas-intro" class="bg-slide">
+      <img
+        src="images/areas_overview_map.jpg"
+        alt=""
+        class="w-full h-full object-cover object-center opacity-95"
+      />
+      <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(11, 20, 34, 0.88) 0%, rgba(11, 20, 34, 0.28) 28%, rgba(11, 20, 34, 0.04) 58%, rgba(11, 20, 34, 0.42) 100%);"></div>
+    </div>
+
+    <!-- Area 01-06 Backdrops injected by JS -->
+    <div id="bg-areas-container"></div>
+  </div>
+
+  <!-- =========================================================
+       Layer 2: Fixed UI (Header / Right Vertical Hairline Rail / Clean Toggle / Scroll Hint)
+  ========================================================= -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-50 px-4 sm:px-8 md:px-12 py-4 flex items-center justify-between gap-4 bg-gradient-to-b from-[#0B1422]/90 via-[#0B1422]/55 to-transparent">
+    <button type="button" data-scroll-to="overview" class="text-left focus:outline-none group shrink-0">
+      <span class="block text-sm sm:text-base md:text-xl tracking-[0.18em] uppercase text-[#F4EFE6] group-hover:text-[#F5A638] transition-colors">
+        Cirque des Clochettes
+      </span>
+      <span class="block text-[9px] font-mono-tech tracking-[0.22em] text-[#9BA6B8] mt-0.5">
+        移動サーカス《シルク・デ・クロシェット》
+      </span>
+    </button>
+
+    <nav aria-label="セクションナビゲーション" class="flex items-center gap-4 sm:gap-6 md:gap-8 overflow-x-auto no-scrollbar">
+      <button type="button" data-nav="overview" data-scroll-to="overview" class="nav-btn text-[10px] font-mono-tech tracking-[0.22em] uppercase text-[#F4EFE6] transition-colors whitespace-nowrap">
+        TOP
+      </button>
+      <button type="button" data-nav="areas" data-scroll-to="areas-intro" class="nav-btn text-[10px] font-mono-tech tracking-[0.22em] uppercase text-[#8F9BB0] hover:text-[#F4EFE6] transition-colors whitespace-nowrap">
+        AREAS
+      </button>
+      <button type="button" data-nav="prompt" data-scroll-to="prompt" class="nav-btn text-[10px] font-mono-tech tracking-[0.22em] uppercase text-[#8F9BB0] hover:text-[#F4EFE6] transition-colors whitespace-nowrap">
+        PROMPT
+      </button>
+      <button type="button" data-nav="materials" data-scroll-to="materials" class="nav-btn text-[10px] font-mono-tech tracking-[0.22em] uppercase text-[#8F9BB0] hover:text-[#F4EFE6] transition-colors whitespace-nowrap">
+        ASSETS
+      </button>
+    </nav>
+  </header>
+
+  <!-- Right-Side Vertical Hairline Position Indicator (Mosslet-style) -->
+  <aside id="rail-indicator" aria-label="縦位置インジケーター" class="fixed right-4 sm:right-7 md:right-10 top-1/2 -translate-y-1/2 z-40 hidden sm:flex flex-col items-end gap-3">
+    <!-- Populated by JS -->
+  </aside>
+
+  <!-- =========================================================
+       Layer 3: Scrollable Snap Container (100dvh 縦スナップ)
+  ========================================================= -->
+  <main id="scroll-container" class="relative z-10 no-scrollbar">
+
+    <!-- 1. TOP (Game-Intro Parallax: Circus Backdrop + Foreground Ringmaster + Dialogue) -->
+    <section
+      id="overview"
+      data-rail-id="overview"
+      data-rail-label="TOP"
+      data-nav-group="overview"
+      data-bg-id="bg-overview"
+      class="snap-section snap-full is-active relative w-full flex items-end pb-10 md:pb-16 pt-20 px-5 sm:px-8 md:px-12 overflow-hidden"
+    >
+      <!-- Foreground Parallax Character Layer (3 Transparent Poses Crossfade) -->
+      <div
+        id="parallax-ringmaster"
+        class="parallax-layer pointer-events-none select-none absolute top-0 right-[-8%] sm:right-[2%] lg:right-[6%] h-[68vh] sm:h-[82vh] md:h-[92vh] aspect-[3/4] z-10"
+      >
+        <div class="marionette-float relative w-full h-full">
+          <img
+            data-ringmaster-pose="0"
+            src="images/ringmaster_sprite.png"
+            alt="サーカス案内人・歓迎ポーズ"
+            class="ringmaster-pose absolute inset-0 w-full h-full object-contain transition-opacity duration-500 opacity-95 drop-shadow-[0_22px_32px_rgba(6,12,22,0.82)]"
+          />
+          <img
+            data-ringmaster-pose="1"
+            src="images/ringmaster_guide.png"
+            alt="サーカス案内人・会場案内ポーズ"
+            class="ringmaster-pose absolute inset-0 w-full h-full object-contain transition-opacity duration-500 opacity-0 drop-shadow-[0_22px_32px_rgba(6,12,22,0.82)]"
+          />
+          <img
+            data-ringmaster-pose="2"
+            src="images/ringmaster_bow.png"
+            alt="サーカス案内人・お辞儀ポーズ"
+            class="ringmaster-pose absolute inset-0 w-full h-full object-contain transition-opacity duration-500 opacity-0 drop-shadow-[0_22px_32px_rgba(6,12,22,0.82)]"
+          />
+        </div>
+      </div>
+
+      <!-- Theatrical Intro & Event Dialogue Layer -->
+      <div class="relative z-20 w-full max-w-[1320px] mx-auto">
+        <div class="max-w-2xl lg:max-w-[680px]">
+          <h1 class="reveal-title text-[clamp(1.35rem,3.0vw,2.65rem)] font-normal leading-[1.28] tracking-wide text-[#F4EFE6] riso-shift mb-5">
+            <span class="block">ようこそ、</span>
+            <span class="block sm:whitespace-nowrap">移動サーカス《シルク・デ・クロシェット》へ</span>
+          </h1>
+
+          <!-- Interactive Ringmaster Dialogue Box (Auto-rotating with 3 Transparent Poses) -->
+          <div id="intro-dialogue-box" class="reveal-meta relative p-5 sm:p-6 liquid-glass mb-5">
+            <div class="flex items-center justify-between gap-3 mb-2.5">
+              <div class="text-xs tracking-[0.18em] text-[#F5A638]">
+                <span>シルクハット頭の操り人形団長</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-dialogue-idx="0" aria-label="セリフ1" class="dialogue-dot group py-1.5 flex items-center">
+                  <span class="dialogue-bar block h-px w-4 bg-[#F5A638] transition-all duration-300"></span>
+                </button>
+                <button type="button" data-dialogue-idx="1" aria-label="セリフ2" class="dialogue-dot group py-1.5 flex items-center">
+                  <span class="dialogue-bar block h-px w-2 bg-[#F4EFE6]/25 group-hover:bg-[#F4EFE6]/55 transition-all duration-300"></span>
+                </button>
+                <button type="button" data-dialogue-idx="2" aria-label="セリフ3" class="dialogue-dot group py-1.5 flex items-center">
+                  <span class="dialogue-bar block h-px w-2 bg-[#F4EFE6]/25 group-hover:bg-[#F4EFE6]/55 transition-all duration-300"></span>
+                </button>
+              </div>
+            </div>
+            <p id="intro-dialogue-text" class="text-sm sm:text-[15px] md:text-base text-[#F4EFE6] leading-relaxed min-h-[3.2rem] transition-opacity duration-300">
+              「やあ、冬の夜の旅人さん。12月の新月の夜、音もなく組み上がる手仕事と紙細工の移動サーカスへようこそ。」
+            </p>
+            <div class="mt-3 flex items-center justify-end">
+              <button
+                id="intro-dialogue-next"
+                type="button"
+                class="inline-flex items-center gap-1 text-[11px] font-mono-tech tracking-[0.18em] text-[#F5A638] hover:text-[#F4EFE6] transition-colors"
+              >
+                <span>つづきを聞く</span>
+                <span>▸</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Actionable 3-Step Guide -->
+          <div class="reveal-actions grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button type="button" data-scroll-to="areas-intro" data-hover-pose="1" class="text-left p-3.5 liquid-glass-btn group">
+              <span class="block text-[10px] font-mono-tech tracking-[0.22em] text-[#F5A638] mb-0.5">STEP 01</span>
+              <span class="block text-sm text-[#F4EFE6] group-hover:text-white">行きたいエリアを選ぶ</span>
+              <span class="block text-[11px] text-[#F4EFE6]/60 mt-0.5">会場案内へ →</span>
+            </button>
+            <button type="button" data-scroll-to="muse-builder" data-hover-pose="0" class="text-left p-3.5 liquid-glass-btn group">
+              <span class="block text-[10px] font-mono-tech tracking-[0.22em] text-[#F5A638] mb-0.5">STEP 02</span>
+              <span class="block text-sm text-[#F4EFE6] group-hover:text-white">プロンプトを作成</span>
+              <span class="block text-[11px] text-[#F4EFE6]/60 mt-0.5">プロンプトメーカーへ →</span>
+            </button>
+            <button type="button" data-scroll-to="x-post-card" data-hover-pose="2" class="text-left p-3.5 liquid-glass-btn group">
+              <span class="block text-[10px] font-mono-tech tracking-[0.22em] text-[#F5A638] mb-0.5">STEP 03</span>
+              <span class="block text-sm text-[#F4EFE6] group-hover:text-white">画像を生成しタグをつけて投稿</span>
+              <span class="block text-[11px] font-mono-tech text-[#F4EFE6]/60 mt-0.5">#シルクデクロシェット散策 →</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. AREAS OVERVIEW (サーカス会場・全6エリア案内 — 下端スリムドック) -->
+    <section
+      id="areas-intro"
+      data-rail-id="areas-intro"
+      data-rail-label="AREAS"
+      data-nav-group="areas"
+      data-bg-id="bg-areas-intro"
+      class="snap-section snap-full relative w-full flex items-end pb-10 md:pb-14 pt-24 px-5 sm:px-8 md:px-12"
+    >
+      <div class="relative z-10 w-full max-w-[1320px] mx-auto pr-0 sm:pr-8">
+        <div class="max-w-2xl mb-5">
+          <p class="reveal-meta text-[10px] font-mono-tech tracking-[0.28em] text-[#F5A638] uppercase mb-2">
+            AREAS — SIX PLACES IN THE CIRCUS
+          </p>
+          <h2 class="reveal-title text-2xl sm:text-4xl font-normal text-[#F4EFE6] leading-tight riso-shift mb-2">
+            夜のサーカス、6つの場所
+          </h2>
+          <p class="reveal-meta text-xs sm:text-sm text-[#E2E8F0] leading-relaxed">
+            「さあ、こちらが今夜の会場の地図だよ。気になる場所をボタンで選んでもいいし、そのまま下へ歩いて6つの景色を順に巡ってみてもいい。」
+          </p>
+        </div>
+
+        <div class="reveal-actions grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+          <button type="button" data-scroll-to="area-01" class="flex items-center justify-between gap-2 px-3.5 py-2.5 liquid-glass-btn group">
+            <span class="flex items-center gap-2 min-w-0">
+              <span class="text-[10px] font-mono-tech text-[#F5A638] shrink-0">01</span>
+              <span class="text-xs sm:text-[13px] text-[#F4EFE6] truncate">チケット売場</span>
+            </span>
+            <span class="text-[11px] font-mono-tech text-[#8F9BB0] group-hover:text-[#F5A638] transition-colors shrink-0">→</span>
+          </button>
+          <button type="button" data-scroll-to="area-02" class="flex items-center justify-between gap-2 px-3.5 py-2.5 liquid-glass-btn group">
+            <span class="flex items-center gap-2 min-w-0">
+              <span class="text-[10px] font-mono-tech text-[#F5A638] shrink-0">02</span>
+              <span class="text-xs sm:text-[13px] text-[#F4EFE6] truncate">中央広場</span>
+            </span>
+            <span class="text-[11px] font-mono-tech text-[#8F9BB0] group-hover:text-[#F5A638] transition-colors shrink-0">→</span>
+          </button>
+          <button type="button" data-scroll-to="area-03" class="flex items-center justify-between gap-2 px-3.5 py-2.5 liquid-glass-btn group">
+            <span class="flex items-center gap-2 min-w-0">
+              <span class="text-[10px] font-mono-tech text-[#F5A638] shrink-0">03</span>
+              <span class="text-xs sm:text-[13px] text-[#F4EFE6] truncate">回転木馬</span>
+            </span>
+            <span class="text-[11px] font-mono-tech text-[#8F9BB0] group-hover:text-[#F5A638] transition-colors shrink-0">→</span>
+          </button>
+          <button type="button" data-scroll-to="area-04" class="flex items-center justify-between gap-2 px-3.5 py-2.5 liquid-glass-btn group">
+            <span class="flex items-center gap-2 min-w-0">
+              <span class="text-[10px] font-mono-tech text-[#F5A638] shrink-0">04</span>
+              <span class="text-xs sm:text-[13px] text-[#F4EFE6] truncate">ドリンク屋台</span>
+            </span>
+            <span class="text-[11px] font-mono-tech text-[#8F9BB0] group-hover:text-[#F5A638] transition-colors shrink-0">→</span>
+          </button>
+          <button type="button" data-scroll-to="area-05" class="flex items-center justify-between gap-2 px-3.5 py-2.5 liquid-glass-btn group">
+            <span class="flex items-center gap-2 min-w-0">
+              <span class="text-[10px] font-mono-tech text-[#F5A638] shrink-0">05</span>
+              <span class="text-xs sm:text-[13px] text-[#F4EFE6] truncate">主天幕</span>
+            </span>
+            <span class="text-[11px] font-mono-tech text-[#8F9BB0] group-hover:text-[#F5A638] transition-colors shrink-0">→</span>
+          </button>
+          <button type="button" data-scroll-to="area-06" class="flex items-center justify-between gap-2 px-3.5 py-2.5 liquid-glass-btn group">
+            <span class="flex items-center gap-2 min-w-0">
+              <span class="text-[10px] font-mono-tech text-[#F5A638] shrink-0">06</span>
+              <span class="text-xs sm:text-[13px] text-[#F4EFE6] truncate">古い客車</span>
+            </span>
+            <span class="text-[11px] font-mono-tech text-[#8F9BB0] group-hover:text-[#F5A638] transition-colors shrink-0">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. AREAS (全6エリアを100dvh縦スナップで独立表示) -->
+    <div id="areas-container">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- 3. PROMPT -->
+    <section
+      id="prompt"
+      data-rail-id="prompt"
+      data-rail-label="PROMPT"
+      data-nav-group="prompt"
+      data-bg-id="none"
+      class="snap-section snap-flow relative bg-[#0B1422]/95 border-t border-b border-[#1E3354] flex items-center"
+    >
+      <div class="py-24 md:py-28 px-5 sm:px-8 md:px-12 max-w-[1360px] mx-auto w-full">
+        <div class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <p class="text-[10px] font-mono-tech tracking-[0.28em] text-[#F5A638] uppercase mb-3">
+              03 / PROMPT &amp; X POST
+            </p>
+            <h2 class="text-3xl md:text-5xl font-normal text-[#F4EFE6]">生成用プロンプト・投稿テンプレート</h2>
+          </div>
+          <p class="text-xs font-mono-tech text-[#8F9BB0] max-w-md">
+            エリアと仕草・人数を選ぶだけで、OC合成用のプロンプトとX投稿文をすぐ作成してコピーできます。
+          </p>
+        </div>
+
+        <!-- Muse指示文ビルダー ＆ X告知テンプレート -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div id="muse-builder" class="p-7 sm:p-8 stitched-box bg-[#101D30]/90 flex flex-col">
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <span class="flex items-center gap-2 text-xs font-mono-tech tracking-[0.2em] text-[#F5A638] uppercase">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span>生成用プロンプトメーカー</span>
+              </span>
+              <button
+                id="copy-muse-btn"
+                type="button"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[11px] font-mono-tech tracking-wider bg-[#F4EFE6] text-[#0B1422] hover:bg-[#F5A638] transition-colors"
+              >
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>コピー</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+              <div>
+                <label for="muse-area-select" class="block text-[10px] font-mono-tech tracking-widest text-[#8F9BB0] uppercase mb-1.5">エリア選択</label>
+                <select id="muse-area-select" class="circus-select w-full bg-[#0B1422] border border-[#2A4369] focus:border-[#F5A638] px-3 py-2.5 pr-8 text-xs text-[#F4EFE6] focus:outline-none">
+                  <!-- Populated by JS -->
+                </select>
+              </div>
+              <div>
+                <label for="muse-pose-select" class="block text-[10px] font-mono-tech tracking-widest text-[#8F9BB0] uppercase mb-1.5">ポーズ・仕草プリセット</label>
+                <select id="muse-pose-select" class="circus-select w-full bg-[#0B1422] border border-[#2A4369] focus:border-[#F5A638] px-3 py-2.5 pr-8 text-xs text-[#F4EFE6] focus:outline-none">
+                  <option value="手前の石畳に立ち、温かい灯りを見上げている">立ち姿・灯りを見上げる</option>
+                  <option value="椅子に腰掛けて温かい飲み物を手に一息ついている">座り姿・ドリンクで休憩</option>
+                  <option value="周囲の小さな鈴や装飾を興味深そうに眺めている">散策・鈴や装飾を眺める</option>
+                  <option value="トランクやスツールのそばで静かに夜風を感じている">控室前・静かに休息</option>
+                  <option value="円形ステージの手前で天井の刺繍の星座を見上げている">主天幕・星座を見上げる</option>
+                  <option value="木製糸巻きが並ぶ回転木馬の前で微笑んでいる">回転木馬・前で微笑む</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+              <div>
+                <span class="block text-[10px] font-mono-tech tracking-widest text-[#8F9BB0] uppercase mb-1.5">配置する人数</span>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" data-oc-count="solo" class="oc-count-btn px-2.5 py-2 text-xs font-mono-tech bg-[#F5A638]/20 border border-[#F5A638] text-[#F4EFE6] transition-colors">1人（ソロ）</button>
+                  <button type="button" data-oc-count="pair" class="oc-count-btn px-2.5 py-2 text-xs font-mono-tech bg-[#0B1422] border border-[#2A4369] text-[#9BA6B8] hover:border-[#F5A638]/60 transition-colors">2人（ペア）</button>
+                </div>
+              </div>
+              <div>
+                <label for="muse-mood-select" class="block text-[10px] font-mono-tech tracking-widest text-[#8F9BB0] uppercase mb-1.5">質感・光温度の強調</label>
+                <select id="muse-mood-select" class="circus-select w-full bg-[#0B1422] border border-[#2A4369] focus:border-[#F5A638] px-3 py-2 pr-8 text-xs text-[#F4EFE6] focus:outline-none">
+                  <option value="standard">標準（琥珀の灯り×夜空の青）</option>
+                  <option value="paper">マットな紙の質感・やわらかな発色を強調</option>
+                  <option value="craft">フェルト・木肌の手仕事質感を強調</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label for="muse-custom-pose" class="block text-[10px] font-mono-tech tracking-widest text-[#8F9BB0] uppercase mb-1.5">カスタム仕草（入力するとプリセットより優先）</label>
+              <input
+                id="muse-custom-pose"
+                type="text"
+                placeholder="例：ランタンを片手に持ち、振り返ってこちらへ手を振っている"
+                class="w-full bg-[#0B1422] border border-[#2A4369] focus:border-[#F5A638] px-3 py-2 text-xs text-[#F4EFE6] placeholder-[#607089] focus:outline-none"
+              />
+            </div>
+
+            <pre id="muse-output" class="flex-1 whitespace-pre-wrap text-xs leading-relaxed text-[#D8DEE9] p-4 bg-[#0B1422] border border-[#1E3354] font-sans"></pre>
+          </div>
+
+          <div id="x-post-card" class="p-7 sm:p-8 stitched-box bg-[#101D30]/90 flex flex-col">
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <span class="flex items-center gap-2 text-xs font-mono-tech tracking-[0.2em] text-[#F5A638] uppercase">
+                <i data-lucide="feather" class="w-4 h-4"></i>
+                <span>X 投稿・告知テンプレート</span>
+              </span>
+              <button
+                id="copy-xpost-btn"
+                type="button"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[11px] font-mono-tech tracking-wider bg-[#F4EFE6] text-[#0B1422] hover:bg-[#F5A638] transition-colors"
+              >
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>コピー</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 mb-4">
+              <button type="button" data-x-mode="participant" class="x-mode-btn px-3 py-2 text-xs font-mono-tech bg-[#F5A638]/20 border border-[#F5A638] text-[#F4EFE6] transition-colors">
+                参加者用（散策記録）
+              </button>
+              <button type="button" data-x-mode="announce" class="x-mode-btn px-3 py-2 text-xs font-mono-tech bg-[#0B1422] border border-[#2A4369] text-[#9BA6B8] hover:border-[#F5A638]/60 transition-colors">
+                企画告知ポスト（公式）
+              </button>
+            </div>
+
+            <div id="x-participant-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+              <div>
+                <label for="x-oc-name" class="block text-[10px] font-mono-tech tracking-widest text-[#8F9BB0] uppercase mb-1.5">OC名（任意）</label>
+                <input
+                  id="x-oc-name"
+                  type="text"
+                  placeholder="例：ノエル"
+                  class="w-full bg-[#0B1422] border border-[#2A4369] focus:border-[#F5A638] px-3 py-2 text-xs text-[#F4EFE6] placeholder-[#607089] focus:outline-none"
+                />
+              </div>
+              <div>
+                <label for="x-memo" class="block text-[10px] font-mono-tech tracking-widest text-[#8F9BB0] uppercase mb-1.5">散策メモ（任意）</label>
+                <input
+                  id="x-memo"
+                  type="text"
+                  placeholder="例：ホットココアの湯気が毛糸で驚いていた"
+                  class="w-full bg-[#0B1422] border border-[#2A4369] focus:border-[#F5A638] px-3 py-2 text-xs text-[#F4EFE6] placeholder-[#607089] focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <pre id="xpost-output" class="flex-1 whitespace-pre-wrap text-xs leading-relaxed text-[#D8DEE9] p-4 bg-[#0B1422] border border-[#1E3354] font-sans"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MATERIALS -->
+    <section
+      id="materials"
+      data-rail-id="materials"
+      data-rail-label="ASSETS"
+      data-nav-group="materials"
+      data-bg-id="none"
+      class="snap-section snap-flow relative bg-[#0B1422]/95 border-b border-[#1E3354]"
+    >
+      <div class="py-24 md:py-32 px-5 sm:px-8 md:px-12 max-w-[1360px] mx-auto">
+        <div class="mb-14 flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <p class="text-[10px] font-mono-tech tracking-[0.28em] text-[#F5A638] uppercase mb-3">
+              04 / ASSETS &amp; PRODUCTION BIBLE
+            </p>
+            <h2 class="text-3xl md:text-5xl font-normal text-[#F4EFE6]">設定資料・美術設計バイブル</h2>
+          </div>
+          <p class="text-xs font-mono-tech text-[#8F9BB0] max-w-md">
+            手仕事と不完全性、マットな紙と布の質感、冷たい夜空と濃い琥珀色の灯り。サーカス全エリアに共通する美術仕様と配布素材をまとめています。
+          </p>
+        </div>
+
+        <!-- 美術ルール＆公式カラーパレット -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-20">
+          <div class="lg:col-span-6 p-7 sm:p-8 stitched-box bg-[#101D30]/85">
+            <div class="flex items-center gap-2 text-xs font-mono-tech tracking-[0.22em] text-[#F5A638] uppercase mb-6">
+              <i data-lucide="layers" class="w-4 h-4"></i>
+              <span>Art Direction &amp; Material Rules</span>
+            </div>
+            <ul class="space-y-5 text-sm md:text-[15px] text-[#D2D8E4] leading-relaxed">
+              <li class="flex gap-3">
+                <span class="font-mono-tech text-[11px] text-[#F5A638] mt-1 shrink-0">01</span>
+                <div>
+                  <strong class="text-[#F4EFE6] font-medium">手仕事と不完全性（歯車は廃止）：</strong>
+                  厚紙、ウールフェルト、太い糸のステッチ、針金、透明な釣り糸、綿・毛糸、古材、木製糸巻き、真鍮の小さな鈴、ベルベットリボン、タッセルで世界を構築します。
+                </div>
+              </li>
+              <li class="flex gap-3">
+                <span class="font-mono-tech text-[11px] text-[#F5A638] mt-1 shrink-0">02</span>
+                <div>
+                  <strong class="text-[#F4EFE6] font-medium">紙とインクのマットな質感：</strong>
+                  看板や切り絵の雪には、ざらりとした紙肌とツヤを抑えた柔らかな発色を取り入れ、古絵本のような温もりを保ちます。
+                </div>
+              </li>
+              <li class="flex gap-3">
+                <span class="font-mono-tech text-[11px] text-[#F5A638] mt-1 shrink-0">03</span>
+                <div>
+                  <strong class="text-[#F4EFE6] font-medium">光温度の対比とOC調和設計：</strong>
+                  冷たいプルシアンブルーの夜空に対し、テント・屋台・客車から滲む濃い琥珀色の灯りを対比。手前の床面に十分な余白と琥珀色の照り返しを設け、どの画風のOCも自然に馴染みます。
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-6 p-7 sm:p-8 stitched-box bg-[#101D30]/85">
+            <div class="flex items-center justify-between gap-2 mb-6">
+              <div class="flex items-center gap-2 text-xs font-mono-tech tracking-[0.22em] text-[#F5A638] uppercase">
+                <i data-lucide="compass" class="w-4 h-4"></i>
+                <span>Official Ink &amp; Light Palette</span>
+              </div>
+              <span class="text-[10px] font-mono-tech text-[#8F9BB0]">クリックでHEXコピー</span>
+            </div>
+            <div id="palette-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 全6種 配布用エリア背景ダウンロードアーカイブ -->
+        <div id="materials-backgrounds" class="mb-24">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div>
+              <h3 class="text-xl md:text-2xl text-[#F4EFE6]">配布用エリア背景アーカイブ（全6種）</h3>
+              <p class="text-xs text-[#9BA6B8] mt-1">
+                OC合成・散策記録用の配布背景と配置メモをまとめています。ここから保存、またはそのままプロンプトメーカーへセットできます。
+              </p>
+            </div>
+            <span class="text-[10px] font-mono-tech tracking-widest text-[#F5A638] uppercase">16:9 / OC合成用余白確保済み</span>
+          </div>
+          <div id="area-downloads-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- 全8種 建築・施設三面図アーカイブ -->
+        <div class="mb-24">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+              <h3 class="text-xl md:text-2xl text-[#F4EFE6]">建築・主要施設 三面図（全8種）</h3>
+              <p class="text-xs text-[#9BA6B8] mt-1">
+                各施設の縮尺・構造・素材仕様を収録したプロダクションシート。クリックで拡大閲覧・保存できます。
+              </p>
+            </div>
+            <div id="sheet-filters" class="flex items-center gap-2 flex-wrap">
+              <button type="button" data-sheet-filter="all" class="sheet-filter-btn px-3 py-1.5 text-[11px] font-mono-tech uppercase tracking-wider bg-[#F4EFE6] text-[#0B1422] transition-colors">
+                ALL (8)
+              </button>
+              <button type="button" data-sheet-filter="facility" class="sheet-filter-btn px-3 py-1.5 text-[11px] font-mono-tech uppercase tracking-wider border border-[#2A4369] text-[#B6BCC8] hover:border-[#F5A638] transition-colors">
+                施設・内部 (5)
+              </button>
+              <button type="button" data-sheet-filter="exterior" class="sheet-filter-btn px-3 py-1.5 text-[11px] font-mono-tech uppercase tracking-wider border border-[#2A4369] text-[#B6BCC8] hover:border-[#F5A638] transition-colors">
+                外観・テント (3)
+              </button>
+            </div>
+          </div>
+
+          <div id="three-views-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HOST -->
+    <section
+      id="host"
+      data-rail-id="host"
+      data-rail-label="HOST"
+      data-nav-group="host"
+      data-bg-id="none"
+      class="snap-section snap-flow relative bg-[#0B1422]/95 border-b border-[#1E3354] flex items-center"
+    >
+      <div class="py-24 md:py-28 px-5 sm:px-8 md:px-12 max-w-[1360px] mx-auto w-full">
+        <p class="reveal-meta text-[10px] font-mono-tech tracking-[0.28em] text-[#F5A638] uppercase mb-3">
+          05 / HOST &amp; RINGMASTER
+        </p>
+        <h2 class="reveal-title text-3xl md:text-5xl font-normal text-[#F4EFE6] mb-12">主催・案内人情報</h2>
+
+        <div class="reveal-actions grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-6">
+            <div class="stitched-box bg-[#101D30] p-2.5 overflow-hidden group">
+              <button type="button" id="host-img-btn" class="relative block w-full overflow-hidden focus:outline-none">
+                <img
+                  src="images/guide_ringmaster.jpg"
+                  alt="サーカス案内人（シルクハット頭の操り人形団長）"
+                  class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                />
+                <span class="absolute bottom-3 right-3 px-2.5 py-1 text-[10px] font-mono-tech tracking-widest uppercase bg-[#0B1422]/80 border border-[#D69A32]/50 text-[#F4EFE6]">
+                  拡大表示
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-8">
+            <div>
+              <div class="flex items-center gap-2 text-xs font-mono-tech tracking-[0.22em] text-[#F5A638] uppercase mb-3">
+                <i data-lucide="user" class="w-4 h-4"></i>
+                <span>Guide / Ringmaster</span>
+              </div>
+              <h3 class="text-2xl md:text-3xl text-[#F4EFE6] mb-4">
+                サーカス案内人（シルクハット頭の操り人形団長）
+              </h3>
+              <p class="text-sm md:text-base text-[#D2D8E4] leading-relaxed mb-5">
+                顔や首はなく、黒いウールフェルトのシルクハットそのものが頭として宙に浮き、手足がひょろりと不恰好に細長い木とフェルトの操り人形。真鍮の鈴と赤いベルベットリボン付きの指揮棒を手に、迷い込んだ旅人たちを静かに案内します。
+              </p>
+              <blockquote class="p-5 border-l-2 border-[#F5A638] bg-[#101D30]/85 text-sm md:text-[15px] text-[#F4EFE6] leading-relaxed italic">
+                「やあ、冬の夜の旅人さん。……っと、すまないね、帽子が頭なもので、どこを向いているか少しわかりづらいかもしれないが、ちゃんとこちらを見ているよ。ようこそ《シルク・デ・クロシェット》へ。」
+              </blockquote>
+            </div>
+
+            <div class="pt-7 stitched-divider">
+              <span class="block text-[10px] font-mono-tech tracking-[0.25em] text-[#8F9BB0] uppercase mb-2">
+                ORGANIZER / ART DIRECTION
+              </span>
+              <h4 class="text-xl md:text-2xl text-[#F4EFE6] mb-2">mosslet / かだん</h4>
+              <p class="text-sm text-[#B6BCC8] leading-relaxed mb-4">
+                イラスト、コラージュ、印刷物を中心に、AIとの協働を含む複数の技法を横断しながら制作。
+              </p>
+              <button
+                id="copy-hashtag-btn"
+                type="button"
+                class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-mono-tech bg-[#101D30] border border-[#D69A32]/50 text-[#F5A638] hover:bg-[#F5A638] hover:text-[#0B1422] transition-colors"
+              >
+                <i data-lucide="hash" class="w-3.5 h-3.5"></i>
+                <span>#シルクデクロシェット散策 をコピー</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FOOTER -->
+    <footer
+      id="footer"
+      data-rail-id="footer"
+      data-rail-label="FOOTER"
+      data-nav-group="footer"
+      data-bg-id="none"
+      class="snap-section relative bg-[#08101C] py-16 px-5 sm:px-8 md:px-12"
+      style="scroll-snap-align: end;"
+    >
+      <div class="max-w-[1360px] mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <p class="text-lg tracking-[0.2em] uppercase text-[#F4EFE6]">Cirque des Clochettes</p>
+          <p class="text-xs font-mono-tech text-[#8F9BB0] mt-1">
+            © 2026 mosslet / かだん — 移動サーカス《シルク・デ・クロシェット》
+          </p>
+          <p class="text-[11px] font-mono-tech text-[#64748B] mt-2">
+            SHORTCUTS: [←][→] ライトボックス送る / [ESC] 閉じる
+          </p>
+        </div>
+        <button
+          type="button"
+          data-scroll-to="overview"
+          class="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-mono-tech tracking-widest uppercase border border-[#2A4369] text-[#D8DEE9] hover:border-[#F5A638] hover:text-[#F5A638] transition-colors"
+        >
+          <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+          <span>BACK TO TOP</span>
+        </button>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- =========================================================
+       Lightbox Modal (エリア背景・三面図・案内人の拡大閲覧＆保存)
+  ========================================================= -->
+  <div
+    id="lightbox-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="ビジュアル拡大表示"
+    class="fixed inset-0 z-50 bg-[#070E18]/95 backdrop-blur-md hidden flex-col items-center justify-center p-4 sm:p-8"
+  >
+    <button
+      id="lightbox-close"
+      type="button"
+      aria-label="閉じる"
+      class="absolute top-5 right-5 p-2.5 border border-[#2A4369] bg-[#0B1422]/90 text-[#D8DEE9] hover:border-[#F5A638] hover:text-[#F5A638] transition-colors"
+    >
+      <i data-lucide="x" class="w-5 h-5"></i>
+    </button>
+
+    <div class="relative w-full max-w-5xl flex items-center justify-center">
+      <button
+        id="lightbox-prev"
+        type="button"
+        aria-label="前の画像"
+        class="hidden sm:flex items-center justify-center p-3 mr-3 border border-[#2A4369] bg-[#0B1422]/85 text-[#D8DEE9] hover:border-[#F5A638] hover:text-[#F5A638] transition-colors shrink-0"
+      >
+        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+      </button>
+
+      <div id="lightbox-content" class="w-full flex flex-col items-center justify-center"></div>
+
+      <button
+        id="lightbox-next"
+        type="button"
+        aria-label="次の画像"
+        class="hidden sm:flex items-center justify-center p-3 ml-3 border border-[#2A4369] bg-[#0B1422]/85 text-[#D8DEE9] hover:border-[#F5A638] hover:text-[#F5A638] transition-colors shrink-0"
+      >
+        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <div class="mt-5 flex flex-wrap items-center justify-center gap-4 text-center">
+      <div>
+        <span id="lightbox-code" class="block text-[10px] font-mono-tech tracking-[0.25em] text-[#F5A638] uppercase"></span>
+        <span id="lightbox-title" class="text-sm sm:text-base text-[#F4EFE6]"></span>
+      </div>
+      <a
+        id="lightbox-download"
+        href="#overview"
+        download
+        class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-mono-tech tracking-wider uppercase bg-[#F4EFE6] text-[#0B1422] hover:bg-[#F5A638] transition-colors"
+      >
+        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+        <span>DOWNLOAD</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 bg-[#122138]/95 border border-[#F5A638]/70 text-xs font-mono-tech text-[#F4EFE6] shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-2"
+  ></div>
+
+  <script>
+    // ============================================================
+    // Data Definitions
+    // ============================================================
+    const PALETTE = [
+      { name: 'Prussian Blue', jp: 'プルシアンブルー（夜空）', hex: '#172A46' },
+      { name: 'Sepia Brown', jp: 'セピアブラウン（古材・厚紙）', hex: '#5A3E2B' },
+      { name: 'Peacock Turquoise', jp: 'ピーコックターコイズ', hex: '#286B70' },
+      { name: 'Cranberry Red', jp: 'クランベリーレッド', hex: '#9A2B36' },
+      { name: 'Forest Green', jp: 'フォレストグリーン', hex: '#2E5339' },
+      { name: 'Saffron Mustard', jp: 'サフランマスタード', hex: '#D69A32' },
+      { name: 'Warm Amber Light', jp: '濃い琥珀色の灯り', hex: '#F5A638' },
+    ];
+
+    const AREAS = [
+      {
+        id: 'area-01',
+        no: 'AREA 01',
+        shortNo: '01',
+        shortLabel: 'チケット売場',
+        title: 'ボタン車輪と鈴のチケット売場',
+        sub: 'LA BILLETTERIE AUX BOUTONS',
+        desc: '「まずはここ、サーカスの入口を告げる木製のブースさ。赤と山吹色のフェルト屋根に真鍮の鈴とリボンが揺れてね、大きな貝ボタンの車輪と素朴な手刷り風の看板が目印だよ。」',
+        ocTip: '手前左〜中央の石畳に立ち姿OCを配置しやすい構図',
+        filename: 'cirque_area_01_ticket_booth.jpg',
+        image: 'images/area_01_ticket_booth.jpg',
+      },
+      {
+        id: 'area-02',
+        no: 'AREA 02',
+        shortNo: '02',
+        shortLabel: '中央広場',
+        title: '三日月とレースペーパーの中央広場',
+        sub: 'LA PLACE DU CROISSANT DE LUNE',
+        desc: '「頭上を見上げてごらん。釣り糸で吊った紙粘土の三日月と、レースペーパーの雪が舞う開けた広場だ。石畳も広いから、連れ立って歩いたり並んだりするのにもちょうどいいよ。」',
+        ocTip: 'ペア・複数OCを横並びにしやすい最も広い石畳スペース',
+        filename: 'cirque_area_02_central_square.jpg',
+        image: 'images/area_02_central_square.jpg',
+      },
+      {
+        id: 'area-03',
+        no: 'AREA 03',
+        shortNo: '03',
+        shortLabel: '回転木馬',
+        title: '木製糸巻きと鈴の回転木馬',
+        sub: 'LE MANÈGE ÉTOILÉ',
+        desc: '「菱形パッチワークの天蓋に、真鍮の鈴とタッセルが揺れる回転木馬だよ。木彫りの白馬と針金の鳥かごが静かに回ってね、足元を囲む色とりどりの木製糸巻きも自慢の細工さ。」',
+        ocTip: '回転木馬の手前で振り返る・見上げる構図に最適',
+        filename: 'cirque_area_03_carousel.jpg',
+        image: 'images/area_03_carousel.jpg',
+      },
+      {
+        id: 'area-04',
+        no: 'AREA 04',
+        shortNo: '04',
+        shortLabel: 'ドリンク屋台',
+        title: '毛糸の湯気が立つホットドリンク屋台',
+        sub: 'LE KIOSQUE À VAPEUR',
+        desc: '「少し冷えてきたかい？ 煙突から白い毛糸玉と綿の湯気が昇る荷車屋台で温まっていきなよ。右手の丸テーブルに腰掛けてもいいし、琥珀色の灯りの下で立ち話をするのも悪くない。」',
+        ocTip: '右側テーブルで着席・カウンター前で注文シーン両対応',
+        filename: 'cirque_area_04_hot_drink_stall.jpg',
+        image: 'images/area_04_hot_drink_stall.jpg',
+      },
+      {
+        id: 'area-05',
+        no: 'AREA 05',
+        shortNo: '05',
+        shortLabel: '主天幕',
+        title: '刺繍の星座とベルの主天幕',
+        sub: 'LE GRAND CHAPITEAU CÉLESTE',
+        desc: '「ここが一番大きな主天幕さ。深い青の布天井に金糸と銀ボタンの星座が瞬いて、楽譜の紙飛行機が釣り糸で揺れている。円形ステージの奥にあるシリンダーオルゴールが、今夜の音色を奏でるんだよ。」',
+        ocTip: '円形ステージ中央でスポットライトを浴びる主役構図',
+        filename: 'cirque_area_05_main_tent.jpg',
+        image: 'images/area_05_main_tent.jpg',
+      },
+      {
+        id: 'area-06',
+        no: 'AREA 06',
+        shortNo: '06',
+        shortLabel: '古い客車',
+        title: '団長たちの控室・古い客車',
+        sub: 'LE VIEUX WAGON DU DIRECTEUR',
+        desc: '「おっと、ここは私や団員たちの控室――深紅と青緑のフェルトを縫い合わせた古い客車だ。半開きの扉から漏れる灯りのそばで、トランクに腰掛けて少し休んでいくといいよ。」',
+        ocTip: '右側トランク・スツール周囲で静かな夜の語らいに最適',
+        filename: 'cirque_area_06_old_caravan.jpg',
+        image: 'images/area_06_old_caravan.jpg',
+      },
+    ];
+
+    const THREE_VIEWS = [
+      {
+        id: '3v-01',
+        code: 'SHEET 01',
+        category: 'facility',
+        scale: 'SCALE 1:10',
+        title: 'チケット売場（3面図）',
+        materials: '古材 / 赤×山吹フェルト / 貝ボタン / 真鍮鈴',
+        filename: '3view_01_ticket_booth.jpg',
+        src: 'images/3view_01_ticket_booth.jpg',
+      },
+      {
+        id: '3v-02',
+        code: 'SHEET 02',
+        category: 'facility',
+        scale: 'SCALE 1:15',
+        title: '回転木馬（3面図）',
+        materials: '菱形フェルト / 木製糸巻き / 真鍮鈴',
+        filename: '3view_02_carousel.jpg',
+        src: 'images/3view_02_carousel.jpg',
+      },
+      {
+        id: '3v-03',
+        code: 'SHEET 03',
+        category: 'facility',
+        scale: 'SCALE 1:12',
+        title: 'ホットドリンク屋台（3面図）',
+        materials: '木製荷車 / 毛糸と綿の湯気 / 木製糸巻き',
+        filename: '3view_03_hot_drink_cart.jpg',
+        src: 'images/3view_03_hot_drink_cart.jpg',
+      },
+      {
+        id: '3v-04',
+        code: 'SHEET 04',
+        category: 'facility',
+        scale: 'SCALE 1:20',
+        title: '主天幕・オルゴールステージ（3面図）',
+        materials: 'フェルト幕 / 紙飛行機と星 / 円形木舞台',
+        filename: '3view_04_main_tent_stage.jpg',
+        src: 'images/3view_04_main_tent_stage.jpg',
+      },
+      {
+        id: '3v-05',
+        code: 'SHEET 05',
+        category: 'facility',
+        scale: 'SCALE 1:12',
+        title: '古い客車・控室（3面図）',
+        materials: '深紅×青緑パッチ屋根 / 古木扉 / 貝ボタン車輪',
+        filename: '3view_05_living_quarters_caravan.jpg',
+        src: 'images/3view_05_living_quarters_caravan.jpg',
+      },
+      {
+        id: '3v-06',
+        code: 'SHEET 06',
+        category: 'exterior',
+        scale: 'SCALE 1:25',
+        title: '主天幕・外観（3面図 / 1:25）',
+        materials: '星刺繍パッチワーク天幕 / 3連尖塔 / 真鍮鈴',
+        filename: '3view_06_main_tent_exterior.jpg',
+        src: 'images/3view_06_main_tent_exterior.jpg',
+      },
+      {
+        id: '3v-07',
+        code: 'SHEET 07',
+        category: 'exterior',
+        scale: 'SCALE 1:20',
+        title: 'サブテントA・青緑系外観（3面図 / 1:20）',
+        materials: 'ピーコックターコイズ×フォレストグリーン / タッセル',
+        filename: '3view_07_sub_tent_a_turquoise.jpg',
+        src: 'images/3view_07_sub_tent_a_turquoise.jpg',
+      },
+      {
+        id: '3v-08',
+        code: 'SHEET 08',
+        category: 'exterior',
+        scale: 'SCALE 1:20',
+        title: 'サブテントB・深紅×山吹色外観（3面図 / 1:20）',
+        materials: 'クランベリーレッド×サフランマスタード / 菱形アップリケ',
+        filename: '3view_08_sub_tent_b_crimson.jpg',
+        src: 'images/3view_08_sub_tent_b_crimson.jpg',
+      },
+    ];
+
+    const GUIDE_IMG = 'images/guide_ringmaster.jpg';
+
+    // ============================================================
+    // Application State
+    // ============================================================
+    const state = {
+      activeNav: 'overview',
+      activeRail: 'overview',
+      activeBgId: 'bg-overview',
+      selectedArea: AREAS[0].title,
+      selectedPose: '手前の石畳に立ち、温かい灯りを見上げている',
+      customPose: '',
+      ocCount: 'solo',
+      mood: 'standard',
+      xMode: 'participant',
+      ocName: '',
+      memo: '',
+      sheetFilter: 'all',
+      lightboxList: [],
+      lightboxIndex: 0,
+    };
+
+    let toastTimer = null;
+
+    // ============================================================
+    // Utilities
+    // ============================================================
+    function showToast(message) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = message;
+      el.classList.remove('opacity-0', 'translate-y-2');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100', 'translate-y-0');
+        el.classList.add('opacity-0', 'translate-y-2');
+      }, 2200);
+    }
+
+    function copyToClipboard(text, successMsg) {
+      const fallback = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (err) {
+          showToast('コピーに失敗しました');
+        }
+        document.body.removeChild(ta);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    function activateSection(sec) {
+      if (!sec) return;
+      const railId = sec.getAttribute('data-rail-id');
+      const navGroup = sec.getAttribute('data-nav-group');
+      const bgId = sec.getAttribute('data-bg-id');
+      if (railId && (state.activeRail !== railId || !sec.classList.contains('is-active'))) {
+        state.activeRail = railId;
+        state.activeNav = navGroup;
+        state.activeBgId = bgId;
+        syncActiveUI();
+      }
+    }
+
+    function syncActiveFromScroll() {
+      const sc = document.getElementById('scroll-container');
+      if (!sc) return;
+      const sections = Array.from(sc.querySelectorAll('.snap-section'));
+      if (!sections.length) return;
+
+      // Guarantee TOP is always active when at the top of the scroll container
+      if (sc.scrollTop <= 40) {
+        activateSection(sections[0]);
+        return;
+      }
+
+      const scRect = sc.getBoundingClientRect();
+      const midY = scRect.top + scRect.height * 0.45;
+      let matched = null;
+      for (const sec of sections) {
+        const r = sec.getBoundingClientRect();
+        if (r.top <= midY && r.bottom >= midY) {
+          matched = sec;
+          break;
+        }
+      }
+      if (matched) activateSection(matched);
+    }
+
+    function scrollToSection(id) {
+      const sc = document.getElementById('scroll-container');
+      const el = document.getElementById(id);
+      if (!el || !sc) return;
+      if (id === 'overview') {
+        sc.scrollTo({ top: 0, behavior: 'smooth' });
+        activateSection(el);
+      } else {
+        const scRect = sc.getBoundingClientRect();
+        const elRect = el.getBoundingClientRect();
+        const targetTop = sc.scrollTop + (elRect.top - scRect.top);
+        sc.scrollTo({ top: targetTop, behavior: 'smooth' });
+        const snapParent = el.closest('.snap-section');
+        if (snapParent) activateSection(snapParent);
+      }
+    }
+
+    // ============================================================
+    // Render Fixed Backgrounds & Snap Sections
+    // ============================================================
+    function renderAreaBackgrounds() {
+      const bgWrap = document.getElementById('bg-areas-container');
+      bgWrap.innerHTML = AREAS.map((area) => `
+        <div id="bg-${area.id}" class="bg-slide">
+          <img
+            src="${area.image}"
+            alt=""
+            class="w-full h-full object-cover object-center opacity-90"
+          />
+          <div class="absolute inset-0 stage-vignette"></div>
+        </div>
+      `).join('');
+    }
+
+    function renderAreas() {
+      const container = document.getElementById('areas-container');
+      container.innerHTML = AREAS.map((area, idx) => `
+        <section
+          id="${area.id}"
+          data-rail-id="${area.id}"
+          data-rail-label="${area.shortNo} ${area.shortLabel}"
+          data-nav-group="areas"
+          data-bg-id="bg-${area.id}"
+          class="snap-section snap-full relative w-full flex items-end pb-14 md:pb-20 pt-24 px-5 sm:px-8 md:px-12"
+        >
+          <div class="relative z-10 w-full max-w-[1320px] mx-auto flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div class="max-w-2xl">
+              <p class="reveal-meta text-[10px] font-mono-tech tracking-[0.26em] text-[#F5A638] uppercase mb-3">
+                ${area.no} — ${area.sub}
+              </p>
+              <h2 class="reveal-title text-2xl sm:text-4xl md:text-5xl text-[#F4EFE6] font-normal tracking-wide mb-4 riso-shift">
+                ${area.title}
+              </h2>
+              <p class="reveal-meta text-sm sm:text-base text-[#DCE2EC] leading-relaxed">
+                ${area.desc}
+              </p>
+            </div>
+
+            <div class="reveal-actions flex flex-wrap items-center gap-2.5 shrink-0 pr-0 sm:pr-8">
+              <button
+                type="button"
+                data-use-area="${area.title}"
+                class="inline-flex items-center gap-1.5 px-4 py-2.5 text-[11px] font-mono-tech tracking-wider uppercase liquid-glass-btn text-[#F4EFE6] hover:text-[#F5A638]"
+              >
+                <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+                <span>プロンプトを作る</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      `).join('');
+    }
+
+    function renderAreaDownloads() {
+      const grid = document.getElementById('area-downloads-grid');
+      grid.innerHTML = AREAS.map((area, idx) => `
+        <div class="group border border-[#1E3354] hover:border-[#D69A32]/70 bg-[#101D30]/85 flex flex-col transition-colors">
+          <button
+            type="button"
+            data-open-area-lightbox="${idx}"
+            class="relative aspect-video w-full overflow-hidden bg-[#0B1422] focus:outline-none"
+          >
+            <img
+              src="${area.image}"
+              alt="${area.title}"
+              class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
+            />
+            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 text-[9px] font-mono-tech tracking-widest bg-[#0B1422]/80 border border-[#F5A638]/50 text-[#F5A638]">
+              ${area.no}
+            </span>
+          </button>
+          <div class="p-4 flex flex-col gap-2.5 border-t border-[#1E3354] flex-1">
+            <div>
+              <div class="text-sm text-[#F4EFE6] leading-snug">${area.title}</div>
+              <div class="text-[10px] font-mono-tech tracking-wider text-[#8F9BB0] mt-0.5">${area.sub}</div>
+            </div>
+            <p class="text-[11px] text-[#B6BCC8] leading-relaxed bg-[#0B1422]/75 border border-[#1E3354] px-2.5 py-2">
+              <span class="font-mono-tech text-[10px] text-[#F5A638] mr-1">OC配置:</span>${area.ocTip}
+            </p>
+            <div class="flex items-center gap-2 mt-auto pt-1">
+              <a
+                href="${area.image}"
+                download="${area.filename}"
+                class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-[11px] font-mono-tech tracking-wider uppercase bg-[#F4EFE6] text-[#0B1422] hover:bg-[#F5A638] transition-colors"
+              >
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                <span>背景を保存</span>
+              </a>
+              <button
+                type="button"
+                data-use-area="${area.title}"
+                title="このエリアをプロンプトメーカーにセット"
+                class="px-3 py-2 text-[11px] font-mono-tech tracking-wider border border-[#2A4369] text-[#D8DEE9] hover:border-[#F5A638] hover:text-[#F5A638] transition-colors"
+              >
+                プロンプトへ
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderPalette() {
+      const grid = document.getElementById('palette-grid');
+      grid.innerHTML = PALETTE.map((c) => `
+        <button
+          type="button"
+          data-copy-hex="${c.hex}"
+          class="text-left flex items-center gap-3 p-2.5 border border-[#1E3354] hover:border-[#F5A638]/70 bg-[#0B1422]/90 transition-colors group"
+        >
+          <span class="w-9 h-9 shrink-0 border border-white/20 shadow-inner" style="background-color: ${c.hex};"></span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-mono-tech text-[#F4EFE6] truncate">${c.name}</span>
+              <span class="text-[10px] font-mono-tech text-[#F5A638] opacity-80 group-hover:opacity-100">${c.hex}</span>
+            </div>
+            <div class="text-[11px] text-[#9BA6B8] truncate mt-0.5">${c.jp}</div>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function renderThreeViews() {
+      const grid = document.getElementById('three-views-grid');
+      const filtered = state.sheetFilter === 'all'
+        ? THREE_VIEWS
+        : THREE_VIEWS.filter((s) => s.category === state.sheetFilter);
+
+      grid.innerHTML = filtered.map((sheet) => `
+        <div class="group border border-[#1E3354] hover:border-[#D69A32]/70 bg-[#101D30]/85 flex flex-col transition-colors">
+          <button
+            type="button"
+            data-open-sheet-lightbox="${sheet.id}"
+            class="relative aspect-[4/3] w-full overflow-hidden bg-[#F1E8D8] focus:outline-none"
+          >
+            <img
+              src="${sheet.src}"
+              alt="${sheet.title}"
+              class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
+            />
+          </button>
+          <div class="p-4 flex flex-col gap-2 border-t border-[#1E3354] flex-1">
+            <div class="flex items-center justify-between text-[10px] font-mono-tech text-[#F5A638]">
+              <span>${sheet.code}</span>
+              <span class="text-[#8F9BB0]">${sheet.scale}</span>
+            </div>
+            <div class="text-sm text-[#F4EFE6] leading-snug">${sheet.title}</div>
+            <div class="flex items-end justify-between gap-2 mt-auto pt-1">
+              <div class="text-[11px] text-[#9BA6B8] leading-relaxed">${sheet.materials}</div>
+              <a
+                href="${sheet.src}"
+                download="${sheet.filename}"
+                title="三面図を保存"
+                class="p-2 shrink-0 text-[#B6BCC8] hover:text-[#0B1422] hover:bg-[#F5A638] border border-[#2A4369] hover:border-[#F5A638] transition-colors"
+              >
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function buildRail() {
+      const rail = document.getElementById('rail-indicator');
+      const sections = Array.from(document.querySelectorAll('[data-rail-id]'));
+      rail.innerHTML = sections.map((sec) => {
+        const id = sec.getAttribute('data-rail-id');
+        const label = sec.getAttribute('data-rail-label');
+        return `
+          <button
+            type="button"
+            data-scroll-to="${id}"
+            data-rail-btn="${id}"
+            class="rail-item group flex items-center gap-3 focus:outline-none py-0.5 ${id === state.activeRail ? 'is-active' : ''}"
+            aria-label="${label}へ移動"
+          >
+            <span class="text-[9px] font-mono-tech tracking-[0.18em] uppercase px-2 py-0.5 bg-[#0B1422]/85 border border-[#2A4369] text-[#F4EFE6] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              ${label}
+            </span>
+            <span class="rail-bar block"></span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function syncActiveUI() {
+      // Header nav
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const isActive = btn.getAttribute('data-nav') === state.activeNav;
+        btn.classList.toggle('text-[#F4EFE6]', isActive);
+        btn.classList.toggle('text-[#8F9BB0]', !isActive);
+      });
+
+      // Right hairline rail
+      document.querySelectorAll('[data-rail-btn]').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.getAttribute('data-rail-btn') === state.activeRail);
+      });
+
+      // Fixed background crossfade
+      document.querySelectorAll('.bg-slide').forEach((bg) => {
+        bg.classList.toggle('is-visible', bg.id === state.activeBgId);
+      });
+
+      // Active reveal state on sections
+      document.querySelectorAll('.snap-section').forEach((sec) => {
+        sec.classList.toggle('is-active', sec.getAttribute('data-rail-id') === state.activeRail);
+      });
+
+    }
+
+    function updateMusePrompt() {
+      const poseText = state.customPose.trim() || state.selectedPose;
+      const charClause = state.ocCount === 'pair'
+        ? '2枚目のキャラクターたち（2人）を自然に並べて配置してください。2人は'
+        : '2枚目のキャラクターを自然に配置してください。キャラクターは';
+
+      let moodClause = '背景の暖かい琥珀色の灯りと夜の青みのある光に合わせて、キャラクターの足元や体にも自然な影と照り返しをなじませてください。';
+      if (state.mood === 'paper') {
+        moodClause += '全体にごく控えめなマットな紙の質感と、ツヤを抑えた柔らかな発色を調和させてください。';
+      } else if (state.mood === 'craft') {
+        moodClause += '背景の厚紙・ウールフェルト・古材・真鍮の鈴といった手仕事ミニチュアの質感や被写界深度に、キャラクターの陰影を自然になじませてください。';
+      }
+
+      const prompt = `1枚目の背景画像（サーカスの「${state.selectedArea}」）の中に、${charClause}${poseText}様子です。${moodClause}背景の建物や小物の配置・質感は1枚目のまま維持してください。`;
+      document.getElementById('muse-output').textContent = prompt;
+    }
+
+    function updateXPost() {
+      const out = document.getElementById('xpost-output');
+      const fields = document.getElementById('x-participant-fields');
+
+      if (state.xMode === 'announce') {
+        fields.classList.add('hidden');
+        out.textContent = `🎪 参加型企画『移動サーカス《シルク・デ・クロシェット》散策記録』 🎪
+
+12月の新月の夜、音もなく現れる小さな移動サーカス。
+厚紙とフェルトの天幕、木彫りの回転木馬と素朴な看板、
+釣り糸で吊るされた紙粘土の三日月と、チリンと鳴る真鍮の鈴――。
+
+あなたのOC（うちの子）をこのサーカスに招いて、
+夜の散策シーンを生成・投稿してみませんか？
+
+【参加方法】
+① 配布背景画像を保存
+② Muse等の画像生成AIで、あなたのOCを配置して生成
+③ ハッシュタグ「#シルクデクロシェット散策」＋OC名や一言メモを添えて投稿！
+
+シルクハットが頭になった細長い操り人形の案内人が、
+今夜も会場でお待ちしています🔔✨`;
+      } else {
+        fields.classList.remove('hidden');
+        const ocLine = state.ocName.trim() ? `OC：${state.ocName.trim()}\n` : '';
+        const memoLine = state.memo.trim()
+          ? `\n${state.memo.trim()}\n`
+          : '\n琥珀色の灯りと真鍮の鈴の音に誘われて、夜のサーカスを散策しました。\n';
+        out.textContent = `🎪 移動サーカス《シルク・デ・クロシェット》散策記録
+📍 エリア：${state.selectedArea}
+${ocLine}${memoLine}
+#シルクデクロシェット散策`;
+      }
+    }
+
+    // ============================================================
+    // Lightbox Controller
+    // ============================================================
+    function openLightbox(items, index) {
+      state.lightboxList = items;
+      state.lightboxIndex = index;
+      renderLightboxSlide();
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function stepLightbox(delta) {
+      if (!state.lightboxList.length) return;
+      state.lightboxIndex = (state.lightboxIndex + delta + state.lightboxList.length) % state.lightboxList.length;
+      renderLightboxSlide();
+    }
+
+    function renderLightboxSlide() {
+      const item = state.lightboxList[state.lightboxIndex];
+      if (!item) return;
+
+      const content = document.getElementById('lightbox-content');
+      const codeEl = document.getElementById('lightbox-code');
+      const titleEl = document.getElementById('lightbox-title');
+      const dlBtn = document.getElementById('lightbox-download');
+      const prevBtn = document.getElementById('lightbox-prev');
+      const nextBtn = document.getElementById('lightbox-next');
+
+      codeEl.textContent = item.code || '';
+      titleEl.textContent = item.title || '';
+
+      content.innerHTML = `
+        <img
+          src="${item.src}"
+          alt="${item.title}"
+          class="max-h-[76vh] max-w-[88vw] object-contain border border-[#2A4369] shadow-2xl"
+        />
+      `;
+      dlBtn.setAttribute('href', item.src);
+      dlBtn.setAttribute('download', item.filename || 'cirque_des_clochettes.jpg');
+
+      const showNav = state.lightboxList.length > 1;
+      prevBtn.style.visibility = showNav ? 'visible' : 'hidden';
+      nextBtn.style.visibility = showNav ? 'visible' : 'hidden';
+    }
+
+    // ============================================================
+    // Initialization & Event Wiring
+    // ============================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAreaBackgrounds();
+      renderAreas();
+      renderPalette();
+      renderAreaDownloads();
+      renderThreeViews();
+      buildRail();
+
+      const areaSelect = document.getElementById('muse-area-select');
+      areaSelect.innerHTML = AREAS.map((a) => `<option value="${a.title}">${a.shortNo}. ${a.title}</option>`).join('');
+      areaSelect.value = state.selectedArea;
+
+      updateMusePrompt();
+      updateXPost();
+      syncActiveUI();
+
+      if (window.lucide) lucide.createIcons();
+
+      // Global click delegation
+      document.addEventListener('click', (e) => {
+        const scrollBtn = e.target.closest('[data-scroll-to]');
+        if (scrollBtn) {
+          scrollToSection(scrollBtn.getAttribute('data-scroll-to'));
+          return;
+        }
+
+        const useAreaBtn = e.target.closest('[data-use-area]');
+        if (useAreaBtn) {
+          const areaTitle = useAreaBtn.getAttribute('data-use-area');
+          state.selectedArea = areaTitle;
+          areaSelect.value = areaTitle;
+          updateMusePrompt();
+          updateXPost();
+          scrollToSection('muse-builder');
+          showToast(`「${areaTitle}」をプロンプトメーカーにセットしました`);
+          return;
+        }
+
+        const areaLbBtn = e.target.closest('[data-open-area-lightbox]');
+        if (areaLbBtn) {
+          const idx = Number(areaLbBtn.getAttribute('data-open-area-lightbox'));
+          const items = AREAS.map((a) => ({
+            code: a.no,
+            title: a.title,
+            src: a.image,
+            filename: a.filename,
+          }));
+          openLightbox(items, idx);
+          return;
+        }
+
+        const sheetLbBtn = e.target.closest('[data-open-sheet-lightbox]');
+        if (sheetLbBtn) {
+          const id = sheetLbBtn.getAttribute('data-open-sheet-lightbox');
+          const filtered = state.sheetFilter === 'all'
+            ? THREE_VIEWS
+            : THREE_VIEWS.filter((s) => s.category === state.sheetFilter);
+          const idx = Math.max(0, filtered.findIndex((s) => s.id === id));
+          const items = filtered.map((s) => ({
+            code: `${s.code} — ${s.scale}`,
+            title: s.title,
+            src: s.src,
+            filename: s.filename,
+          }));
+          openLightbox(items, idx);
+          return;
+        }
+
+        const hexBtn = e.target.closest('[data-copy-hex]');
+        if (hexBtn) {
+          const hex = hexBtn.getAttribute('data-copy-hex');
+          copyToClipboard(hex, `カラーコード ${hex} をコピーしました`);
+          return;
+        }
+
+        const filterBtn = e.target.closest('[data-sheet-filter]');
+        if (filterBtn) {
+          state.sheetFilter = filterBtn.getAttribute('data-sheet-filter');
+          document.querySelectorAll('.sheet-filter-btn').forEach((b) => {
+            const active = b.getAttribute('data-sheet-filter') === state.sheetFilter;
+            b.className = active
+              ? 'sheet-filter-btn px-3 py-1.5 text-[11px] font-mono-tech uppercase tracking-wider bg-[#F4EFE6] text-[#0B1422] transition-colors'
+              : 'sheet-filter-btn px-3 py-1.5 text-[11px] font-mono-tech uppercase tracking-wider border border-[#2A4369] text-[#B6BCC8] hover:border-[#F5A638] transition-colors';
+          });
+          renderThreeViews();
+          return;
+        }
+
+        const ocBtn = e.target.closest('[data-oc-count]');
+        if (ocBtn) {
+          state.ocCount = ocBtn.getAttribute('data-oc-count');
+          document.querySelectorAll('.oc-count-btn').forEach((b) => {
+            const active = b.getAttribute('data-oc-count') === state.ocCount;
+            b.className = active
+              ? 'oc-count-btn px-2.5 py-2 text-xs font-mono-tech bg-[#F5A638]/20 border border-[#F5A638] text-[#F4EFE6] transition-colors'
+              : 'oc-count-btn px-2.5 py-2 text-xs font-mono-tech bg-[#0B1422] border border-[#2A4369] text-[#9BA6B8] hover:border-[#F5A638]/60 transition-colors';
+          });
+          updateMusePrompt();
+          return;
+        }
+
+        const xModeBtn = e.target.closest('[data-x-mode]');
+        if (xModeBtn) {
+          state.xMode = xModeBtn.getAttribute('data-x-mode');
+          document.querySelectorAll('.x-mode-btn').forEach((b) => {
+            const active = b.getAttribute('data-x-mode') === state.xMode;
+            b.className = active
+              ? 'x-mode-btn px-3 py-2 text-xs font-mono-tech bg-[#F5A638]/20 border border-[#F5A638] text-[#F4EFE6] transition-colors'
+              : 'x-mode-btn px-3 py-2 text-xs font-mono-tech bg-[#0B1422] border border-[#2A4369] text-[#9BA6B8] hover:border-[#F5A638]/60 transition-colors';
+          });
+          updateXPost();
+          return;
+        }
+      });
+
+      // Form inputs
+      areaSelect.addEventListener('change', (e) => {
+        state.selectedArea = e.target.value;
+        updateMusePrompt();
+        updateXPost();
+      });
+
+      document.getElementById('muse-pose-select').addEventListener('change', (e) => {
+        state.selectedPose = e.target.value;
+        updateMusePrompt();
+      });
+
+      document.getElementById('muse-mood-select').addEventListener('change', (e) => {
+        state.mood = e.target.value;
+        updateMusePrompt();
+      });
+
+      document.getElementById('muse-custom-pose').addEventListener('input', (e) => {
+        state.customPose = e.target.value;
+        updateMusePrompt();
+      });
+
+      document.getElementById('x-oc-name').addEventListener('input', (e) => {
+        state.ocName = e.target.value;
+        updateXPost();
+      });
+
+      document.getElementById('x-memo').addEventListener('input', (e) => {
+        state.memo = e.target.value;
+        updateXPost();
+      });
+
+      // Copy buttons
+      document.getElementById('copy-muse-btn').addEventListener('click', () => {
+        copyToClipboard(document.getElementById('muse-output').textContent, 'プロンプトをコピーしました');
+      });
+
+      document.getElementById('copy-xpost-btn').addEventListener('click', () => {
+        copyToClipboard(document.getElementById('xpost-output').textContent, 'X投稿用テキストをコピーしました');
+      });
+
+      document.getElementById('copy-hashtag-btn').addEventListener('click', () => {
+        copyToClipboard('#シルクデクロシェット散策', '#シルクデクロシェット散策 をコピーしました');
+      });
+
+      // Host image lightbox
+      document.getElementById('host-img-btn').addEventListener('click', () => {
+        openLightbox([{
+          code: 'HOST / RINGMASTER',
+          title: 'サーカス案内人（シルクハット頭の操り人形団長）',
+          src: GUIDE_IMG,
+          filename: 'cirque_guide_ringmaster.jpg',
+        }], 0);
+      });
+
+      // Lightbox controls
+      document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+      document.getElementById('lightbox-prev').addEventListener('click', () => stepLightbox(-1));
+      document.getElementById('lightbox-next').addEventListener('click', () => stepLightbox(1));
+      document.getElementById('lightbox-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'lightbox-modal') closeLightbox();
+      });
+
+      // Keyboard shortcuts (Lightbox navigation)
+      document.addEventListener('keydown', (e) => {
+        const lbOpen = !document.getElementById('lightbox-modal').classList.contains('hidden');
+        if (!lbOpen) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') stepLightbox(-1);
+        if (e.key === 'ArrowRight') stepLightbox(1);
+      });
+
+      // Reliable vertical snap tracking (IntersectionObserver + rAF scroll sync)
+      const scrollContainer = document.getElementById('scroll-container');
+      const snapSections = document.querySelectorAll('.snap-section');
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              activateSection(entry.target);
+            }
+          });
+        },
+        { root: scrollContainer, rootMargin: '-40% 0px -40% 0px', threshold: 0 }
+      );
+      snapSections.forEach((sec) => observer.observe(sec));
+
+      let scrollTicking = false;
+      let scrollEndTimer = null;
+      scrollContainer.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(() => {
+            syncActiveFromScroll();
+            scrollTicking = false;
+          });
+        }
+        clearTimeout(scrollEndTimer);
+        scrollEndTimer = setTimeout(syncActiveFromScroll, 140);
+      }, { passive: true });
+
+      // Interactive Ringmaster Dialogue & 3-Pose Crossfade
+      const INTRO_LINES = [
+        '「やあ、冬の夜の旅人さん。12月の新月の夜、音もなく組み上がる手仕事と紙細工の移動サーカスへようこそ。」',
+        '「チケット売場から主天幕まで、今夜開いているのは全部で6つの場所だ。まずは気に入ったエリアをひとつ選んでみてくれ。」',
+        '「プロンプトを作ってあなたのOCを招いたら、タグを添えて夜の散策記録を残していってくれよ。それじゃあ、よい夜を。」',
+      ];
+      let dialogueIdx = 0;
+      let dialogueTimer = null;
+      let hoverPaused = false;
+
+      function setRingmasterPose(poseIdx) {
+        document.querySelectorAll('.ringmaster-pose').forEach((img) => {
+          const active = Number(img.getAttribute('data-ringmaster-pose')) === poseIdx;
+          img.classList.toggle('opacity-95', active);
+          img.classList.toggle('opacity-0', !active);
+        });
+      }
+
+      function setIntroDialogue(idx) {
+        dialogueIdx = (idx + INTRO_LINES.length) % INTRO_LINES.length;
+        const textEl = document.getElementById('intro-dialogue-text');
+        if (textEl) textEl.textContent = INTRO_LINES[dialogueIdx];
+        document.querySelectorAll('.dialogue-dot').forEach((dot) => {
+          const active = Number(dot.getAttribute('data-dialogue-idx')) === dialogueIdx;
+          const bar = dot.querySelector('.dialogue-bar');
+          if (bar) {
+            bar.className = active
+              ? 'dialogue-bar block h-px w-4 bg-[#F5A638] transition-all duration-300'
+              : 'dialogue-bar block h-px w-2 bg-[#F4EFE6]/25 group-hover:bg-[#F4EFE6]/55 transition-all duration-300';
+          }
+        });
+        setRingmasterPose(dialogueIdx);
+      }
+
+      function resetDialogueTimer() {
+        if (dialogueTimer) clearInterval(dialogueTimer);
+        dialogueTimer = setInterval(() => {
+          if (state.activeRail === 'overview' && !hoverPaused) {
+            setIntroDialogue(dialogueIdx + 1);
+          }
+        }, 5500);
+      }
+
+      document.getElementById('intro-dialogue-next').addEventListener('click', () => {
+        setIntroDialogue(dialogueIdx + 1);
+        resetDialogueTimer();
+      });
+      document.querySelectorAll('.dialogue-dot').forEach((dot) => {
+        dot.addEventListener('click', () => {
+          setIntroDialogue(Number(dot.getAttribute('data-dialogue-idx')));
+          resetDialogueTimer();
+        });
+      });
+      document.querySelectorAll('[data-hover-pose]').forEach((card) => {
+        card.addEventListener('mouseenter', () => {
+          hoverPaused = true;
+          setRingmasterPose(Number(card.getAttribute('data-hover-pose')));
+        });
+        card.addEventListener('mouseleave', () => {
+          hoverPaused = false;
+          setRingmasterPose(dialogueIdx);
+        });
+      });
+      resetDialogueTimer();
+
+      // Smooth Mouse Parallax on TOP (Background Circus vs Foreground Ringmaster)
+      const pBg = document.getElementById('parallax-bg');
+      const pChar = document.getElementById('parallax-ringmaster');
+      if (pBg && pChar) {
+        let targetX = 0, targetY = 0, curX = 0, curY = 0;
+        window.addEventListener('pointermove', (e) => {
+          if (state.activeRail !== 'overview') return;
+          const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+          const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+          targetX = nx;
+          targetY = ny;
+        }, { passive: true });
+
+        function tickParallax() {
+          if (state.activeRail === 'overview' || Math.abs(targetX - curX) > 0.002 || Math.abs(targetY - curY) > 0.002) {
+            curX += (targetX - curX) * 0.06;
+            curY += (targetY - curY) * 0.06;
+            pBg.style.transform = `scale(1.06) translate3d(${(-curX * 14).toFixed(2)}px, ${(-curY * 9).toFixed(2)}px, 0)`;
+            pChar.style.transform = `translate3d(${(curX * 22).toFixed(2)}px, ${(curY * 12).toFixed(2)}px, 0)`;
+          }
+          requestAnimationFrame(tickParallax);
+        }
+        requestAnimationFrame(tickParallax);
+      }
+    });
+  </script>
+</body>
+</html>
