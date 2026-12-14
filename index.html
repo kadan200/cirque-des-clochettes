@@ -85,6 +85,11 @@
       transition: background 0.25s ease, border-color 0.25s ease;
     }
 
+    /* 枠線を残すボタン：エリア選択と「プロンプトを作る」 */
+    .liquid-glass-btn.btn-lined {
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
     .liquid-glass-btn:hover {
       background: rgba(255, 255, 255, 0.09);
       border-color: rgba(255, 255, 255, 0.36);
@@ -618,42 +623,42 @@
         </div>
 
         <div class="reveal-actions grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
-          <button type="button" data-scroll-to="area-01" class="flex items-center justify-between gap-2 px-3.5 py-2.5 liquid-glass-btn group">
+          <button type="button" data-scroll-to="area-01" class="flex items-center justify-between gap-2 px-3.5 py-2.5 liquid-glass-btn btn-lined group">
             <span class="flex items-center gap-2 min-w-0">
               <span class="text-[11px] font-mono-tech text-[#F5A638] shrink-0">01</span>
               <span class="text-xs sm:text-[13px] text-[#F4EFE6] truncate">チケット売場</span>
             </span>
             <span class="text-[11px] font-mono-tech text-[#8F9BB0] group-hover:text-[#F5A638] transition-colors shrink-0">→</span>
           </button>
-          <button type="button" data-scroll-to="area-02" class="flex items-center justify-between gap-2 px-3.5 py-2.5 liquid-glass-btn group">
+          <button type="button" data-scroll-to="area-02" class="flex items-center justify-between gap-2 px-3.5 py-2.5 liquid-glass-btn btn-lined group">
             <span class="flex items-center gap-2 min-w-0">
               <span class="text-[11px] font-mono-tech text-[#F5A638] shrink-0">02</span>
               <span class="text-xs sm:text-[13px] text-[#F4EFE6] truncate">中央広場</span>
             </span>
             <span class="text-[11px] font-mono-tech text-[#8F9BB0] group-hover:text-[#F5A638] transition-colors shrink-0">→</span>
           </button>
-          <button type="button" data-scroll-to="area-03" class="flex items-center justify-between gap-2 px-3.5 py-2.5 liquid-glass-btn group">
+          <button type="button" data-scroll-to="area-03" class="flex items-center justify-between gap-2 px-3.5 py-2.5 liquid-glass-btn btn-lined group">
             <span class="flex items-center gap-2 min-w-0">
               <span class="text-[11px] font-mono-tech text-[#F5A638] shrink-0">03</span>
               <span class="text-xs sm:text-[13px] text-[#F4EFE6] truncate">回転木馬</span>
             </span>
             <span class="text-[11px] font-mono-tech text-[#8F9BB0] group-hover:text-[#F5A638] transition-colors shrink-0">→</span>
           </button>
-          <button type="button" data-scroll-to="area-04" class="flex items-center justify-between gap-2 px-3.5 py-2.5 liquid-glass-btn group">
+          <button type="button" data-scroll-to="area-04" class="flex items-center justify-between gap-2 px-3.5 py-2.5 liquid-glass-btn btn-lined group">
             <span class="flex items-center gap-2 min-w-0">
               <span class="text-[11px] font-mono-tech text-[#F5A638] shrink-0">04</span>
               <span class="text-xs sm:text-[13px] text-[#F4EFE6] truncate">ドリンク屋台</span>
             </span>
             <span class="text-[11px] font-mono-tech text-[#8F9BB0] group-hover:text-[#F5A638] transition-colors shrink-0">→</span>
           </button>
-          <button type="button" data-scroll-to="area-05" class="flex items-center justify-between gap-2 px-3.5 py-2.5 liquid-glass-btn group">
+          <button type="button" data-scroll-to="area-05" class="flex items-center justify-between gap-2 px-3.5 py-2.5 liquid-glass-btn btn-lined group">
             <span class="flex items-center gap-2 min-w-0">
               <span class="text-[11px] font-mono-tech text-[#F5A638] shrink-0">05</span>
               <span class="text-xs sm:text-[13px] text-[#F4EFE6] truncate">主天幕</span>
             </span>
             <span class="text-[11px] font-mono-tech text-[#8F9BB0] group-hover:text-[#F5A638] transition-colors shrink-0">→</span>
           </button>
-          <button type="button" data-scroll-to="area-06" class="flex items-center justify-between gap-2 px-3.5 py-2.5 liquid-glass-btn group">
+          <button type="button" data-scroll-to="area-06" class="flex items-center justify-between gap-2 px-3.5 py-2.5 liquid-glass-btn btn-lined group">
             <span class="flex items-center gap-2 min-w-0">
               <span class="text-[11px] font-mono-tech text-[#F5A638] shrink-0">06</span>
               <span class="text-xs sm:text-[13px] text-[#F4EFE6] truncate">古い客車</span>
@@ -1595,7 +1600,7 @@
               <button
                 type="button"
                 data-use-area="${area.title}"
-                class="inline-flex items-center gap-1.5 px-4 py-2.5 text-[11px] font-mono-tech tracking-wider uppercase liquid-glass-btn text-[#F4EFE6] hover:text-[#F5A638]"
+                class="inline-flex items-center gap-1.5 px-4 py-2.5 text-[11px] font-mono-tech tracking-wider uppercase liquid-glass-btn btn-lined text-[#F4EFE6] hover:text-[#F5A638]"
               >
                 <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
                 <span>プロンプトを作る</span>
