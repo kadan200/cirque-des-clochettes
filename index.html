@@ -987,10 +987,10 @@
             <div>
               <h3 class="text-xl md:text-2xl text-[#F4EFE6]">エリア別</h3>
               <p class="text-xs text-[#9BA6B8] mt-1">
-                外観・内観・三面図をサムネイルで切り替え閲覧できます。右下の保存アイコンから、収録画像と背景生成用プロンプト（<span class="font-mono-tech text-[#D2D8E4]">prompt.txt</span>）一式をZIPでまとめて保存できます。
+                外観・内観・三面図をサムネイルで切り替え閲覧できます。右下の保存アイコンから、収録画像一式をZIPでまとめて保存できます。
               </p>
             </div>
-            <span class="text-[11px] font-mono-tech tracking-widest text-[#F5A638] uppercase shrink-0">IMG + 3-VIEW + PROMPT.TXT / ZIP</span>
+            <span class="text-[11px] font-mono-tech tracking-widest text-[#F5A638] uppercase shrink-0">IMG + 3-VIEW / ZIP</span>
           </div>
           <div id="area-downloads-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             <!-- Populated by JS -->
@@ -1689,43 +1689,6 @@
       return assets;
     }
 
-    function buildAreaPromptTxt(area, assets) {
-      const p = AREA_BG_PROMPTS[area.id] || { ja: '', en: '' };
-      const fileList = assets.map((a) => `- ${a.filename} (${a.label})`).join('\n');
-      return [
-        `============================================================`,
-        `移動サーカス《シルク・デ・クロシェット / Cirque des Clochettes》`,
-        `${area.no}：${area.title} (${area.sub})`,
-        `背景生成用プロンプト＆素材仕様書`,
-        `============================================================`,
-        ``,
-        `■ 収録ファイル`,
-        fileList,
-        `- prompt.txt（本ファイル）`,
-        ``,
-        `■ キャラクター配置メモ`,
-        area.ocTip,
-        ``,
-        `■ 共通美術ルール（1から背景を生成する際の指定）`,
-        `- 質感：手仕事と不完全性（厚紙・ウールフェルト・太いステッチ・古材・木製糸巻き・真鍮鈴・ベルベットリボン・釣り糸・毛糸と綿）`,
-        `- 禁止要素：歯車なし / 実在作家・作品名なし / 人物なし`,
-        `- 公式カラー：Prussian Blue #172A46 / Sepia Brown #5A3E2B / Peacock Turquoise #286B70 / Cranberry Red #9A2B36 / Forest Green #2E5339 / Saffron Mustard #D69A32 / Warm Amber #F5A638`,
-        ``,
-        `------------------------------------------------------------`,
-        `[日本語プロンプト（テキストから背景を1から生成する場合）]`,
-        `------------------------------------------------------------`,
-        p.ja,
-        ``,
-        `------------------------------------------------------------`,
-        `[English Prompt (Text-to-Image Background Generation)]`,
-        `------------------------------------------------------------`,
-        p.en,
-        ``,
-        `※ X投稿時はハッシュタグ #シルクデクロシェット散策 を添えてお楽しみください。`,
-        `主催：mosslet / かだん`,
-      ].join('\n');
-    }
-
     // Minimal zero-dependency Store-mode ZIP builder (UTF-8 filenames + CRC32)
     const CRC32_TABLE = (() => {
       const t = new Uint32Array(256);
@@ -1819,8 +1782,6 @@
         const buf = await res.arrayBuffer();
         entries.push({ name: item.filename, data: new Uint8Array(buf) });
       }
-      const promptText = '\uFEFF' + buildAreaPromptTxt(area, assets);
-      entries.push({ name: 'prompt.txt', data: new TextEncoder().encode(promptText) });
 
       const blob = createZipBlob(entries);
       const url = URL.createObjectURL(blob);
@@ -1831,7 +1792,7 @@
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 4000);
-      showToast(`${area.no} 素材一式ZIP（画像${assets.length}点＋prompt.txt）を保存しました`);
+      showToast(`${area.no} 素材一式ZIP（画像${assets.length}点）を保存しました`);
     }
 
     const archiveCardIdx = {};
@@ -1882,14 +1843,14 @@
                   ${area.ocTip}
                 </p>
                 <div class="text-[11px] font-mono-tech text-[#8F9BB0] mt-2">
-                  ZIP収録：${packLabels}・prompt.txt
+                  ZIP収録：${packLabels}
                 </div>
               </div>
               <button
                 type="button"
                 data-download-pack="${area.id}"
                 aria-label="${area.title}の素材一式ZIPをダウンロード"
-                title="一式ZIPをダウンロード（${packLabels}＋prompt.txt）"
+                title="一式ZIPをダウンロード（${packLabels}）"
                 class="shrink-0 w-10 h-10 inline-flex items-center justify-center border border-[#2A4369] text-[#F4EFE6] hover:border-[#F5A638] hover:text-[#F5A638] hover:bg-[#F5A638]/10 transition-colors"
               >
                 <i data-lucide="download" class="w-4 h-4"></i>
@@ -2192,7 +2153,7 @@
           : '2枚目のキャラクターを自然に配置してください。キャラクターは';
         prompt = `1枚目の背景画像（サーカスの「${area.title}${viewSuffix}」）の中に、${charClause}${poseText}様子です。${moodClause}背景の建物や小物の配置・質感は1枚目のまま維持してください。`;
       } else {
-        const baseArtDirection = '【アートディレクション基盤】手仕事と不完全性のある夜間ミニチュア舞台セット写真調（古材・厚紙・太い手縫いステッチのウールフェルト・マットな紙細工・木製糸巻き・真鍮の小さな鈴・ベルベットリボン）。冷たいプルシアンブルーの夜空と濃い琥珀色のランタン光による光温度対比、深紅・青緑・深緑・山吹色を基調とした落ち着いた手仕事発色。禁止要素：歯車なし、実在作家・作品名なし。';
+        const baseArtDirection = '【アートディレクション基盤】手仕事と不完全性のある夜間ミニチュア舞台セット写真調（古材・厚紙・太い手縫いステッチのウールフェルト・マットな紙細工・木製糸巻き・真鍮の小さな鈴・ベルベットリボン）。冷たいプルシアンブルーの夜空と濃い琥珀色のランタン光による光温度対比、深紅・青緑・深緑・山吹色を基調とした落ち着いた手仕事発色。歯車は描かない。';
         const bgDesc = getViewBgDescriptionJa(area, view.label);
         if (state.ocCount === 'none') {
           const extraLine = bgMoodExtra ? `\n${bgMoodExtra}` : '';
