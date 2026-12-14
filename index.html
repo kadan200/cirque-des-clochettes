@@ -72,7 +72,7 @@
       background: rgba(255, 255, 255, 0.03);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid transparent;
       text-shadow: 0 1px 4px rgba(7, 14, 24, 0.55);
     }
 
@@ -80,7 +80,7 @@
       background: rgba(255, 255, 255, 0.03);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid transparent;
       text-shadow: 0 1px 4px rgba(7, 14, 24, 0.55);
       transition: background 0.25s ease, border-color 0.25s ease;
     }
@@ -92,11 +92,11 @@
 
     /* Clean hairline border accent */
     .stitched-box {
-      border: 1px solid rgba(42, 67, 105, 0.85);
+      border: 1px solid transparent;
     }
 
     .stitched-divider {
-      border-top: 1px solid rgba(244, 239, 230, 0.14);
+      border-top: 1px solid transparent;
     }
 
     /* Warm amber lantern glow */
@@ -676,7 +676,7 @@
       data-rail-label="PROMPT"
       data-nav-group="prompt"
       data-bg-id="none"
-      class="snap-section snap-flow relative cirque-night-pattern border-t border-b border-[#1E3354] flex items-center"
+      class="snap-section snap-flow relative cirque-night-pattern flex items-center"
     >
       <div class="py-24 md:py-28 px-5 sm:px-8 md:px-12 max-w-[1360px] mx-auto w-full">
         <div class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -737,7 +737,7 @@
             </div>
 
             <!-- 選択中エリアのミニプレビュー＆背景単体DLバー -->
-            <div id="muse-area-bar" class="flex items-center gap-3 p-2.5 mb-3 bg-[#0B1422] border border-[#1E3354]">
+            <div id="muse-area-bar" class="flex items-center gap-3 p-2.5 mb-3 bg-[#0B1422]">
               <button
                 id="muse-bg-thumb-btn"
                 type="button"
@@ -793,7 +793,7 @@
               />
             </div>
 
-            <pre id="muse-output" class="flex-1 whitespace-pre-wrap text-xs leading-relaxed text-[#D8DEE9] p-4 bg-[#0B1422] border border-[#1E3354] font-sans"></pre>
+            <pre id="muse-output" class="flex-1 whitespace-pre-wrap text-xs leading-relaxed text-[#D8DEE9] p-4 bg-[#0B1422] font-sans"></pre>
           </div>
 
           <div id="x-post-card" class="p-7 sm:p-8 stitched-box bg-[#101D30]/90 flex flex-col">
@@ -842,7 +842,7 @@
               </div>
             </div>
 
-            <pre id="xpost-output" class="flex-1 whitespace-pre-wrap text-xs leading-relaxed text-[#D8DEE9] p-4 bg-[#0B1422] border border-[#1E3354] font-sans"></pre>
+            <pre id="xpost-output" class="flex-1 whitespace-pre-wrap text-xs leading-relaxed text-[#D8DEE9] p-4 bg-[#0B1422] font-sans"></pre>
           </div>
         </div>
 
@@ -873,7 +873,7 @@
                   <i data-lucide="copy" class="w-3.5 h-3.5"></i><span>コピー</span>
                 </button>
               </div>
-              <pre id="style-prompt" class="whitespace-pre-wrap break-words text-xs leading-relaxed text-[#D8DEE9] p-4 bg-[#0B1422] border border-[#1E3354] font-sans">@cirque_des_clochettes 添付したキャラクターを、冬の夜の移動サーカスの広場に立たせてください。絵柄、髪型、目の色、服、持ち物は変えないでください。横長16:9。</pre>
+              <pre id="style-prompt" class="whitespace-pre-wrap break-words text-xs leading-relaxed text-[#D8DEE9] p-4 bg-[#0B1422] font-sans">@cirque_des_clochettes 添付したキャラクターを、冬の夜の移動サーカスの広場に立たせてください。絵柄、髪型、目の色、服、持ち物は変えないでください。横長16:9。</pre>
               <ul class="mt-4 space-y-1.5 text-[11px] text-[#9BA6B8] leading-relaxed">
                 <li>・18歳以上で、Geminiへのログインと履歴の保存オンが必要です</li>
                 <li>・仕事・学校のアカウントでは使えない場合があります</li>
@@ -887,13 +887,13 @@
             <h5 class="text-xs text-[#F4EFE6] mb-2">人形のキャラクター</h5>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
               <figure class="m-0 min-w-0">
-                <button type="button" data-open-style-sample="0" aria-label="元の画像を拡大表示" class="block w-full overflow-hidden border border-[#2A4369] hover:border-[#F5A638] transition-colors focus:outline-none">
+                <button type="button" data-open-style-sample="0" aria-label="元の画像を拡大表示" class="block w-full overflow-hidden border border-transparent hover:border-[#F5A638] transition-colors focus:outline-none">
                   <img src="images/style_sample_wolf_source.jpg" alt="青いコートを着た狼の子の人形の三面図" loading="lazy" decoding="async" class="block w-full h-auto" />
                 </button>
                 <figcaption class="text-[11px] text-[#9BA6B8] mt-2">元の画像</figcaption>
               </figure>
               <figure class="m-0 min-w-0">
-                <button type="button" data-open-style-sample="1" aria-label="生成例を拡大表示" class="block w-full overflow-hidden border border-[#2A4369] hover:border-[#F5A638] transition-colors focus:outline-none">
+                <button type="button" data-open-style-sample="1" aria-label="生成例を拡大表示" class="block w-full overflow-hidden border border-transparent hover:border-[#F5A638] transition-colors focus:outline-none">
                   <img src="images/style_sample_wolf_result.jpg" alt="雪の積もるサーカス広場で手を振る狼の子と、帽子を上げる団長" loading="lazy" decoding="async" class="block w-full h-auto" />
                 </button>
                 <figcaption class="text-[11px] text-[#9BA6B8] mt-2">生成例</figcaption>
@@ -902,13 +902,13 @@
             <h5 class="text-xs text-[#F4EFE6] mt-6 mb-2">2Dフラットイラストのキャラクター</h5>
             <div class="grid grid-cols-1 md:grid-cols-[3fr_8fr] gap-4 items-start">
               <figure class="m-0 min-w-0 w-2/3 mx-auto md:w-full">
-                <button type="button" data-open-style-sample="2" aria-label="元の画像（2D）を拡大表示" class="block w-full overflow-hidden border border-[#2A4369] hover:border-[#F5A638] transition-colors focus:outline-none">
+                <button type="button" data-open-style-sample="2" aria-label="元の画像（2D）を拡大表示" class="block w-full overflow-hidden border border-transparent hover:border-[#F5A638] transition-colors focus:outline-none">
                   <img src="images/style_sample_2d_source.jpg" alt="巻き角と三つ編みの子の2Dイラスト" loading="lazy" decoding="async" class="block w-full h-auto" />
                 </button>
                 <figcaption class="text-[11px] text-[#9BA6B8] mt-2">元の画像（2D）</figcaption>
               </figure>
               <figure class="m-0 min-w-0 ">
-                <button type="button" data-open-style-sample="3" aria-label="生成例（2D）を拡大表示" class="block w-full overflow-hidden border border-[#2A4369] hover:border-[#F5A638] transition-colors focus:outline-none">
+                <button type="button" data-open-style-sample="3" aria-label="生成例（2D）を拡大表示" class="block w-full overflow-hidden border border-transparent hover:border-[#F5A638] transition-colors focus:outline-none">
                   <img src="images/style_sample_2d_result.jpg" alt="2Dの絵柄のまま、サーカス広場で団長と並ぶ子" loading="lazy" decoding="async" class="block w-full h-auto" />
                 </button>
                 <figcaption class="text-[11px] text-[#9BA6B8] mt-2">生成例（2D）</figcaption>
@@ -926,7 +926,7 @@
       data-rail-label="ASSETS"
       data-nav-group="materials"
       data-bg-id="none"
-      class="snap-section snap-flow relative cirque-night-pattern border-b border-[#1E3354]"
+      class="snap-section snap-flow relative cirque-night-pattern"
     >
       <div class="py-24 md:py-32 px-5 sm:px-8 md:px-12 max-w-[1360px] mx-auto">
         <div class="mb-14 flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -948,12 +948,12 @@
             <span class="text-[11px] font-mono-tech tracking-widest text-[#F5A638] uppercase shrink-0">JPG / 16:9</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div class="group border border-[#1E3354] hover:border-[#D69A32]/70 bg-[#101D30]/85 flex flex-col transition-colors">
+            <div class="group bg-[#101D30]/85 flex flex-col transition-colors">
               <button type="button" data-open-venue="0" aria-label="夜のサーカス全景を拡大表示" class="relative aspect-video w-full overflow-hidden bg-[#0B1422] focus:outline-none">
                 <img src="images/top_circus_bg.jpg" alt="夜のサーカス全景" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-[1.03] transition-all duration-500" />
-                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 text-[11px] font-mono-tech tracking-widest bg-[#0B1422]/80 border border-white/15 text-[#F5A638]">TOP</span>
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 text-[11px] font-mono-tech tracking-widest bg-[#0B1422]/80 text-[#F5A638]">TOP</span>
               </button>
-              <div class="p-4 flex items-start justify-between gap-3 flex-1 border-t border-[#1E3354]">
+              <div class="p-4 flex items-start justify-between gap-3 flex-1">
                 <div class="min-w-0 flex-1">
                   <div class="text-sm text-[#F4EFE6] leading-snug">夜のサーカス全景</div>
                   <p class="text-[11px] text-[#9BA6B8] leading-relaxed mt-1.5">TOPページの背景。テントが並ぶ夜の入口の景色です。</p>
@@ -963,12 +963,12 @@
                 </a>
               </div>
             </div>
-            <div class="group border border-[#1E3354] hover:border-[#D69A32]/70 bg-[#101D30]/85 flex flex-col transition-colors">
+            <div class="group bg-[#101D30]/85 flex flex-col transition-colors">
               <button type="button" data-open-venue="1" aria-label="サーカス会場マップを拡大表示" class="relative aspect-video w-full overflow-hidden bg-[#0B1422] focus:outline-none">
                 <img src="images/areas_overview_map.jpg" alt="サーカス会場マップ" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-[1.03] transition-all duration-500" />
-                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 text-[11px] font-mono-tech tracking-widest bg-[#0B1422]/80 border border-white/15 text-[#F5A638]">MAP</span>
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 text-[11px] font-mono-tech tracking-widest bg-[#0B1422]/80 text-[#F5A638]">MAP</span>
               </button>
-              <div class="p-4 flex items-start justify-between gap-3 flex-1 border-t border-[#1E3354]">
+              <div class="p-4 flex items-start justify-between gap-3 flex-1">
                 <div class="min-w-0 flex-1">
                   <div class="text-sm text-[#F4EFE6] leading-snug">サーカス会場マップ</div>
                   <p class="text-[11px] text-[#9BA6B8] leading-relaxed mt-1.5">AREASの背景。6つのエリアを見渡す俯瞰の景色です。</p>
@@ -1006,7 +1006,7 @@
       data-rail-label="HOST"
       data-nav-group="host"
       data-bg-id="none"
-      class="snap-section snap-flow relative cirque-night-pattern border-b border-[#1E3354] flex items-center"
+      class="snap-section snap-flow relative cirque-night-pattern flex items-center"
     >
       <div class="py-24 md:py-28 px-5 sm:px-8 md:px-12 max-w-[1360px] mx-auto w-full">
         <p class="reveal-meta text-[11px] font-mono-tech tracking-[0.28em] text-[#F5A638] uppercase mb-3">
@@ -1805,7 +1805,7 @@
         const first = assets[0];
         const packLabels = assets.map((a) => a.label).join('・');
         return `
-          <div class="group border border-[#1E3354] hover:border-[#D69A32]/70 bg-[#101D30]/85 flex flex-col transition-colors" data-archive-card="${area.id}">
+          <div class="group bg-[#101D30]/85 flex flex-col transition-colors" data-archive-card="${area.id}">
             <button
               type="button"
               data-open-pack-lightbox="${area.id}"
@@ -1817,13 +1817,13 @@
                 alt="${first.title}"
                 class="w-full h-full object-cover group-hover:scale-[1.03] transition-all duration-500"
               />
-              <span class="absolute top-2.5 left-2.5 px-2 py-0.5 text-[11px] font-mono-tech tracking-widest bg-[#0B1422]/80 border border-white/15 text-[#F5A638]">
+              <span class="absolute top-2.5 left-2.5 px-2 py-0.5 text-[11px] font-mono-tech tracking-widest bg-[#0B1422]/80 text-[#F5A638]">
                 ${area.no}
               </span>
             </button>
 
             <!-- Minimal Thumbnail Switcher Strip -->
-            <div class="flex items-center border-t border-b border-[#1E3354] bg-[#0B1422]/70 overflow-x-auto no-scrollbar">
+            <div class="flex items-center bg-[#0B1422]/70 overflow-x-auto no-scrollbar">
               ${assets.map((asset, aIdx) => `
                 <button
                   type="button"
