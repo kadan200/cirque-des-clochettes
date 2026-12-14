@@ -328,6 +328,22 @@
       .reveal-meta,
       .reveal-actions { transform: none; transition: opacity 0.2s linear; }
     }
+    /* 幅の狭いスマホでもメニューボタンが画面内に収まるようにする */
+    @media (max-width: 399px) {
+      #site-header { gap: 0.5rem; }
+      #site-header > div { gap: 0.25rem; }
+      .header-title > span {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        letter-spacing: 0.02em;
+        font-feature-settings: "palt";
+      }
+      .header-title > span:first-child { font-size: 13px; letter-spacing: 0.08em; }
+    }
+    @media (max-width: 339px) {
+      .header-title > span:last-child { font-size: 10px; }
+    }
   </style>
 </head>
 <body class="riso-grain antialiased selection:bg-[#F5A638] selection:text-[#0B1422]">
@@ -369,7 +385,7 @@
        Layer 2: Fixed UI (Header / Right Vertical Hairline Rail / Clean Toggle / Scroll Hint)
   ========================================================= -->
   <header id="site-header" class="fixed top-0 left-0 right-0 z-50 px-4 sm:px-8 md:px-12 py-4 flex items-center justify-between gap-4 bg-gradient-to-b from-[#0B1422]/90 via-[#0B1422]/55 to-transparent">
-    <button type="button" data-scroll-to="overview" class="text-left focus:outline-none group shrink-0">
+    <button type="button" data-scroll-to="overview" class="header-title text-left focus:outline-none group min-w-0">
       <span class="block text-sm sm:text-base md:text-xl tracking-[0.18em] uppercase text-[#F4EFE6] group-hover:text-[#F5A638] transition-colors">
         Cirque des Clochettes
       </span>
@@ -591,7 +607,7 @@
       <div class="relative z-10 w-full max-w-[1320px] mx-auto">
         <div class="max-w-2xl mb-5">
           <p class="reveal-meta text-[11px] font-mono-tech tracking-[0.28em] text-[#F5A638] uppercase mb-2">
-            AREAS — SIX PLACES IN THE CIRCUS
+            02 / AREAS
           </p>
           <h2 class="reveal-title text-2xl sm:text-4xl font-normal text-[#F4EFE6] leading-tight riso-shift mb-2">
             会場案内
@@ -666,7 +682,7 @@
         <div class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
             <p class="text-[11px] font-mono-tech tracking-[0.28em] text-[#F5A638] uppercase mb-3">
-              03 / PROMPT &amp; X POST
+              03 / PROMPT
             </p>
             <h2 class="text-3xl md:text-5xl font-normal text-[#F4EFE6]">プロンプトと投稿文</h2>
           </div>
@@ -832,7 +848,7 @@
 
         <!-- Gemini用 共有ビジュアルスタイル -->
         <div id="gemini-style" class="mt-8 p-7 sm:p-8 stitched-box bg-[#101D30]/90">
-          <p class="text-[11px] font-mono-tech tracking-[0.28em] text-[#F5A638] uppercase mb-2">GEMINI SHARED STYLE — 任意</p>
+          <p class="text-[11px] font-mono-tech tracking-[0.28em] text-[#F5A638] uppercase mb-2">任意</p>
           <h3 class="text-xl md:text-2xl text-[#F4EFE6] mb-3"><span class="inline-block">Gemini用</span> <span class="inline-block">スタイル</span></h3>
           <p class="text-xs sm:text-sm text-[#D8DEE9] leading-relaxed max-w-3xl">
             手仕事の舞台セットと、冬の夜の灯り。このサーカスの空気を、Geminiで再現しやすくする共有スタイルです。使わなくても参加できます。
@@ -916,7 +932,7 @@
         <div class="mb-14 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
             <p class="text-[11px] font-mono-tech tracking-[0.28em] text-[#F5A638] uppercase mb-3">
-              04 / ASSETS &amp; PRODUCTION BIBLE
+              04 / ASSETS
             </p>
             <h2 class="text-3xl md:text-5xl font-normal text-[#F4EFE6]">素材と設定</h2>
           </div>
@@ -927,7 +943,7 @@
           <div class="lg:col-span-6 p-7 sm:p-8 stitched-box bg-[#101D30]/85">
             <div class="flex items-center gap-2 text-xs font-mono-tech tracking-[0.22em] text-[#F5A638] uppercase mb-6">
               <i data-lucide="layers" class="w-4 h-4"></i>
-              <span>Art Direction &amp; Material Rules</span>
+              <span>Art Rules</span>
             </div>
             <ul class="space-y-5 text-sm md:text-[15px] text-[#D2D8E4] leading-relaxed">
               <li class="flex gap-3">
@@ -958,7 +974,7 @@
             <div class="flex items-center justify-between gap-2 mb-6">
               <div class="flex items-center gap-2 text-xs font-mono-tech tracking-[0.22em] text-[#F5A638] uppercase">
                 <i data-lucide="compass" class="w-4 h-4"></i>
-                <span>Official Ink &amp; Light Palette</span>
+                <span>Color Palette</span>
               </div>
               <span class="text-[11px] font-mono-tech text-[#8F9BB0]">クリックでHEXコピー</span>
             </div>
@@ -972,7 +988,7 @@
         <div id="materials-venue" class="mb-12">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
             <div>
-              <h3 class="text-xl md:text-2xl text-[#F4EFE6]">全景の背景</h3>
+              <h3 class="text-xl md:text-2xl text-[#F4EFE6]">全景</h3>
               <p class="text-xs text-[#9BA6B8] mt-1">TOPと会場案内で使っている背景です。サムネイルで拡大、右下の保存アイコンで画像を保存できます。</p>
             </div>
             <span class="text-[11px] font-mono-tech tracking-widest text-[#F5A638] uppercase shrink-0">JPG / 16:9</span>
@@ -1015,7 +1031,7 @@
         <div id="materials-backgrounds" class="mb-12">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
             <div>
-              <h3 class="text-xl md:text-2xl text-[#F4EFE6]">エリア別の素材</h3>
+              <h3 class="text-xl md:text-2xl text-[#F4EFE6]">エリア別</h3>
               <p class="text-xs text-[#9BA6B8] mt-1">
                 外観・内観・三面図をサムネイルで切り替え閲覧できます。右下の保存アイコンから、収録画像と背景生成用プロンプト（<span class="font-mono-tech text-[#D2D8E4]">prompt.txt</span>）一式をZIPでまとめて保存できます。
               </p>
@@ -1066,7 +1082,7 @@
           <div class="lg:col-span-6">
             <div class="flex items-center gap-2 text-xs font-mono-tech tracking-[0.22em] text-[#F5A638] uppercase mb-3">
               <i data-lucide="user" class="w-4 h-4"></i>
-              <span>Guide / Ringmaster</span>
+              <span>Ringmaster</span>
             </div>
             <h3 class="text-2xl md:text-3xl text-[#F4EFE6] mb-4">
               シルクハット頭の操り人形団長
