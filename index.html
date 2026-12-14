@@ -468,7 +468,7 @@
       </button>
       <button type="button" data-nav="materials" data-scroll-to="materials" data-close-mobile-nav class="mobile-nav-btn flex items-baseline justify-between py-4 border-b border-[#1E3354]/80 text-left transition-colors">
         <span class="mobile-nav-label text-xs font-mono-tech tracking-[0.24em] uppercase text-[#F4EFE6]">ASSETS</span>
-        <span class="text-[11px] text-[#8F9BB0]">素材と設定</span>
+        <span class="text-[11px] text-[#8F9BB0]">素材</span>
       </button>
       <button type="button" data-nav="host" data-scroll-to="host" data-close-mobile-nav class="mobile-nav-btn flex items-baseline justify-between py-4 border-b border-[#1E3354]/80 text-left transition-colors">
         <span class="mobile-nav-label text-xs font-mono-tech tracking-[0.24em] uppercase text-[#F4EFE6]">CHARACTER</span>
@@ -934,53 +934,7 @@
             <p class="text-[11px] font-mono-tech tracking-[0.28em] text-[#F5A638] uppercase mb-3">
               04 / ASSETS
             </p>
-            <h2 class="text-3xl md:text-5xl font-normal text-[#F4EFE6]">素材と設定</h2>
-          </div>
-        </div>
-
-        <!-- 美術ルール＆公式カラーパレット -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-20">
-          <div class="lg:col-span-6 p-7 sm:p-8 stitched-box bg-[#101D30]/85">
-            <div class="flex items-center gap-2 text-xs font-mono-tech tracking-[0.22em] text-[#F5A638] uppercase mb-6">
-              <i data-lucide="layers" class="w-4 h-4"></i>
-              <span>Art Rules</span>
-            </div>
-            <ul class="space-y-5 text-sm md:text-[15px] text-[#D2D8E4] leading-relaxed">
-              <li class="flex gap-3">
-                <span class="font-mono-tech text-[11px] text-[#F5A638] mt-1 shrink-0">01</span>
-                <div>
-                  <strong class="text-[#F4EFE6] font-medium">手仕事と不完全性：</strong>
-                  厚紙、ウールフェルト、太い糸のステッチ、針金、透明な釣り糸、綿・毛糸、古材、木製糸巻き、真鍮の小さな鈴、ベルベットリボン、タッセルで世界を構築します。
-                </div>
-              </li>
-              <li class="flex gap-3">
-                <span class="font-mono-tech text-[11px] text-[#F5A638] mt-1 shrink-0">02</span>
-                <div>
-                  <strong class="text-[#F4EFE6] font-medium">紙とインクのマットな質感：</strong>
-                  看板や切り絵の雪には、ざらりとした紙肌とツヤを抑えた柔らかな発色を取り入れ、古絵本のような温もりを保ちます。
-                </div>
-              </li>
-              <li class="flex gap-3">
-                <span class="font-mono-tech text-[11px] text-[#F5A638] mt-1 shrink-0">03</span>
-                <div>
-                  <strong class="text-[#F4EFE6] font-medium">光温度の対比とキャラクター調和設計：</strong>
-                  冷たいプルシアンブルーの夜空に対し、テント・屋台・客車から滲む濃い琥珀色の灯りを対比。手前の床面に十分な余白と琥珀色の照り返しを設け、どの画風のキャラクターも自然に馴染みます。
-                </div>
-              </li>
-            </ul>
-          </div>
-
-          <div class="lg:col-span-6 p-7 sm:p-8 stitched-box bg-[#101D30]/85">
-            <div class="flex items-center justify-between gap-2 mb-6">
-              <div class="flex items-center gap-2 text-xs font-mono-tech tracking-[0.22em] text-[#F5A638] uppercase">
-                <i data-lucide="compass" class="w-4 h-4"></i>
-                <span>Color Palette</span>
-              </div>
-              <span class="text-[11px] font-mono-tech text-[#8F9BB0]">クリックでHEXコピー</span>
-            </div>
-            <div id="palette-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <!-- Populated by JS -->
-            </div>
+            <h2 class="text-3xl md:text-5xl font-normal text-[#F4EFE6]">素材</h2>
           </div>
         </div>
 
@@ -1232,16 +1186,6 @@
     // ============================================================
     // Data Definitions
     // ============================================================
-    const PALETTE = [
-      { name: 'Prussian Blue', jp: 'プルシアンブルー（夜空）', hex: '#172A46' },
-      { name: 'Sepia Brown', jp: 'セピアブラウン（古材・厚紙）', hex: '#5A3E2B' },
-      { name: 'Peacock Turquoise', jp: 'ピーコックターコイズ', hex: '#286B70' },
-      { name: 'Cranberry Red', jp: 'クランベリーレッド', hex: '#9A2B36' },
-      { name: 'Forest Green', jp: 'フォレストグリーン', hex: '#2E5339' },
-      { name: 'Saffron Mustard', jp: 'サフランマスタード', hex: '#D69A32' },
-      { name: 'Warm Amber Light', jp: '濃い琥珀色の灯り', hex: '#F5A638' },
-    ];
-
     const AREAS = [
       {
         id: 'area-01',
@@ -2072,26 +2016,6 @@
       }
     }
 
-    function renderPalette() {
-      const grid = document.getElementById('palette-grid');
-      grid.innerHTML = PALETTE.map((c) => `
-        <button
-          type="button"
-          data-copy-hex="${c.hex}"
-          class="text-left flex items-center gap-3 p-2.5 border border-[#1E3354] hover:border-[#F5A638]/70 bg-[#0B1422]/90 transition-colors group"
-        >
-          <span class="w-9 h-9 shrink-0 border border-white/20 shadow-inner" style="background-color: ${c.hex};"></span>
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-mono-tech text-[#F4EFE6] truncate">${c.name}</span>
-              <span class="text-[11px] font-mono-tech text-[#F5A638] opacity-80 group-hover:opacity-100">${c.hex}</span>
-            </div>
-            <div class="text-[11px] text-[#9BA6B8] truncate mt-0.5">${c.jp}</div>
-          </div>
-        </button>
-      `).join('');
-    }
-
     function buildRail() {
       const rail = document.getElementById('rail-indicator');
       if (!rail) return;
@@ -2383,7 +2307,6 @@ ${ocLine}${memoLine}
     document.addEventListener('DOMContentLoaded', () => {
       renderAreaBackgrounds();
       renderAreas();
-      renderPalette();
       renderAreaDownloads();
       const venueItems = [
         { src: 'images/top_circus_bg.jpg', title: '夜のサーカス全景', code: 'TOP', filename: 'cirque_top_background.jpg' },
@@ -2491,13 +2414,6 @@ ${ocLine}${memoLine}
         if (dlPackBtn) {
           const areaId = dlPackBtn.getAttribute('data-download-pack');
           downloadAreaPackZip(areaId);
-          return;
-        }
-
-        const hexBtn = e.target.closest('[data-copy-hex]');
-        if (hexBtn) {
-          const hex = hexBtn.getAttribute('data-copy-hex');
-          copyToClipboard(hex, `カラーコード ${hex} をコピーしました`);
           return;
         }
 
