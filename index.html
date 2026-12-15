@@ -76,9 +76,12 @@
       border-color: rgba(255, 255, 255, 0.16);
     }
 
-    .liquid-glass-btn:hover {
-      background: rgba(255, 255, 255, 0.09);
-      border-color: rgba(255, 255, 255, 0.36);
+    /* ホバーは、マウスなど「ホバーできる環境」だけに効かせる（タップ後に見た目が残るのを防ぐ） */
+    @media (hover: hover) and (pointer: fine) {
+      .liquid-glass-btn:hover {
+        background: rgba(255, 255, 255, 0.09);
+        border-color: rgba(255, 255, 255, 0.36);
+      }
     }
 
     /* Clean hairline border accent */
@@ -319,6 +322,32 @@
       .reveal-meta,
       .reveal-actions { transform: none; transition: opacity 0.2s linear; }
     }
+    /* タップしたときの灰色の光を消し、代わりに押した瞬間の軽い反応を付ける */
+    html {
+      -webkit-tap-highlight-color: transparent;
+    }
+    button:active,
+    a.liquid-glass-btn:active {
+      opacity: 0.8;
+    }
+
+    /* スマホ（タッチ操作）では、入力欄と選択欄の文字を16pxにする。
+       16px未満だと、iPhoneが入力のたびに画面を拡大してしまうため。
+       見本の文字（placeholder）は、これまでの大きさのまま。 */
+    @media (pointer: coarse) {
+      input[type="text"],
+      input:not([type]),
+      textarea,
+      select,
+      select.circus-select {
+        font-size: 16px;
+      }
+      input::placeholder,
+      textarea::placeholder {
+        font-size: 12px;
+      }
+    }
+
     /* 背の低いスマホ（iPhone SEなど）では、TOPのステップボタンの補足を隠して見出しがヘッダーに被らないようにする */
     @media (max-width: 639px) and (max-height: 700px) {
       .step-sub { display: none; }
@@ -2754,11 +2783,15 @@ ${ocLine}${memoLine}
           setIntroDialogue(Number(dot.getAttribute('data-dialogue-idx')));
         });
       });
+      // 団長のポーズ切り替えは、ホバーできる環境（マウス）だけ。タッチでは、タップ後にポーズが残ってしまうため。
+      const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
       document.querySelectorAll('[data-hover-pose]').forEach((card) => {
         card.addEventListener('mouseenter', () => {
+          if (!canHover.matches) return;
           setRingmasterPose(Number(card.getAttribute('data-hover-pose')));
         });
         card.addEventListener('mouseleave', () => {
+          if (!canHover.matches) return;
           setRingmasterPose(dialogueIdx);
         });
       });
