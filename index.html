@@ -53,18 +53,6 @@
       font-family: 'Jost', 'Shippori Mincho', sans-serif;
     }
 
-    /* Subtle risograph uncoated paper grain overlay */
-    .riso-grain::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 40;
-      opacity: 0.045;
-      background-image: radial-gradient(rgba(244, 239, 230, 0.72) 0.6px, transparent 0.6px);
-      background-size: 4px 4px;
-    }
-
     /* Flat Minimal Thin Clear Glass (blur 6px, no saturate boost, ultra-light veil) */
     .liquid-glass {
       background: rgba(255, 255, 255, 0.03);
@@ -355,7 +343,7 @@
   <!-- Tailwindのコンパイル済みCSS。独自の<style>より後に読み込む（以前のCDN版と同じ優先順位にするため） -->
   <link rel="stylesheet" href="tailwind.css" />
 </head>
-<body class="riso-grain antialiased selection:bg-[#F5A638] selection:text-[#0B1422]">
+<body class="antialiased selection:bg-[#F5A638] selection:text-[#0B1422]">
 
   <!-- =========================================================
        Layer 1: Fixed Backgrounds (クロスフェード＆微ズーム)
