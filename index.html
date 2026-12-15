@@ -600,6 +600,47 @@
       </div>
     </section>
 
+    <!-- 1.5 STROLL LOG (みんなの散策記録：タグ検索ボタン + 選んだ投稿の埋め込み枠) -->
+    <section
+      id="stroll-log"
+      data-rail-id="stroll-log"
+      data-rail-label="LOG"
+      data-nav-group="overview"
+      data-bg-id="none"
+      class="snap-section snap-flow relative cirque-night-pattern flex items-center"
+    >
+      <div class="py-24 md:py-28 px-5 sm:px-8 md:px-12 max-w-[1360px] mx-auto w-full">
+        <p class="reveal-meta text-[11px] font-mono-tech tracking-[0.28em] text-[#F5A638] uppercase mb-3">
+          LOG
+        </p>
+        <h2 class="reveal-title text-3xl md:text-5xl font-normal text-[#F4EFE6] mb-4">みんなの散策記録</h2>
+        <p class="reveal-meta text-sm md:text-base text-[#D2D8E4] leading-relaxed mb-6">
+          #シルクデクロシェット散策 で届いた、夜の散策の記録です。
+        </p>
+
+        <div class="reveal-actions">
+          <a
+            href="https://x.com/search?q=%23%E3%82%B7%E3%83%AB%E3%82%AF%E3%83%87%E3%82%AF%E3%83%AD%E3%82%B7%E3%82%A7%E3%83%83%E3%83%88%E6%95%A3%E7%AD%96&amp;f=live"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Xで #シルクデクロシェット散策 の最新の投稿を見る（新しいタブで開きます）"
+            class="inline-flex items-center gap-2 px-5 py-3 text-sm liquid-glass-btn btn-lined text-[#F4EFE6] hover:text-[#F5A638]"
+          >
+            <span>Xでタグの投稿を見る</span>
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+          </a>
+
+          <!-- 投稿がまだ無いときの表示（STROLL_POSTS に1件でも入ると自動で隠れます） -->
+          <div id="stroll-log-empty" class="mt-8 p-6 bg-[#101D30]/85 text-sm text-[#9BA6B8] leading-relaxed">
+            最初の記録は、イベントが始まるとここに並びます。
+          </div>
+
+          <!-- 選んだ投稿の埋め込み先（JSが STROLL_POSTS から作ります） -->
+          <div id="stroll-log-list" hidden class="mt-8 columns-1 sm:columns-2 lg:columns-3 gap-4"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- 2. AREAS OVERVIEW (サーカス会場・全6エリア案内 — 下端スリムドック) -->
     <section
       id="areas-intro"
@@ -2268,9 +2309,40 @@ ${ocLine}${memoLine}
     }
 
     // ============================================================
+    // みんなの散策記録（トップ直下の欄）
+    // 載せたい投稿のURLを、下のカッコの中に1行ずつ足してください。
+    //   例: 'https://x.com/ユーザー名/status/1234567890123456789',
+    // 1件でも入ると、空の表示が消えて投稿が並びます（Xの公式埋め込みを使用）。
+    // ============================================================
+    const STROLL_POSTS = [
+    ];
+
+    function renderStrollLog() {
+      const list = document.getElementById('stroll-log-list');
+      const empty = document.getElementById('stroll-log-empty');
+      if (!list || !empty) return;
+      const urls = STROLL_POSTS
+        .map((u) => String(u).trim().split(/[?#]/)[0])
+        .filter((u) => /^https:\/\/(x|twitter)\.com\/[A-Za-z0-9_]{1,15}\/status\/\d+$/.test(u))
+        .map((u) => u.replace('https://x.com/', 'https://twitter.com/'));
+      if (!urls.length) return;
+      empty.hidden = true;
+      list.hidden = false;
+      list.innerHTML = urls.map((u) =>
+        `<div class="mb-4 break-inside-avoid"><blockquote class="twitter-tweet" data-theme="dark" data-lang="ja" data-dnt="true" data-conversation="none"><a href="${u}">この投稿をXで見る</a></blockquote></div>`
+      ).join('');
+      const s = document.createElement('script');
+      s.src = 'https://platform.twitter.com/widgets.js';
+      s.async = true;
+      s.charset = 'utf-8';
+      document.body.appendChild(s);
+    }
+
+    // ============================================================
     // Initialization & Event Wiring
     // ============================================================
     document.addEventListener('DOMContentLoaded', () => {
+      renderStrollLog();
       renderAreaBackgrounds();
       renderAreas();
       renderAreaDownloads();
