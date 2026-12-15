@@ -23,3 +23,4 @@ mosslet / かだん 主催のX参加型イベント「移動サーカス《シ�
 - **画像**: 表示には `images/*.webp` を使い、保存用ダウンロード（ZIPや保存ボタン）には元のJPG/PNGを使います。画像を差し替えるときは、JPG/PNGとWebPの両方を `images/` に置いてください。
 - **CSS**: Tailwindは、`tailwind.css`（コンパイル済み）を読み込んでいます。`index.html` に**新しいTailwindのクラス名を足したとき**だけ、次のコマンドで作り直してください（文章の書き換えだけなら不要です）。
   `npx tailwindcss@3.4.17 -i tailwind.input.css --content index.html -o tailwind.css --minify`
+- **アイコン**: lucideのライブラリは読み込まず、使っている11個だけを `index.html` の `ICONS` に埋め込んでいます。新しいアイコンを使うときは、`ICONS` に足してください。
