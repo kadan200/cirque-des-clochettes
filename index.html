@@ -333,6 +333,10 @@
       .reveal-meta,
       .reveal-actions { transform: none; transition: opacity 0.2s linear; }
     }
+    /* 背の低いスマホ（iPhone SEなど）では、TOPのステップボタンの補足を隠して見出しがヘッダーに被らないようにする */
+    @media (max-width: 639px) and (max-height: 700px) {
+      .step-sub { display: none; }
+    }
     /* 幅の狭いスマホでもメニューボタンが画面内に収まるようにする */
     @media (max-width: 399px) {
       #site-header { gap: 0.5rem; }
@@ -583,19 +587,25 @@
             <button type="button" data-scroll-to="areas-intro" data-hover-pose="1" class="text-left p-3.5 liquid-glass-btn group">
               <span class="block text-[11px] font-mono-tech tracking-[0.22em] text-[#F5A638] mb-0.5">STEP 01</span>
               <span class="block text-sm text-[#F4EFE6] group-hover:text-white">行きたいエリアを選ぶ</span>
-              <span class="block text-[11px] text-[#F4EFE6]/60 mt-0.5">会場案内へ →</span>
+              <span class="step-sub block text-[11px] text-[#F4EFE6]/60 mt-0.5">会場案内へ →</span>
             </button>
             <button type="button" data-scroll-to="muse-builder" data-hover-pose="0" class="text-left p-3.5 liquid-glass-btn group">
               <span class="block text-[11px] font-mono-tech tracking-[0.22em] text-[#F5A638] mb-0.5">STEP 02</span>
               <span class="block text-sm text-[#F4EFE6] group-hover:text-white">プロンプトを作成</span>
-              <span class="block text-[11px] text-[#F4EFE6]/60 mt-0.5">プロンプトメーカーへ →</span>
+              <span class="step-sub block text-[11px] text-[#F4EFE6]/60 mt-0.5">プロンプトメーカーへ →</span>
             </button>
             <button type="button" data-scroll-to="x-post-card" data-hover-pose="2" class="text-left p-3.5 liquid-glass-btn group">
               <span class="block text-[11px] font-mono-tech tracking-[0.22em] text-[#F5A638] mb-0.5">STEP 03</span>
               <span class="block text-sm text-[#F4EFE6] group-hover:text-white">タグをつけて投稿</span>
-              <span class="block text-[11px] text-[#F4EFE6]/60 mt-0.5">#シルクデクロシェット散策 →</span>
+              <span class="step-sub block text-[11px] text-[#F4EFE6]/60 mt-0.5">#シルクデクロシェット散策 →</span>
             </button>
           </div>
+
+          <!-- 更新履歴の一行（SITE_UPDATE の text が空のあいだは非表示） -->
+          <p id="site-update" hidden class="reveal-meta mt-3.5 flex items-baseline gap-2.5 text-[11px] sm:text-xs text-[#E2E8F0] leading-relaxed">
+            <span id="site-update-date" class="shrink-0 font-mono-tech tracking-[0.2em] text-[#F5A638]"></span>
+            <span id="site-update-text"></span>
+          </p>
         </div>
       </div>
     </section>
@@ -2339,9 +2349,26 @@ ${ocLine}${memoLine}
     }
 
     // ============================================================
+    // 更新履歴（TOPの一行）
+    // 更新したら、下の date と text を書き換えてください（30字前後が目安）。
+    // text を空にすると、TOPの一行は表示されません。
+    //   例: { date: '12.20', text: 'Geminiの共有スタイルに新しくサーカス団員NPCを追加しました。' }
+    // ============================================================
+    const SITE_UPDATE = { date: '', text: '' };
+
+    function renderSiteUpdate() {
+      const row = document.getElementById('site-update');
+      if (!row || !SITE_UPDATE.text) return;
+      document.getElementById('site-update-date').textContent = SITE_UPDATE.date ? `UPDATE ${SITE_UPDATE.date}` : 'UPDATE';
+      document.getElementById('site-update-text').textContent = SITE_UPDATE.text;
+      row.hidden = false;
+    }
+
+    // ============================================================
     // Initialization & Event Wiring
     // ============================================================
     document.addEventListener('DOMContentLoaded', () => {
+      renderSiteUpdate();
       renderStrollLog();
       renderAreaBackgrounds();
       renderAreas();
