@@ -19,7 +19,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Shippori+Mincho:wght@400;500;600&family=Jost:wght@400;500;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
     :root {
@@ -354,6 +353,8 @@
       .header-title > span:last-child { font-size: 10px; }
     }
   </style>
+  <!-- Tailwindのコンパイル済みCSS。独自の<style>より後に読み込む（以前のCDN版と同じ優先順位にするため） -->
+  <link rel="stylesheet" href="tailwind.css" />
 </head>
 <body class="riso-grain antialiased selection:bg-[#F5A638] selection:text-[#0B1422]">
 
@@ -365,7 +366,7 @@
     <div id="bg-overview" class="bg-slide is-visible">
       <div id="parallax-bg" class="parallax-layer w-full h-full scale-[1.06]">
         <img
-          src="images/top_circus_bg.jpg"
+          src="images/top_circus_bg.webp"
           alt=""
           fetchpriority="high"
           decoding="async"
@@ -379,7 +380,7 @@
     <!-- AREAS Overview / Bird's-Eye Circus Map Backdrop -->
     <div id="bg-areas-intro" class="bg-slide">
       <img
-        src="images/areas_overview_map.jpg" loading="lazy" decoding="async"
+        src="images/areas_overview_map.webp" loading="lazy" decoding="async"
         alt=""
         class="w-full h-full object-cover object-center opacity-95"
       />
@@ -516,7 +517,7 @@
         <div class="marionette-float relative w-full h-full">
           <img
             data-ringmaster-pose="0"
-            src="images/ringmaster_sprite.png"
+            src="images/ringmaster_sprite.webp"
             alt="サーカス案内人・歓迎ポーズ"
             fetchpriority="high"
             decoding="async"
@@ -524,7 +525,7 @@
           />
           <img
             data-ringmaster-pose="1"
-            src="images/ringmaster_guide.png"
+            src="images/ringmaster_guide.webp"
             alt="サーカス案内人・会場案内ポーズ"
             loading="lazy"
             decoding="async"
@@ -532,7 +533,7 @@
           />
           <img
             data-ringmaster-pose="2"
-            src="images/ringmaster_bow.png"
+            src="images/ringmaster_bow.webp"
             alt="サーカス案内人・お辞儀ポーズ"
             loading="lazy"
             decoding="async"
@@ -944,13 +945,13 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
               <figure class="m-0 min-w-0">
                 <button type="button" data-open-style-sample="0" aria-label="元の画像を拡大表示" class="block w-full overflow-hidden border border-transparent hover:border-[#F5A638] transition-colors focus:outline-none">
-                  <img src="images/style_sample_wolf_source.jpg" alt="青いコートを着た狼の子の人形の三面図" loading="lazy" decoding="async" class="block w-full h-auto" />
+                  <img src="images/style_sample_wolf_source.webp" alt="青いコートを着た狼の子の人形の三面図" loading="lazy" decoding="async" class="block w-full h-auto" />
                 </button>
                 <figcaption class="text-[11px] text-[#9BA6B8] mt-2">元の画像</figcaption>
               </figure>
               <figure class="m-0 min-w-0">
                 <button type="button" data-open-style-sample="1" aria-label="生成例を拡大表示" class="block w-full overflow-hidden border border-transparent hover:border-[#F5A638] transition-colors focus:outline-none">
-                  <img src="images/style_sample_wolf_result.jpg" alt="雪の積もるサーカス広場で手を振る狼の子と、帽子を上げる団長" loading="lazy" decoding="async" class="block w-full h-auto" />
+                  <img src="images/style_sample_wolf_result.webp" alt="雪の積もるサーカス広場で手を振る狼の子と、帽子を上げる団長" loading="lazy" decoding="async" class="block w-full h-auto" />
                 </button>
                 <figcaption class="text-[11px] text-[#9BA6B8] mt-2">生成例</figcaption>
               </figure>
@@ -959,13 +960,13 @@
             <div class="grid grid-cols-1 md:grid-cols-[3fr_8fr] gap-4 items-start">
               <figure class="m-0 min-w-0 w-2/3 mx-auto md:w-full">
                 <button type="button" data-open-style-sample="2" aria-label="元の画像（2D）を拡大表示" class="block w-full overflow-hidden border border-transparent hover:border-[#F5A638] transition-colors focus:outline-none">
-                  <img src="images/style_sample_2d_source.jpg" alt="巻き角と三つ編みの子の2Dイラスト" loading="lazy" decoding="async" class="block w-full h-auto" />
+                  <img src="images/style_sample_2d_source.webp" alt="巻き角と三つ編みの子の2Dイラスト" loading="lazy" decoding="async" class="block w-full h-auto" />
                 </button>
                 <figcaption class="text-[11px] text-[#9BA6B8] mt-2">元の画像（2D）</figcaption>
               </figure>
               <figure class="m-0 min-w-0 ">
                 <button type="button" data-open-style-sample="3" aria-label="生成例（2D）を拡大表示" class="block w-full overflow-hidden border border-transparent hover:border-[#F5A638] transition-colors focus:outline-none">
-                  <img src="images/style_sample_2d_result.jpg" alt="2Dの絵柄のまま、サーカス広場で団長と並ぶ子" loading="lazy" decoding="async" class="block w-full h-auto" />
+                  <img src="images/style_sample_2d_result.webp" alt="2Dの絵柄のまま、サーカス広場で団長と並ぶ子" loading="lazy" decoding="async" class="block w-full h-auto" />
                 </button>
                 <figcaption class="text-[11px] text-[#9BA6B8] mt-2">生成例（2D）</figcaption>
               </figure>
@@ -1006,7 +1007,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             <div class="group border border-[#081426] hover:border-[#D69A32]/70 bg-[#101D30]/85 flex flex-col transition-colors">
               <button type="button" data-open-venue="0" aria-label="夜のサーカス全景を拡大表示" class="relative aspect-video w-full overflow-hidden bg-[#0B1422] focus:outline-none">
-                <img src="images/top_circus_bg.jpg" alt="夜のサーカス全景" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-[1.03] transition-all duration-500" />
+                <img src="images/top_circus_bg.webp" alt="夜のサーカス全景" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-[1.03] transition-all duration-500" />
                 <span class="absolute top-2.5 left-2.5 px-2 py-0.5 text-[11px] font-mono-tech tracking-widest bg-[#0B1422]/80 text-[#F5A638]">TOP</span>
               </button>
               <div class="p-4 flex items-start justify-between gap-3 flex-1">
@@ -1021,7 +1022,7 @@
             </div>
             <div class="group border border-[#081426] hover:border-[#D69A32]/70 bg-[#101D30]/85 flex flex-col transition-colors">
               <button type="button" data-open-venue="1" aria-label="サーカス会場マップを拡大表示" class="relative aspect-video w-full overflow-hidden bg-[#0B1422] focus:outline-none">
-                <img src="images/areas_overview_map.jpg" alt="サーカス会場マップ" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-[1.03] transition-all duration-500" />
+                <img src="images/areas_overview_map.webp" alt="サーカス会場マップ" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-[1.03] transition-all duration-500" />
                 <span class="absolute top-2.5 left-2.5 px-2 py-0.5 text-[11px] font-mono-tech tracking-widest bg-[#0B1422]/80 text-[#F5A638]">MAP</span>
               </button>
               <div class="p-4 flex items-start justify-between gap-3 flex-1">
@@ -1239,6 +1240,9 @@
   ></div>
 
   <script>
+    // 表示用の画像はWebP（軽い）。保存用ダウンロードは元のJPG/PNGのまま。
+    const toWebp = (p) => String(p).replace(/\.(jpe?g|png)$/i, '.webp');
+
     // ============================================================
     // Data Definitions
     // ============================================================
@@ -1589,7 +1593,7 @@
         const imgsHtml = area.views
           ? area.views.map((v, vIdx) => `
               <img
-                src="${v.image}"
+                src="${toWebp(v.image)}"
                 alt=""
                 data-area-view-img="${area.id}" loading="lazy" decoding="async"
                 data-view-idx="${vIdx}"
@@ -1598,7 +1602,7 @@
             `).join('')
           : `
               <img
-                src="${area.image}"
+                src="${toWebp(area.image)}"
                 alt=""
                 class="w-full h-full object-cover object-center opacity-90"
               />
@@ -1872,7 +1876,7 @@
             >
               <img
                 data-archive-img="${area.id}" loading="lazy" decoding="async"
-                src="${first.src}"
+                src="${toWebp(first.src)}"
                 alt="${first.title}"
                 class="w-full h-full object-cover group-hover:scale-[1.03] transition-all duration-500"
               />
@@ -2162,7 +2166,7 @@
       const toggleWrap = document.getElementById('muse-view-toggle');
 
       if (thumb) {
-        thumb.src = view.src;
+        thumb.src = toWebp(view.src);
         thumb.alt = view.title;
       }
       if (titleEl) {
@@ -2308,7 +2312,7 @@ ${ocLine}${memoLine}
 
       content.innerHTML = `
         <img
-          src="${item.src}"
+          src="${toWebp(item.src)}"
           alt="${item.title}"
           class="max-h-[76vh] max-w-[88vw] object-contain border border-[#2A4369] shadow-2xl"
         />
@@ -2459,7 +2463,7 @@ ${ocLine}${memoLine}
               archiveCardIdx[areaId] = idx;
               const imgEl = document.querySelector(`[data-archive-img="${areaId}"]`);
               if (imgEl) {
-                imgEl.src = chosen.src;
+                imgEl.src = toWebp(chosen.src);
                 imgEl.alt = chosen.title;
                 imgEl.classList.toggle('object-contain', !!chosen.isSheet);
                 imgEl.classList.toggle('bg-[#F1E8D8]', !!chosen.isSheet);

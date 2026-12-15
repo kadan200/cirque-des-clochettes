@@ -18,3 +18,8 @@ mosslet / かだん 主催のX参加型イベント「移動サーカス《シ�
 3. 1件でも入ると「最初の記録は〜」の表示が消え、Xの公式埋め込みで投稿が並びます。
 - 投稿が増えたら、古いものを消して数を絞ると表示が軽くなります。
 - 載せる前に、投稿者へ一言声をかけておくと安心です。
+
+## 表示を軽くするための仕組み
+- **画像**: 表示には `images/*.webp` を使い、保存用ダウンロード（ZIPや保存ボタン）には元のJPG/PNGを使います。画像を差し替えるときは、JPG/PNGとWebPの両方を `images/` に置いてください。
+- **CSS**: Tailwindは、`tailwind.css`（コンパイル済み）を読み込んでいます。`index.html` に**新しいTailwindのクラス名を足したとき**だけ、次のコマンドで作り直してください（文章の書き換えだけなら不要です）。
+  `npx tailwindcss@3.4.17 -i tailwind.input.css --content index.html -o tailwind.css --minify`
