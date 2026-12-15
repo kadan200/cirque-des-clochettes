@@ -903,7 +903,7 @@
         </div>
 
         <!-- Gemini用 共有ビジュアルスタイル -->
-        <div id="gemini-style" class="mt-8 p-7 sm:p-8 stitched-box bg-[#101D30]/90">
+        <div id="gemini-style" data-scroll-offset class="mt-8 p-7 sm:p-8 stitched-box bg-[#101D30]/90">
           <p class="text-[11px] font-mono-tech tracking-[0.28em] text-[#F5A638] uppercase mb-2">任意</p>
           <h3 class="text-xl md:text-2xl text-[#F4EFE6] mb-3"><span class="inline-block">Gemini用</span> <span class="inline-block">スタイル</span></h3>
           <p class="text-xs sm:text-sm text-[#D8DEE9] leading-relaxed max-w-3xl">
@@ -1570,8 +1570,11 @@
       } else {
         const scRect = sc.getBoundingClientRect();
         const elRect = el.getBoundingClientRect();
-        const targetTop = sc.scrollTop + (elRect.top - scRect.top);
-        sc.scrollTo({ top: targetTop, behavior });
+        // data-scroll-offset を付けた要素は、固定ヘッダーの下に出るようにずらす
+        const header = document.getElementById('site-header');
+        const offset = el.hasAttribute('data-scroll-offset') && header ? header.getBoundingClientRect().bottom + 12 : 0;
+        const targetTop = sc.scrollTop + (elRect.top - scRect.top) - offset;
+        sc.scrollTo({ top: Math.max(0, targetTop), behavior });
         const snapParent = el.closest('.snap-section');
         if (snapParent) activateSection(snapParent);
       }
@@ -2352,15 +2355,27 @@ ${ocLine}${memoLine}
     // 更新履歴（TOPの一行）
     // 更新したら、下の date と text を書き換えてください（30字前後が目安）。
     // text を空にすると、TOPの一行は表示されません。
-    //   例: { date: '12.20', text: 'Geminiの共有スタイルに新しくサーカス団員NPCを追加しました。' }
+    // link は任意。ページ内の id（例: 'gemini-style'）を入れると、文章がそこへ飛ぶリンクになります。
+    //   例: { date: '12.20', text: 'Geminiの共有スタイルに新しくサーカス団員NPCを追加しました。', link: 'gemini-style' }
     // ============================================================
-    const SITE_UPDATE = { date: '12.15', text: 'Geminiの共有スタイルに新しくサーカス団員NPCのアセットを追加しました。' };
+    const SITE_UPDATE = { date: '12.15', text: 'Geminiの共有スタイルに新しくサーカス団員NPCのアセットを追加しました。', link: 'gemini-style' };
 
     function renderSiteUpdate() {
       const row = document.getElementById('site-update');
       if (!row || !SITE_UPDATE.text) return;
       document.getElementById('site-update-date').textContent = SITE_UPDATE.date ? `UPDATE ${SITE_UPDATE.date}` : 'UPDATE';
-      document.getElementById('site-update-text').textContent = SITE_UPDATE.text;
+      const textEl = document.getElementById('site-update-text');
+      textEl.textContent = SITE_UPDATE.text;
+      // link にページ内の id を入れると、文章がその場所へ飛ぶリンクになります
+      if (SITE_UPDATE.link && document.getElementById(SITE_UPDATE.link)) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = 'site-update-text';
+        btn.setAttribute('data-scroll-to', SITE_UPDATE.link);
+        btn.className = 'py-1 text-left underline decoration-[#F5A638]/60 underline-offset-4 hover:text-[#F5A638] transition-colors';
+        btn.textContent = `${SITE_UPDATE.text} →`;
+        textEl.replaceWith(btn);
+      }
       row.hidden = false;
     }
 
