@@ -348,7 +348,7 @@
     .stroll-card {
       position: relative;
       flex: 0 0 var(--cw);
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 16 / 9;
       overflow: hidden;
       background: #0B1422;
       scroll-snap-align: center;
@@ -2554,6 +2554,11 @@ ${ocLine}${memoLine}
     // 1件でも入ると、空の表示が消えてカルーセルが出ます。
     // ============================================================
     const STROLL_POSTS = [
+      // 開始前の賑やかし（作例）。本物の記録が集まったら、この4件は消してください。
+      { img: 'images/stroll/sample-01.webp', user: '作例', note: 'チケット売場にて' },
+      { img: 'images/stroll/sample-02.webp', user: '作例', note: '回転木馬のそばで' },
+      { img: 'images/stroll/sample-03.webp', user: '作例', note: 'ホットドリンク屋台にて' },
+      { img: 'images/stroll/sample-04.webp', user: '作例', note: '主天幕のステージにて' },
     ];
 
     function renderStrollLog() {
