@@ -3154,6 +3154,37 @@ ${ocLine}${memoLine}
           setIntroDialogue(Number(dot.getAttribute('data-dialogue-idx')));
         });
       });
+      // 団長のセリフとポーズを、時間で自動的に切り替える（最初の紹介だけ）。
+      // 次の場合は進めない：動きを減らす設定／タブが裏／TOPから離れている／読んでいる最中（ポインタが乗っている・フォーカス中）。
+      // 閲覧者が「つづきを聞く」や点を押したら、そこで自動切り替えをやめる。
+      const INTRO_AUTO_MS = 8000;
+      let introAutoStopped = prefersReducedMotion;
+      let introHolding = 0;
+      const introBox = document.getElementById('intro-dialogue-box');
+      const stopIntroAuto = () => { introAutoStopped = true; };
+      document.getElementById('intro-dialogue-next').addEventListener('click', stopIntroAuto);
+      document.querySelectorAll('.dialogue-dot').forEach((dot) => dot.addEventListener('click', stopIntroAuto));
+      [introBox, ...document.querySelectorAll('[data-hover-pose]')].forEach((el) => {
+        if (!el) return;
+        el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') introHolding += 1; });
+        el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') introHolding = Math.max(0, introHolding - 1); });
+      });
+      if (introBox) {
+        introBox.addEventListener('focusin', () => { introHolding += 1; });
+        introBox.addEventListener('focusout', () => { introHolding = Math.max(0, introHolding - 1); });
+      }
+      if (!prefersReducedMotion) {
+        setInterval(() => {
+          if (introAutoStopped || introHolding > 0 || document.hidden || state.activeRail !== 'overview') return;
+          const textEl = document.getElementById('intro-dialogue-text');
+          if (textEl) textEl.style.opacity = '0';
+          setTimeout(() => {
+            if (!introAutoStopped) setIntroDialogue(dialogueIdx + 1);
+            if (textEl) textEl.style.opacity = '';
+          }, 260);
+        }, INTRO_AUTO_MS);
+      }
+
       // 団長のポーズ切り替えは、ホバーできる環境（マウス）だけ。タッチでは、タップ後にポーズが残ってしまうため。
       const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
       document.querySelectorAll('[data-hover-pose]').forEach((card) => {
