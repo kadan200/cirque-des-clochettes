@@ -455,7 +455,7 @@
     <!-- AREAS Overview / Bird's-Eye Circus Map Backdrop -->
     <div id="bg-areas-intro" class="bg-slide">
       <img
-        src="images/areas_overview_map.webp" loading="lazy" decoding="async"
+        data-src="images/areas_overview_map.webp" decoding="async"
         alt=""
         class="w-full h-full object-cover object-center opacity-95"
       />
@@ -1799,17 +1799,18 @@
         const imgsHtml = area.views
           ? area.views.map((v, vIdx) => `
               <img
-                src="${toWebp(v.image)}"
+                data-src="${toWebp(v.image)}"
                 alt=""
-                data-area-view-img="${area.id}" loading="lazy" decoding="async"
+                data-area-view-img="${area.id}" decoding="async"
                 data-view-idx="${vIdx}"
                 class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ease-out ${vIdx === 0 ? 'opacity-90' : 'opacity-0'}"
               />
             `).join('')
           : `
               <img
-                src="${toWebp(area.image)}"
+                data-src="${toWebp(area.image)}"
                 alt=""
+                decoding="async"
                 class="w-full h-full object-cover object-center opacity-90"
               />
             `;
@@ -2276,6 +2277,38 @@
       }).join('');
     }
 
+    // ============================================================
+    // 背景画像の読み込み：いま見ているセクションの背景を先に、前後2つ先までの背景は手が空いたときに読み込む
+    // （最初から全部読むと、初回表示が約1MB重くなるため）
+    // ============================================================
+    function loadBackground(bgId) {
+      const el = bgId && document.getElementById(bgId);
+      if (!el) return;
+      el.querySelectorAll('img[data-src]').forEach((img) => {
+        img.src = img.dataset.src;
+        img.removeAttribute('data-src');
+      });
+    }
+
+    let bgNeighborTimer = null;
+    function preloadBackgroundsAround() {
+      const sections = Array.from(document.querySelectorAll('.snap-section'));
+      const idx = sections.findIndex((sec) => sec.getAttribute('data-rail-id') === state.activeRail);
+      if (idx < 0) return;
+      loadBackground(state.activeBgId);
+      const near = [1, -1, 2, -2]
+        .map((d) => sections[idx + d])
+        .filter(Boolean)
+        .map((sec) => sec.getAttribute('data-bg-id'))
+        .filter((id) => id && id !== 'none');
+      clearTimeout(bgNeighborTimer);
+      const run = () => near.forEach(loadBackground);
+      bgNeighborTimer = setTimeout(() => {
+        if ('requestIdleCallback' in window) requestIdleCallback(run, { timeout: 1500 });
+        else run();
+      }, document.readyState === 'complete' ? 150 : 600);
+    }
+
     function syncActiveUI() {
       // Header nav (Desktop & Mobile)
       document.querySelectorAll('.nav-btn').forEach((btn) => {
@@ -2306,6 +2339,8 @@
       document.querySelectorAll('.snap-section').forEach((sec) => {
         sec.classList.toggle('is-active', sec.getAttribute('data-rail-id') === state.activeRail);
       });
+
+      preloadBackgroundsAround();
 
     }
 

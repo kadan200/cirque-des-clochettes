@@ -36,6 +36,15 @@ mosslet / かだん 主催のX参加型イベント「移動サーカス《シ�
 ## エリアの「プロンプトを見る」
 各エリアのページの「プロンプトを見る」から、そのエリアの背景プロンプトを日本語・英語で読んでコピーできます。中身は `index.html` の `AREA_BG_PROMPTS`（ZIPやプロンプトメーカーと共通）です。行頭の `【外観】` や `[Exterior]` が、シート内のブロック名になります。「プロンプトメーカーへ」ボタンは、そのエリアをセットしてメーカーへ移動します。
 
+## 背景画像の読み込み
+
+エリア背景（`images/area_*.webp`、`areas_overview_map.webp`）は、最初のページ表示では読み込みません。`<img>` には `src` ではなく `data-src` を書いておき、`index.html` の `preloadBackgroundsAround()` が次のタイミングで `src` に切り替えます。
+
+- いま見ているセクションの背景：すぐ
+- 前後2つ先までのセクションの背景：読み込みが落ち着いてから（`requestIdleCallback`）
+
+新しいエリアを足すときは、`renderAreaBackgrounds()` が自動で `data-src` を使うので、特別な作業は要りません。背景を直接 `<img>` で書き足す場合は `src` ではなく `data-src` にしてください。
+
 ## フォント（自前配信）
 フォントは Google Fonts を使わず、`fonts/` の4ファイル（約210KB）を読み込んでいます（以前は約1.2MB）。
 - 使っているのは3書体の通常の太さだけ：Shippori Mincho（日本語）、Cormorant Garamond（通常・斜体）、Jost。
