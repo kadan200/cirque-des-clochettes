@@ -673,7 +673,7 @@
             </button>
           </div>
 
-          <!-- 更新履歴の一行（SITE_UPDATE の text が空のあいだは非表示） -->
+          <!-- 更新履歴の一行（SITE_UPDATES の最新1件から作ります） -->
           <p id="site-update" hidden class="reveal-meta mt-3.5 flex items-baseline gap-2.5 text-[11px] sm:text-xs text-[#E2E8F0] leading-relaxed">
             <span id="site-update-date" class="shrink-0 font-mono-tech tracking-[0.2em] text-[#F5A638]"></span>
             <span id="site-update-text"></span>
@@ -1199,6 +1199,24 @@
             </blockquote>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- 更新一覧（SITE_UPDATES から作ります） -->
+    <section
+      id="updates"
+      data-rail-id="updates"
+      data-rail-label="UPDATES"
+      data-nav-group="footer"
+      data-bg-id="none"
+      class="snap-section snap-flow relative cirque-night-pattern flex items-center"
+    >
+      <div class="py-24 md:py-28 px-5 sm:px-8 md:px-12 max-w-[1360px] mx-auto w-full">
+        <p class="reveal-meta text-[11px] font-mono-tech tracking-[0.28em] text-[#F5A638] uppercase mb-3">
+          06 / UPDATES
+        </p>
+        <h2 class="reveal-title text-3xl md:text-5xl font-normal text-[#F4EFE6] mb-10">更新一覧</h2>
+        <div id="updates-list" class="reveal-actions max-w-3xl border-b border-[#2A4369]/70"></div>
       </div>
     </section>
 
@@ -2684,41 +2702,92 @@ ${ocLine}${memoLine}
     }
 
     // ============================================================
-    // 更新履歴（TOPの一行）
-    // 更新したら、下の date と text を書き換えてください（30字前後が目安）。
-    // text を空にすると、TOPの一行は表示されません。
-    // link は任意。ページ内の id（例: 'gemini-style'）を入れると、文章がそこへ飛ぶリンクになります。
-    //   例: { date: '12.20', text: 'Geminiの共有スタイルに新しくサーカス団員NPCを追加しました。', link: 'gemini-style' }
+    // 更新履歴（TOPの一行 ＋ フッター上の「更新一覧」）
+    // 更新したら、いちばん上（新しい順）に1件足してください。
+    //   date : '12.20' のような日付
+    //   top  : TOPの一行に出す短い文（30字前後が目安）。最新の1件だけが使われます。なければ items の最初の文を使います
+    //   topLink : TOPの一行の飛び先（ページ内のid）。なければ更新一覧へ飛びます
+    //   items: 更新一覧に出す項目。text が文章、link（任意）にページ内のid（例: 'gemini-style'）を入れると、その場所へ飛ぶリンクになります
     // ============================================================
-    const SITE_UPDATE = { date: '12.15', text: 'Geminiの共有スタイルに新しくサーカス団員NPCのアセットを追加しました。', link: 'gemini-style' };
+    const SITE_UPDATES = [
+      {
+        date: '12.20',
+        top: 'エリア各ページに「プロンプトを見る」を追加しました。',
+        topLink: 'updates',
+        items: [
+          { text: 'エリアの各ページに「プロンプトを見る」を追加しました。背景プロンプトを日本語・英語で読んで、コピーできます。「プロンプトを作る」は「プロンプトメーカーへ」に名前を変えました。', link: 'area-01' },
+          { text: 'TOPの団長のセリフとポーズが、時間で自動的に切り替わるようになりました。', link: 'overview' },
+        ],
+      },
+      {
+        date: '12.15',
+        items: [
+          { text: 'Geminiの共有スタイルに新しくサーカス団員NPCのアセットを追加しました。', link: 'gemini-style' },
+        ],
+      },
+    ];
 
     function renderSiteUpdate() {
+      const latest = SITE_UPDATES[0];
       const row = document.getElementById('site-update');
-      if (!row || !SITE_UPDATE.text) return;
-      document.getElementById('site-update-date').textContent = SITE_UPDATE.date ? `UPDATE ${SITE_UPDATE.date}` : 'UPDATE';
-      const textEl = document.getElementById('site-update-text');
-      textEl.textContent = SITE_UPDATE.text;
-      // link にページ内の id を入れると、文章がその場所へ飛ぶリンクになります
-      if (SITE_UPDATE.link && document.getElementById(SITE_UPDATE.link)) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.id = 'site-update-text';
-        btn.setAttribute('data-scroll-to', SITE_UPDATE.link);
-        btn.className = 'py-1 text-left hover:text-[#F5A638] transition-colors';
-        btn.textContent = `${SITE_UPDATE.text} →`;
-        textEl.replaceWith(btn);
+      if (row && latest) {
+        const text = latest.top || (latest.items && latest.items[0] && latest.items[0].text) || '';
+        if (text) {
+          document.getElementById('site-update-date').textContent = latest.date ? `UPDATE ${latest.date}` : 'UPDATE';
+          const textEl = document.getElementById('site-update-text');
+          textEl.textContent = text;
+          const link = latest.top ? (latest.topLink || 'updates') : (latest.items[0].link || '');
+          if (link && document.getElementById(link)) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.id = 'site-update-text';
+            btn.setAttribute('data-scroll-to', link);
+            btn.className = 'py-1 text-left hover:text-[#F5A638] transition-colors';
+            btn.textContent = `${text} →`;
+            textEl.replaceWith(btn);
+          }
+          row.hidden = false;
+        }
       }
-      row.hidden = false;
+
+      // フッター上の更新一覧
+      const list = document.getElementById('updates-list');
+      if (!list) return;
+      SITE_UPDATES.forEach((u) => {
+        const group = document.createElement('div');
+        group.className = 'grid grid-cols-[4.5rem_1fr] sm:grid-cols-[6rem_1fr] gap-x-4 py-5 border-t border-[#2A4369]/70';
+        const date = document.createElement('p');
+        date.className = 'font-mono-tech text-xs tracking-[0.2em] text-[#F5A638] pt-0.5';
+        date.textContent = u.date || '';
+        const ul = document.createElement('ul');
+        ul.className = 'space-y-2.5 text-sm text-[#DCE2EC] leading-relaxed';
+        (u.items || []).forEach((it) => {
+          const li = document.createElement('li');
+          if (it.link && document.getElementById(it.link)) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.setAttribute('data-scroll-to', it.link);
+            btn.className = 'py-0.5 text-left hover:text-[#F5A638] transition-colors';
+            btn.textContent = `${it.text} →`;
+            li.appendChild(btn);
+          } else {
+            li.textContent = it.text;
+          }
+          ul.appendChild(li);
+        });
+        group.append(date, ul);
+        list.appendChild(group);
+      });
     }
 
     // ============================================================
     // Initialization & Event Wiring
     // ============================================================
     document.addEventListener('DOMContentLoaded', () => {
-      renderSiteUpdate();
       renderStrollLog();
       renderAreaBackgrounds();
       renderAreas();
+      renderSiteUpdate(); // エリアのセクションが出来てから（エリアへのリンクを張るため）
       renderAreaDownloads();
       const venueItems = [
         { src: 'images/top_circus_bg.jpg', title: '夜のサーカス全景', code: 'TOP', filename: 'cirque_top_background.jpg' },
