@@ -36,6 +36,10 @@ mosslet / かだん 主催のX参加型イベント「移動サーカス《シ�
 ## エリアの「プロンプトを見る」
 各エリアのページの「プロンプトを見る」から、そのエリアの背景プロンプトを日本語・英語で読んでコピーできます。中身は `index.html` の `AREA_BG_PROMPTS`（ZIPやプロンプトメーカーと共通）です。行頭の `【外観】` や `[Exterior]` が、シート内のブロック名になります。「プロンプトメーカーへ」ボタンは、そのエリアをセットしてメーカーへ移動します。
 
+## Gemini用スタイル（2種類）
+
+「Gemini用スタイル」には、STYLE 01（舞台写真調）と STYLE 02（イラスト調）の2つが入っています。それぞれ共有リンク・「使う文」・作例を持ち、`index.html` の `#gemini-style` の中にあります。作例の拡大表示は `styleSamples`（番号は `data-open-style-sample`）で、画像は `images/style_sample_*.webp`（拡大用に同名の `.jpg` もあります）です。3つ目を足すときは、STYLE 02 のブロックをまとめて複製し、コピーボタンと `<pre>` のidを変えてください。
+
 ## 背景画像の読み込み
 
 エリア背景（`images/area_*.webp`、`areas_overview_map.webp`）は、最初のページ表示では読み込みません。`<img>` には `src` ではなく `data-src` を書いておき、`index.html` の `preloadBackgroundsAround()` が次のタイミングで `src` に切り替えます。

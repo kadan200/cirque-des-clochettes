@@ -1005,10 +1005,15 @@
           <p class="text-[11px] font-mono-tech tracking-[0.28em] text-[#F5A638] uppercase mb-2">任意</p>
           <h3 class="text-xl md:text-2xl text-[#F4EFE6] mb-3"><span class="inline-block">Gemini用</span> <span class="inline-block">スタイル</span></h3>
           <p class="text-xs sm:text-sm text-[#D8DEE9] leading-relaxed max-w-3xl">
-            手仕事の舞台セットと、冬の夜の灯り。このサーカスの空気を、Geminiで再現しやすくする共有スタイルです。使わなくても参加できます。
+            手仕事の舞台セットと、冬の夜の灯り。このサーカスの空気を、Geminiで再現しやすくする共有スタイルです。舞台写真調とイラスト調の2種類があります。使わなくても参加できます。
           </p>
+          <ul class="mt-3 space-y-1.5 text-[11px] text-[#9BA6B8] leading-relaxed">
+            <li>・18歳以上で、Geminiへのログインと履歴の保存オンが必要です</li>
+            <li>・仕事・学校のアカウントでは使えない場合があります</li>
+          </ul>
 
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-6">
+          <p class="text-[11px] font-mono-tech tracking-[0.28em] text-[#F5A638] mt-8 mb-1">STYLE 01 ／ 舞台写真調</p>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-3">
             <div>
               <h4 class="text-sm text-[#F4EFE6] mb-3">使い方</h4>
               <ol class="list-decimal pl-5 space-y-2 text-xs text-[#D8DEE9] leading-relaxed">
@@ -1028,10 +1033,6 @@
                 </button>
               </div>
               <pre id="style-prompt" class="whitespace-pre-wrap break-words text-xs leading-relaxed text-[#D8DEE9] p-4 bg-[#0B1422] font-sans">@cirque_des_clochettes 添付したキャラクターを、冬の夜の移動サーカスの広場に立たせてください。絵柄、髪型、目の色、服、持ち物は変えないでください。横長16:9。</pre>
-              <ul class="mt-4 space-y-1.5 text-[11px] text-[#9BA6B8] leading-relaxed">
-                <li>・18歳以上で、Geminiへのログインと履歴の保存オンが必要です</li>
-                <li>・仕事・学校のアカウントでは使えない場合があります</li>
-              </ul>
             </div>
           </div>
 
@@ -1067,6 +1068,54 @@
                 </button>
                 <figcaption class="text-[11px] text-[#9BA6B8] mt-2">生成例（2D）</figcaption>
               </figure>
+            </div>
+          </div>
+
+          <div class="mt-10 pt-8 stitched-divider">
+            <p class="text-[11px] font-mono-tech tracking-[0.28em] text-[#F5A638] mb-1">STYLE 02 ／ イラスト調</p>
+            <p class="text-xs sm:text-sm text-[#D8DEE9] leading-relaxed max-w-3xl">
+              筆の質感がある、夜のイラスト調でサーカスを描く共有スタイルです。
+            </p>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-4">
+              <div>
+                <h4 class="text-sm text-[#F4EFE6] mb-3">使い方</h4>
+                <ol class="list-decimal pl-5 space-y-2 text-xs text-[#D8DEE9] leading-relaxed">
+                  <li>「スタイルを追加する」から共有リンクを開く（ログインを求められることがあります）</li>
+                  <li>「ライブラリに追加」（Add to Library）を押す</li>
+                  <li>キャラクターの画像を添付し、下の文を送る</li>
+                </ol>
+                <a href="https://gemini.google.com/shared-style/8560b18a-e698-44bc-859f-d5123b2b2a4d.MqnvUqe5Fn5wf0xvOtxSaQ" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-4 px-4 py-2.5 text-xs bg-[#F5A638] text-[#0B1422] hover:bg-[#F4EFE6] transition-colors">
+                  <i data-lucide="external-link" class="w-4 h-4"></i><span>スタイルを追加する</span>
+                </a>
+              </div>
+              <div class="flex flex-col">
+                <div class="flex items-center justify-between gap-3 mb-3">
+                  <h4 class="text-sm text-[#F4EFE6]">使う文</h4>
+                  <button id="copy-style-illust-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[11px] font-mono-tech tracking-wider bg-[#F4EFE6] text-[#0B1422] hover:bg-[#F5A638] transition-colors">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i><span>コピー</span>
+                  </button>
+                </div>
+                <pre id="style-prompt-illust" class="whitespace-pre-wrap break-words text-xs leading-relaxed text-[#D8DEE9] p-4 bg-[#0B1422] font-sans">@cirquedesclochettesイラストレーション 添付したキャラクターを、冬の夜の移動サーカスの広場に立たせてください。髪型、目の色、服、持ち物は変えないでください。横長16:9。</pre>
+              </div>
+            </div>
+
+            <div class="mt-8">
+              <h4 class="text-sm text-[#F4EFE6] mb-1">作例</h4>
+              <p class="text-[11px] text-[#9BA6B8] mb-4">共有スタイルで生成した例です。</p>
+              <div class="grid grid-cols-1 md:grid-cols-[3fr_8fr] gap-4 items-start">
+                <figure class="m-0 min-w-0 w-2/3 mx-auto md:w-full">
+                  <button type="button" data-open-style-sample="4" aria-label="生成例（団長）を拡大表示" class="block w-full overflow-hidden border border-transparent hover:border-[#F5A638] transition-colors focus:outline-none">
+                    <img src="images/style_sample_illust_ringmaster.webp" alt="スポットライトの中で両手を広げる、頭のない団長の操り人形" loading="lazy" decoding="async" class="block w-full h-auto" />
+                  </button>
+                  <figcaption class="text-[11px] text-[#9BA6B8] mt-2">生成例（団長）</figcaption>
+                </figure>
+                <figure class="m-0 min-w-0">
+                  <button type="button" data-open-style-sample="5" aria-label="生成例（背景）を拡大表示" class="block w-full overflow-hidden border border-transparent hover:border-[#F5A638] transition-colors focus:outline-none">
+                    <img src="images/style_sample_illust_caravan.webp" alt="星空の下、旗飾りと電飾に囲まれた赤と青緑の幌の古い木造キャラバン" loading="lazy" decoding="async" class="block w-full h-auto" />
+                  </button>
+                  <figcaption class="text-[11px] text-[#9BA6B8] mt-2">生成例（背景）</figcaption>
+                </figure>
+              </div>
             </div>
           </div>
         </div>
@@ -2771,9 +2820,10 @@ ${ocLine}${memoLine}
     const SITE_UPDATES = [
       {
         date: '12.25',
-        top: 'プロンプトから「人物なし」を外しました。',
+        top: 'Gemini用スタイルにイラスト調を追加しました。',
         topLink: 'updates',
         items: [
+          { text: 'Gemini用スタイルに、イラスト調の共有スタイルを追加しました。作例も2点あります。', link: 'gemini-style' },
           { text: '各エリアのプロンプトから「人物なし」の指定を外しました。自分のキャラクターを入れるときに、指定がぶつからないようになります。', link: 'area-01' },
         ],
       },
@@ -3055,11 +3105,16 @@ ${ocLine}${memoLine}
       document.getElementById('copy-style-btn').addEventListener('click', () => {
         copyToClipboard(document.getElementById('style-prompt').textContent, '共有スタイル用の文をコピーしました');
       });
+      document.getElementById('copy-style-illust-btn').addEventListener('click', () => {
+        copyToClipboard(document.getElementById('style-prompt-illust').textContent, '共有スタイル用の文をコピーしました');
+      });
       const styleSamples = [
         { src: 'images/style_sample_wolf_source.jpg', title: '元の画像', code: 'STYLE SAMPLE', filename: 'cirque_style_sample_source.jpg' },
         { src: 'images/style_sample_wolf_result.jpg', title: '共有スタイルの生成例', code: 'STYLE SAMPLE', filename: 'cirque_style_sample_result.jpg' },
         { src: 'images/style_sample_2d_source.jpg', title: '元の画像（2D）', code: 'STYLE SAMPLE', filename: 'cirque_style_sample_2d_source.jpg' },
         { src: 'images/style_sample_2d_result.jpg', title: '共有スタイルの生成例（2D）', code: 'STYLE SAMPLE', filename: 'cirque_style_sample_2d_result.jpg' },
+        { src: 'images/style_sample_illust_ringmaster.jpg', title: 'イラスト調スタイルの生成例（団長）', code: 'STYLE SAMPLE', filename: 'cirque_style_sample_illust_ringmaster.jpg' },
+        { src: 'images/style_sample_illust_caravan.jpg', title: 'イラスト調スタイルの生成例（背景）', code: 'STYLE SAMPLE', filename: 'cirque_style_sample_illust_caravan.jpg' },
       ];
       document.querySelectorAll('[data-open-style-sample]').forEach((btn) => {
         btn.addEventListener('click', () => openLightbox(styleSamples, Number(btn.dataset.openStyleSample)));
