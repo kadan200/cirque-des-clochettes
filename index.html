@@ -523,7 +523,7 @@
   ========================================================= -->
   <header id="site-header" class="fixed top-0 left-0 right-0 z-50 px-4 sm:px-8 md:px-12 py-4 flex items-center justify-between gap-4 bg-gradient-to-b from-[#0B1422]/90 via-[#0B1422]/55 to-transparent">
     <button type="button" data-scroll-to="overview" class="header-title text-left focus:outline-none group min-w-0">
-      <span class="block text-sm sm:text-base md:text-xl tracking-[0.18em] uppercase text-[#F4EFE6] group-hover:text-[#F5A638] transition-colors">
+      <span class="block text-sm sm:text-base lg:text-xl tracking-[0.18em] uppercase text-[#F4EFE6] group-hover:text-[#F5A638] transition-colors">
         Cirque des Clochettes
       </span>
       <span class="block text-[11px] font-mono-tech tracking-[0.22em] text-[#9BA6B8] mt-0.5">
@@ -531,14 +531,17 @@
       </span>
     </button>
 
-    <div class="flex items-center gap-3 sm:gap-5 md:gap-7 shrink-0">
+    <div class="flex items-center gap-3 sm:gap-5 md:gap-3.5 lg:gap-7 shrink-0">
       <!-- Desktop / Tablet Horizontal Navigation (5 Items) -->
-      <nav aria-label="セクションナビゲーション" class="hidden md:flex items-center gap-6 lg:gap-8">
-        <button type="button" data-nav="overview" data-scroll-to="overview" class="nav-btn text-[11px] font-mono-tech tracking-[0.22em] uppercase text-[#F4EFE6] transition-colors whitespace-nowrap">
+      <nav aria-label="セクションナビゲーション" class="hidden md:flex items-center gap-3 lg:gap-6 xl:gap-8">
+        <button type="button" data-nav="overview" data-scroll-to="overview" class="nav-btn text-[11px] font-mono-tech tracking-[0.08em] lg:tracking-[0.22em] uppercase text-[#F4EFE6] transition-colors whitespace-nowrap">
           TOP
         </button>
+        <button type="button" data-nav="log" data-scroll-to="stroll-log" class="nav-btn text-[11px] font-mono-tech tracking-[0.08em] lg:tracking-[0.22em] uppercase text-[#8F9BB0] hover:text-[#F4EFE6] transition-colors whitespace-nowrap">
+          LOG
+        </button>
         <div class="nav-item" data-nav-item>
-          <button type="button" data-nav="areas" data-nav-parent data-scroll-to="areas-intro" aria-haspopup="true" aria-expanded="false" class="nav-btn text-[11px] font-mono-tech tracking-[0.22em] uppercase text-[#8F9BB0] hover:text-[#F4EFE6] transition-colors whitespace-nowrap">
+          <button type="button" data-nav="areas" data-nav-parent data-scroll-to="areas-intro" aria-haspopup="true" aria-expanded="false" class="nav-btn text-[11px] font-mono-tech tracking-[0.08em] lg:tracking-[0.22em] uppercase text-[#8F9BB0] hover:text-[#F4EFE6] transition-colors whitespace-nowrap">
             AREAS
           </button>
           <div class="nav-sub" role="group" aria-label="エリアの一覧">
@@ -546,7 +549,7 @@
           </div>
         </div>
         <div class="nav-item" data-nav-item>
-          <button type="button" data-nav="prompt" data-nav-parent data-scroll-to="prompt" aria-haspopup="true" aria-expanded="false" class="nav-btn text-[11px] font-mono-tech tracking-[0.22em] uppercase text-[#8F9BB0] hover:text-[#F4EFE6] transition-colors whitespace-nowrap">
+          <button type="button" data-nav="prompt" data-nav-parent data-scroll-to="prompt" aria-haspopup="true" aria-expanded="false" class="nav-btn text-[11px] font-mono-tech tracking-[0.08em] lg:tracking-[0.22em] uppercase text-[#8F9BB0] hover:text-[#F4EFE6] transition-colors whitespace-nowrap">
             PROMPT
           </button>
           <div class="nav-sub" role="group" aria-label="プロンプトの一覧">
@@ -557,10 +560,10 @@
             </div>
           </div>
         </div>
-        <button type="button" data-nav="materials" data-scroll-to="materials" class="nav-btn text-[11px] font-mono-tech tracking-[0.22em] uppercase text-[#8F9BB0] hover:text-[#F4EFE6] transition-colors whitespace-nowrap">
+        <button type="button" data-nav="materials" data-scroll-to="materials" class="nav-btn text-[11px] font-mono-tech tracking-[0.08em] lg:tracking-[0.22em] uppercase text-[#8F9BB0] hover:text-[#F4EFE6] transition-colors whitespace-nowrap">
           ASSETS
         </button>
-        <button type="button" data-nav="host" data-scroll-to="host" class="nav-btn text-[11px] font-mono-tech tracking-[0.22em] uppercase text-[#8F9BB0] hover:text-[#F4EFE6] transition-colors whitespace-nowrap">
+        <button type="button" data-nav="host" data-scroll-to="host" class="nav-btn text-[11px] font-mono-tech tracking-[0.08em] lg:tracking-[0.22em] uppercase text-[#8F9BB0] hover:text-[#F4EFE6] transition-colors whitespace-nowrap">
           CHARACTER
         </button>
       </nav>
@@ -608,6 +611,10 @@
       <button type="button" data-nav="overview" data-scroll-to="overview" data-close-mobile-nav class="mobile-nav-btn flex items-baseline justify-between py-4 border-b border-[#1E3354]/80 text-left transition-colors">
         <span class="mobile-nav-label text-xs font-mono-tech tracking-[0.24em] uppercase text-[#F5A638]">TOP</span>
         <span class="text-[11px] text-[#8F9BB0]">はじめに・遊び方</span>
+      </button>
+      <button type="button" data-nav="log" data-scroll-to="stroll-log" data-close-mobile-nav class="mobile-nav-btn flex items-baseline justify-between py-4 border-b border-[#1E3354]/80 text-left transition-colors">
+        <span class="mobile-nav-label text-xs font-mono-tech tracking-[0.24em] uppercase text-[#F4EFE6]">LOG</span>
+        <span class="text-[11px] text-[#8F9BB0]">みんなの散策記録</span>
       </button>
       <div class="mobile-nav-group border-b border-[#1E3354]/80">
         <div class="flex items-stretch">
@@ -777,7 +784,7 @@
       id="stroll-log"
       data-rail-id="stroll-log"
       data-rail-label="LOG"
-      data-nav-group="overview"
+      data-nav-group="log"
       data-bg-id="none"
       class="snap-section snap-flow relative cirque-night-pattern flex items-center"
     >
@@ -2867,6 +2874,8 @@ ${ocLine}${memoLine}
     // 1件でも入ると、空の表示が消えてカルーセルが出ます。
     // ============================================================
     const STROLL_POSTS = [
+      { img: 'images/stroll/g_eskeles-01.webp', user: 'Annaさん（@G_Eskeles）', url: 'https://x.com/g_eskeles/status/2136094406050476097' },
+      { img: 'images/stroll/g_eskeles-02.webp', user: 'Annaさん（@G_Eskeles）', url: 'https://x.com/g_eskeles/status/2136095321101062533' },
       { img: 'images/stroll/dngr_acorn-01.webp', user: 'のまさん（@dngr_acorn）', url: 'https://x.com/dngr_acorn/status/2136150226838999142' },
       // 開始前の賑やかし（作例）。本物の記録が集まったら、この4件は消してください。
       { img: 'images/stroll/sample-01.webp', user: '作例', note: 'チケット売場にて' },
