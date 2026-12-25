@@ -345,9 +345,12 @@
     /* みんなの散策記録：中央に大きく、左右に次の絵が少し覗くカルーセル */
     .stroll-track {
       --gap: 16px;
-      --cw: min(80%, 640px);
+      --cw: min(80%, 640px);      /* 作品の幅の上限 */
+      --th: min(56svh, 340px);    /* 作品の高さの上限（欄の高さは作品によらず一定） */
       position: relative;
       display: flex;
+      align-items: center;
+      height: calc(var(--th) + 12px);
       gap: var(--gap);
       padding-block: 6px;
       overflow-x: auto;
@@ -357,15 +360,23 @@
       -webkit-overflow-scrolling: touch;
     }
     .stroll-track::-webkit-scrollbar { display: none; }
+    @media (min-width: 768px) {
+      .stroll-track { --th: clamp(220px, 46svh, 420px); }
+    }
+    /* 最初と最後の作品も中央に来るように、両端へ余白を置く */
     .stroll-track::before,
     .stroll-track::after {
       content: "";
-      flex: 0 0 calc(50% - var(--cw) / 2 - var(--gap));
+      flex: 0 0 calc(50% - min(var(--cw), var(--th) * var(--r-first, 1.7778)) / 2 - var(--gap));
+    }
+    .stroll-track::after {
+      flex-basis: calc(50% - min(var(--cw), var(--th) * var(--r-last, 1.7778)) / 2 - var(--gap));
     }
     .stroll-card {
       position: relative;
-      flex: 0 0 var(--cw);
-      aspect-ratio: 16 / 9;
+      /* --r は作品の横÷縦。枠を作品の形に合わせる */
+      flex: 0 0 min(var(--cw), var(--th) * var(--r, 1.7778));
+      aspect-ratio: var(--r, 1.7778);
       overflow: hidden;
       scroll-snap-align: center;
       scroll-snap-stop: always;
@@ -375,7 +386,7 @@
       cursor: pointer;
     }
     .stroll-card.is-active { opacity: 1; transform: none; }
-    /* 画像は切らずに全体を見せる。余白はページの背景のまま */
+    /* 画像は切らずに全体を見せる */
     .stroll-card .stroll-fg {
       position: relative; display: block; width: 100%; height: 100%; object-fit: contain;
     }
@@ -2861,22 +2872,23 @@ ${ocLine}${memoLine}
     // ============================================================
     // みんなの散策記録（トップ直下のカルーセル）
     // 許可をもらった作品を、下のカッコの中に1件ずつ足してください。
-    //   { img: 'images/stroll/noel.webp', user: 'お名前さん（@ユーザー名）', note: 'ノエル', url: 'https://x.com/ユーザー名/status/1234567890123456789' },
+    //   { img: 'images/stroll/noel.webp', w: 1200, h: 675, user: 'お名前さん（@ユーザー名）', note: 'ノエル', url: 'https://x.com/ユーザー名/status/1234567890123456789' },
     //   img  : images/stroll/ に置いた画像（WebP推奨・長辺1200px前後）
+    //   w, h : 画像の横と縦のピクセル数（なくてもOK。入れると、読み込み中に枠の形が変わりません）
     //   user : 表示する名前（例: のまさん（@dngr_acorn））
     //   note : 一言（キャラクター名など。なくてもOK）
     //   url  : 元のXの投稿のURL（なくてもOK）
     // 1件でも入ると、空の表示が消えてカルーセルが出ます。
     // ============================================================
     const STROLL_POSTS = [
-      { img: 'images/stroll/g_eskeles-01.webp', user: 'Annaさん（@G_Eskeles）', url: 'https://x.com/g_eskeles/status/2136094406050476097' },
-      { img: 'images/stroll/g_eskeles-02.webp', user: 'Annaさん（@G_Eskeles）', url: 'https://x.com/g_eskeles/status/2136095321101062533' },
-      { img: 'images/stroll/dngr_acorn-01.webp', user: 'のまさん（@dngr_acorn）', url: 'https://x.com/dngr_acorn/status/2136150226838999142' },
+      { img: 'images/stroll/g_eskeles-01.webp', w: 898, h: 1200, user: 'Annaさん（@G_Eskeles）', url: 'https://x.com/g_eskeles/status/2136094406050476097' },
+      { img: 'images/stroll/g_eskeles-02.webp', w: 800, h: 1200, user: 'Annaさん（@G_Eskeles）', url: 'https://x.com/g_eskeles/status/2136095321101062533' },
+      { img: 'images/stroll/dngr_acorn-01.webp', w: 1200, h: 675, user: 'のまさん（@dngr_acorn）', url: 'https://x.com/dngr_acorn/status/2136150226838999142' },
       // 開始前の賑やかし（作例）。本物の記録が集まったら、この4件は消してください。
-      { img: 'images/stroll/sample-01.webp', user: '作例', note: 'チケット売場にて' },
-      { img: 'images/stroll/sample-02.webp', user: '作例', note: '回転木馬のそばで' },
-      { img: 'images/stroll/sample-03.webp', user: '作例', note: 'ホットドリンク屋台にて' },
-      { img: 'images/stroll/sample-04.webp', user: '作例', note: '主天幕のステージにて' },
+      { img: 'images/stroll/sample-01.webp', w: 1200, h: 675, user: '作例', note: 'チケット売場にて' },
+      { img: 'images/stroll/sample-02.webp', w: 1200, h: 675, user: '作例', note: '回転木馬のそばで' },
+      { img: 'images/stroll/sample-03.webp', w: 1200, h: 675, user: '作例', note: 'ホットドリンク屋台にて' },
+      { img: 'images/stroll/sample-04.webp', w: 1200, h: 675, user: '作例', note: '主天幕のステージにて' },
     ];
 
     function renderStrollLog() {
@@ -2891,6 +2903,7 @@ ${ocLine}${memoLine}
         .filter((p) => p && imgOk.test(String(p.img || '').trim()))
         .map((p) => ({
           img: String(p.img).trim(),
+          ratio: Number(p.w) > 0 && Number(p.h) > 0 ? Number(p.w) / Number(p.h) : 0,
           user: String(p.user || '').trim(),
           note: String(p.note || '').trim(),
           url: urlOk.test(String(p.url || '').trim()) ? String(p.url).trim().split(/[?#]/)[0] : '',
@@ -2917,6 +2930,13 @@ ${ocLine}${memoLine}
       }));
       let active = 0;
 
+      // 枠を作品の形（横÷縦）に合わせる
+      const setRatio = (card, i, ratio) => {
+        card.style.setProperty('--r', ratio);
+        if (i === 0) track.style.setProperty('--r-first', ratio);
+        if (i === items.length - 1) track.style.setProperty('--r-last', ratio);
+      };
+
       const cards = items.map((it, i) => {
         const card = document.createElement('button');
         card.type = 'button';
@@ -2928,6 +2948,14 @@ ${ocLine}${memoLine}
         fg.dataset.src = it.img;
         fg.decoding = 'async';
         card.append(fg);
+        if (it.ratio) {
+          setRatio(card, i, it.ratio);
+        } else {
+          fg.addEventListener('load', () => {
+            setRatio(card, i, fg.naturalWidth / fg.naturalHeight);
+            goTo(active, true);
+          }, { once: true });
+        }
         card.addEventListener('click', () => {
           if (i === active) openLightbox(lbItems, i);
           else goTo(i);
