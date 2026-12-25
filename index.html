@@ -367,7 +367,6 @@
       flex: 0 0 var(--cw);
       aspect-ratio: 16 / 9;
       overflow: hidden;
-      background: #0B1422;
       scroll-snap-align: center;
       scroll-snap-stop: always;
       opacity: 0.55;
@@ -376,11 +375,7 @@
       cursor: pointer;
     }
     .stroll-card.is-active { opacity: 1; transform: none; }
-    /* 画像は切らずに全体を見せ、余白には同じ画像をぼかして敷く */
-    .stroll-card .stroll-bg {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; filter: blur(22px) brightness(0.6); transform: scale(1.15);
-    }
+    /* 画像は切らずに全体を見せる。余白はページの背景のまま */
     .stroll-card .stroll-fg {
       position: relative; display: block; width: 100%; height: 100%; object-fit: contain;
     }
@@ -2927,18 +2922,12 @@ ${ocLine}${memoLine}
         card.type = 'button';
         card.className = 'stroll-card';
         card.setAttribute('aria-label', `${i + 1}枚目：${it.user || '散策記録'}${it.note ? '、' + it.note : ''}`);
-        const bg = document.createElement('img');
-        bg.className = 'stroll-bg';
-        bg.alt = '';
-        bg.setAttribute('aria-hidden', 'true');
-        bg.dataset.src = it.img;
-        bg.decoding = 'async';
         const fg = document.createElement('img');
         fg.className = 'stroll-fg';
         fg.alt = it.note || `${it.user || '参加者'}の作品`;
         fg.dataset.src = it.img;
         fg.decoding = 'async';
-        card.append(bg, fg);
+        card.append(fg);
         card.addEventListener('click', () => {
           if (i === active) openLightbox(lbItems, i);
           else goTo(i);
