@@ -3440,6 +3440,34 @@ ${ocLine}${memoLine}
         }
       });
 
+      // 縦に長いセクション（PROMPT・ASSETSなど）を表示している間は、吸着を「近いときだけ」に弱める。
+      // 「必ず吸着」のままだと、長いセクションの途中で指を離したときに、次のセクションへ勝手に飛ぶことがある。
+      (() => {
+        const sc = document.getElementById('scroll-container');
+        const tallSections = Array.from(document.querySelectorAll('.snap-flow'));
+        let raf = 0;
+        let mode = '';
+        function updateSnapMode() {
+          raf = 0;
+          const c = sc.getBoundingClientRect();
+          const vh = sc.clientHeight;
+          const tallVisible = tallSections.some((sec) => {
+            if (sec.offsetHeight <= vh * 1.15) return false;
+            const r = sec.getBoundingClientRect();
+            return r.bottom > c.top + 1 && r.top < c.bottom - 1;
+          });
+          const next = tallVisible ? 'y proximity' : '';
+          if (next !== mode) {
+            mode = next;
+            sc.style.scrollSnapType = next;
+          }
+        }
+        const schedule = () => { if (!raf) raf = requestAnimationFrame(updateSnapMode); };
+        sc.addEventListener('scroll', schedule, { passive: true });
+        window.addEventListener('resize', schedule);
+        updateSnapMode();
+      })();
+
       // Reliable vertical snap tracking (IntersectionObserver + rAF scroll sync)
       const scrollContainer = document.getElementById('scroll-container');
       const snapSections = document.querySelectorAll('.snap-section');

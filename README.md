@@ -47,6 +47,10 @@ mosslet / かだん 主催のX参加型イベント「移動サーカス《シ�
 - PROMPT の中身は、`index.html` の `nav-sub-prompt`（PC）と `mobile-sub-prompt`（スマホ）に、1項目ずつ書いてあります。飛び先は `data-scroll-to` にページ内のidを入れます。
 - マウスの場合は乗せると開き、タッチ画面は1回目のタップで開いて2回目で親の項目へ飛びます。キーボードは Tab で開き、Esc で閉じます。
 
+## スクロールの吸着（スナップ）
+
+`#scroll-container` は、基本は「必ず吸着」（`y mandatory`）です。ただし、縦に長いセクション（画面の1.15倍より高い `.snap-flow`、いまは PROMPT と ASSETS）が画面に出ている間だけ、JSで「近いときだけ吸着」（`y proximity`）に切り替えます。長いセクションの途中で指を離したときに、次のセクションへ勝手に飛ぶのを防ぐためです。ほかのセクションの動きは変わりません。
+
 ## 背景画像の読み込み
 
 エリア背景（`images/area_*.webp`、`areas_overview_map.webp`）は、最初のページ表示では読み込みません。`<img>` には `src` ではなく `data-src` を書いておき、`index.html` の `preloadBackgroundsAround()` が次のタイミングで `src` に切り替えます。
