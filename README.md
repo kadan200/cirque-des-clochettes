@@ -38,7 +38,7 @@ mosslet / かだん 主催のX参加型イベント「移動サーカス《シ�
 
 ## Gemini用スタイル（2種類）
 
-「Gemini用スタイル」には、STYLE 01（舞台写真調）と STYLE 02（イラスト調）の2つが入っています。それぞれ共有リンク・「使う文」・作例を持ち、`index.html` の `#gemini-style` の中にあります。作例の拡大表示は `styleSamples`（番号は `data-open-style-sample`）で、画像は `images/style_sample_*.webp`（拡大用に同名の `.jpg` もあります）です。3つ目を足すときは、STYLE 02 のブロックをまとめて複製し、コピーボタンと `<pre>` のidを変えてください。
+「Gemini用スタイル」には、STYLE 01（舞台写真調）と STYLE 02（イラスト調）の2つが入っています。使い方の手順は2つに共通で、先頭に1回だけ置いています。それぞれ共有リンク・「使う文」・作例を持ち、`index.html` の `#gemini-style` の中にあります。作例の拡大表示は `styleSamples`（番号は `data-open-style-sample`）で、画像は `images/style_sample_*.webp`（拡大用に同名の `.jpg` もあります）です。3つ目を足すときは、STYLE 02 のブロックをまとめて複製し、コピーボタンと `<pre>` のidを変えてください。
 
 ## ヘッダーのサブメニュー
 

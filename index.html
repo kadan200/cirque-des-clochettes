@@ -936,14 +936,6 @@
                 <i data-lucide="sparkles" class="w-4 h-4"></i>
                 <span>生成用プロンプトメーカー</span>
               </span>
-              <button
-                id="copy-muse-btn"
-                type="button"
-                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[11px] font-mono-tech tracking-wider bg-[#F4EFE6] text-[#0B1422] hover:bg-[#F5A638] transition-colors"
-              >
-                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                <span>コピー</span>
-              </button>
             </div>
 
             <!-- 生成モード切替（2タブ） -->
@@ -1037,6 +1029,12 @@
               />
             </div>
 
+            <div class="flex items-center justify-between gap-3 mb-3">
+              <h4 class="text-sm text-[#F4EFE6]">できた文</h4>
+              <button id="copy-muse-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[11px] font-mono-tech tracking-wider bg-[#F4EFE6] text-[#0B1422] hover:bg-[#F5A638] transition-colors">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i><span>コピー</span>
+              </button>
+            </div>
             <pre id="muse-output" class="flex-1 whitespace-pre-wrap text-xs leading-relaxed text-[#D8DEE9] p-4 bg-[#0B1422] font-sans"></pre>
           </div>
 
@@ -1046,14 +1044,6 @@
                 <i data-lucide="feather" class="w-4 h-4"></i>
                 <span><span class="inline-block">X 投稿・告知</span><span class="inline-block">テンプレート</span></span>
               </span>
-              <button
-                id="copy-xpost-btn"
-                type="button"
-                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[11px] font-mono-tech tracking-wider bg-[#F4EFE6] text-[#0B1422] hover:bg-[#F5A638] transition-colors"
-              >
-                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                <span>コピー</span>
-              </button>
             </div>
 
             <div class="grid grid-cols-2 gap-2 mb-4">
@@ -1086,6 +1076,12 @@
               </div>
             </div>
 
+            <div class="flex items-center justify-between gap-3 mb-3">
+              <h4 class="text-sm text-[#F4EFE6]">できた文</h4>
+              <button id="copy-xpost-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[11px] font-mono-tech tracking-wider bg-[#F4EFE6] text-[#0B1422] hover:bg-[#F5A638] transition-colors">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i><span>コピー</span>
+              </button>
+            </div>
             <pre id="xpost-output" class="flex-1 whitespace-pre-wrap text-xs leading-relaxed text-[#D8DEE9] p-4 bg-[#0B1422] font-sans"></pre>
           </div>
         </div>
@@ -1102,15 +1098,21 @@
             <li>・仕事・学校のアカウントでは使えない場合があります</li>
           </ul>
 
-          <p class="text-[11px] font-mono-tech tracking-[0.28em] text-[#F5A638] mt-8 mb-1">STYLE 01 ／ 舞台写真調</p>
+          <div id="gemini-style-howto" data-scroll-offset class="mt-8">
+            <h4 class="text-sm text-[#F4EFE6] mb-3">使い方（2種類とも同じです）</h4>
+            <ol class="list-decimal pl-5 space-y-2 text-xs text-[#D8DEE9] leading-relaxed">
+              <li>「スタイルを追加する」から共有リンクを開く（ログインを求められることがあります）</li>
+              <li>「ライブラリに追加」（Add to Library）を押す</li>
+              <li>キャラクターの画像を添付し、選んだスタイルの「使う文」を送る</li>
+            </ol>
+          </div>
+
+          <p class="text-[11px] font-mono-tech tracking-[0.28em] text-[#F5A638] mt-10 mb-1">STYLE 01 ／ 舞台写真調</p>
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-3">
             <div>
-              <h4 class="text-sm text-[#F4EFE6] mb-3">使い方</h4>
-              <ol class="list-decimal pl-5 space-y-2 text-xs text-[#D8DEE9] leading-relaxed">
-                <li>「スタイルを追加する」から共有リンクを開く（ログインを求められることがあります）</li>
-                <li>「ライブラリに追加」（Add to Library）を押す</li>
-                <li>キャラクターの画像を添付し、下の文を送る</li>
-              </ol>
+              <p class="text-xs sm:text-sm text-[#D8DEE9] leading-relaxed">
+                手仕事の舞台セットを、写真のような質感で描く共有スタイルです。
+              </p>
               <a href="https://gemini.google.com/shared-style/90a121b6-350f-4225-bb8c-b262a330efbd.hzx6siY58k_pCpJYCo8deg" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-4 px-4 py-2.5 text-xs bg-[#F5A638] text-[#0B1422] hover:bg-[#F4EFE6] transition-colors">
                 <i data-lucide="external-link" class="w-4 h-4"></i><span>スタイルを追加する</span>
               </a>
@@ -1163,20 +1165,15 @@
 
           <div id="gemini-style-illust" data-scroll-offset class="mt-10 pt-8 stitched-divider">
             <p class="text-[11px] font-mono-tech tracking-[0.28em] text-[#F5A638] mb-1">STYLE 02 ／ イラスト調</p>
-            <p class="text-xs sm:text-sm text-[#D8DEE9] leading-relaxed max-w-3xl">
-              筆の質感がある、夜のイラスト調でサーカスを描く共有スタイルです。
-            </p>
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-3">
               <div>
-                <h4 class="text-sm text-[#F4EFE6] mb-3">使い方</h4>
-                <ol class="list-decimal pl-5 space-y-2 text-xs text-[#D8DEE9] leading-relaxed">
-                  <li>「スタイルを追加する」から共有リンクを開く（ログインを求められることがあります）</li>
-                  <li>「ライブラリに追加」（Add to Library）を押す</li>
-                  <li>キャラクターの画像を添付し、下の文を送る</li>
-                </ol>
+                <p class="text-xs sm:text-sm text-[#D8DEE9] leading-relaxed">
+                  筆の質感がある、夜のイラスト調でサーカスを描く共有スタイルです。
+                </p>
                 <a href="https://gemini.google.com/shared-style/8560b18a-e698-44bc-859f-d5123b2b2a4d.MqnvUqe5Fn5wf0xvOtxSaQ" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-4 px-4 py-2.5 text-xs bg-[#F5A638] text-[#0B1422] hover:bg-[#F4EFE6] transition-colors">
                   <i data-lucide="external-link" class="w-4 h-4"></i><span>スタイルを追加する</span>
                 </a>
+                <button type="button" data-scroll-to="gemini-style-howto" class="block mt-3 py-1 text-xs text-[#D8DEE9] underline underline-offset-4 hover:text-[#F5A638] transition-colors">使い方を見る</button>
               </div>
               <div class="flex flex-col">
                 <div class="flex items-center justify-between gap-3 mb-3">
@@ -1237,7 +1234,6 @@
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
             <div>
               <h3 class="text-xl md:text-2xl text-[#F4EFE6]">全景</h3>
-              <p class="text-xs text-[#9BA6B8] mt-1">TOPと会場案内で使っている背景です。サムネイルで拡大、右下の保存アイコンで画像を保存できます。</p>
             </div>
             <span class="text-[11px] font-mono-tech tracking-widest text-[#F5A638] uppercase shrink-0">JPG / 16:9</span>
           </div>
@@ -1247,10 +1243,9 @@
                 <img src="images/top_circus_bg.webp" alt="夜のサーカス全景" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-[1.03] transition-all duration-500" />
                 <span class="absolute top-2.5 left-2.5 px-2 py-0.5 text-[11px] font-mono-tech tracking-widest bg-[#0B1422]/80 text-[#F5A638]">TOP</span>
               </button>
-              <div class="p-4 flex items-start justify-between gap-3 flex-1">
+              <div class="p-4 flex items-center justify-between gap-3 flex-1">
                 <div class="min-w-0 flex-1">
                   <div class="text-sm text-[#F4EFE6] leading-snug">夜のサーカス全景</div>
-                  <p class="text-[11px] text-[#9BA6B8] leading-relaxed mt-1.5">TOPページの背景。テントが並ぶ夜の入口の景色です。</p>
                 </div>
                 <a href="images/top_circus_bg.jpg" download="cirque_top_background.jpg" aria-label="夜のサーカス全景の画像を保存" title="画像を保存" class="shrink-0 w-10 h-10 inline-flex items-center justify-center border border-[#2A4369] text-[#F4EFE6] hover:border-[#F5A638] hover:text-[#F5A638] hover:bg-[#F5A638]/10 transition-colors">
                   <i data-lucide="download" class="w-4 h-4"></i>
@@ -1262,10 +1257,9 @@
                 <img src="images/areas_overview_map.webp" alt="サーカス会場マップ" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-[1.03] transition-all duration-500" />
                 <span class="absolute top-2.5 left-2.5 px-2 py-0.5 text-[11px] font-mono-tech tracking-widest bg-[#0B1422]/80 text-[#F5A638]">MAP</span>
               </button>
-              <div class="p-4 flex items-start justify-between gap-3 flex-1">
+              <div class="p-4 flex items-center justify-between gap-3 flex-1">
                 <div class="min-w-0 flex-1">
                   <div class="text-sm text-[#F4EFE6] leading-snug">サーカス会場マップ</div>
-                  <p class="text-[11px] text-[#9BA6B8] leading-relaxed mt-1.5">AREASの背景。6つのエリアを見渡す俯瞰の景色です。</p>
                 </div>
                 <a href="images/areas_overview_map.jpg" download="cirque_area_map.jpg" aria-label="サーカス会場マップの画像を保存" title="画像を保存" class="shrink-0 w-10 h-10 inline-flex items-center justify-center border border-[#2A4369] text-[#F4EFE6] hover:border-[#F5A638] hover:text-[#F5A638] hover:bg-[#F5A638]/10 transition-colors">
                   <i data-lucide="download" class="w-4 h-4"></i>
@@ -1281,7 +1275,7 @@
             <div>
               <h3 class="text-xl md:text-2xl text-[#F4EFE6]">エリア別</h3>
               <p class="text-xs text-[#9BA6B8] mt-1">
-                外観・内観・三面図をサムネイルで切り替え閲覧できます。右下の保存アイコンから、収録画像一式をZIPでまとめて保存できます。
+                保存すると、そのエリアの画像一式がZIPにまとまります。
               </p>
             </div>
             <span class="text-[11px] font-mono-tech tracking-widest text-[#F5A638] uppercase shrink-0">IMG + 3-VIEW / ZIP</span>
