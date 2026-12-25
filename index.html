@@ -2843,7 +2843,7 @@ ${ocLine}${memoLine}
       content.innerHTML = `
         <img
           src="${toWebp(item.src)}"
-          alt="${String(item.title || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))}"
+          alt="${String(item.alt || item.title || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))}"
           class="max-h-[76vh] max-w-[88vw] object-contain border border-[#2A4369] shadow-2xl"
         />
       `;
@@ -2873,7 +2873,7 @@ ${ocLine}${memoLine}
     // 1件でも入ると、空の表示が消えてカルーセルが出ます。
     // ============================================================
     const STROLL_POSTS = [
-      { img: 'images/stroll/dngr_acorn-01.webp', user: 'のまさん（@dngr_acorn）', note: 'ゴースト（仮）— チケット売場にて', url: 'https://x.com/dngr_acorn/status/2136150226838999142' },
+      { img: 'images/stroll/dngr_acorn-01.webp', user: 'のまさん（@dngr_acorn）', url: 'https://x.com/dngr_acorn/status/2136150226838999142' },
       // 開始前の賑やかし（作例）。本物の記録が集まったら、この4件は消してください。
       { img: 'images/stroll/sample-01.webp', user: '作例', note: 'チケット売場にて' },
       { img: 'images/stroll/sample-02.webp', user: '作例', note: '回転木馬のそばで' },
@@ -2911,7 +2911,8 @@ ${ocLine}${memoLine}
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       const lbItems = items.map((it) => ({
         code: it.user,
-        title: it.note || '夜の散策',
+        title: it.note,
+        alt: it.note || `${it.user || '参加者'}の作品`,
         src: it.img,
         link: it.url,
         noDownload: true,
@@ -2931,7 +2932,7 @@ ${ocLine}${memoLine}
         bg.decoding = 'async';
         const fg = document.createElement('img');
         fg.className = 'stroll-fg';
-        fg.alt = it.note || '夜の散策';
+        fg.alt = it.note || `${it.user || '参加者'}の作品`;
         fg.dataset.src = it.img;
         fg.decoding = 'async';
         card.append(bg, fg);
@@ -2975,6 +2976,7 @@ ${ocLine}${memoLine}
         const it = items[i];
         userEl.textContent = it.user || '';
         noteEl.textContent = it.note || '';
+        noteEl.hidden = !it.note; // 一言がないときは、リンクを中央にそろえる
         if (it.url) {
           linkEl.href = it.url;
           linkEl.hidden = false;
