@@ -40,6 +40,13 @@ mosslet / かだん 主催のX参加型イベント「移動サーカス《シ�
 
 「Gemini用スタイル」には、STYLE 01（舞台写真調）と STYLE 02（イラスト調）の2つが入っています。それぞれ共有リンク・「使う文」・作例を持ち、`index.html` の `#gemini-style` の中にあります。作例の拡大表示は `styleSamples`（番号は `data-open-style-sample`）で、画像は `images/style_sample_*.webp`（拡大用に同名の `.jpg` もあります）です。3つ目を足すときは、STYLE 02 のブロックをまとめて複製し、コピーボタンと `<pre>` のidを変えてください。
 
+## ヘッダーのサブメニュー
+
+ヘッダーの AREAS と PROMPT には、サブメニューがあります（PC・タブレットは重ねて開く形、スマホはメニューの▾で開く形）。
+- AREAS の中身は `index.html` の `AREAS`（`shortNo` と `shortLabel`）から自動で作ります。エリアを足せば、メニューにも出ます。
+- PROMPT の中身は、`index.html` の `nav-sub-prompt`（PC）と `mobile-sub-prompt`（スマホ）に、1項目ずつ書いてあります。飛び先は `data-scroll-to` にページ内のidを入れます。
+- マウスの場合は乗せると開き、タッチ画面は1回目のタップで開いて2回目で親の項目へ飛びます。キーボードは Tab で開き、Esc で閉じます。
+
 ## 背景画像の読み込み
 
 エリア背景（`images/area_*.webp`、`areas_overview_map.webp`）は、最初のページ表示では読み込みません。`<img>` には `src` ではなく `data-src` を書いておき、`index.html` の `preloadBackgroundsAround()` が次のタイミングで `src` に切り替えます。

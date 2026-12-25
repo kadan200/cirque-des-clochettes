@@ -427,6 +427,45 @@
     @media (max-width: 339px) {
       .header-title > span:last-child { font-size: 10px; }
     }
+
+    /* ヘッダーのサブメニュー（AREAS / PROMPT） */
+    .nav-item { position: relative; display: flex; align-items: center; }
+    .nav-sub {
+      position: absolute; top: 100%; left: 50%; z-index: 60;
+      padding-top: 14px; opacity: 0; visibility: hidden; pointer-events: none;
+      transform: translate(-50%, 4px);
+      transition: opacity .18s ease, transform .18s ease, visibility .18s;
+    }
+    .nav-item.is-open .nav-sub { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0); }
+    .nav-sub-inner {
+      min-width: 12rem; padding: 6px 0;
+      background: rgba(11, 20, 34, .96); border: 1px solid #2A4369;
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, .35);
+    }
+    .nav-sub-btn {
+      display: flex; align-items: baseline; gap: 12px; width: 100%;
+      padding: 9px 18px; text-align: left; white-space: nowrap;
+      font-size: 12px; letter-spacing: .06em; color: #D8DEE9;
+      transition: color .15s ease, background-color .15s ease;
+    }
+    .nav-sub-btn:hover, .nav-sub-btn:focus-visible { color: #F5A638; background: rgba(245, 166, 56, .08); outline: none; }
+    .nav-sub-btn.is-current { color: #F5A638; }
+    .nav-sub-no { font-size: 10px; letter-spacing: .18em; color: #F5A638; min-width: 1.4em; }
+    .nav-chevron, .mobile-chevron {
+      display: inline-block; width: 7px; height: 7px;
+      border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+      transform: translateY(-2px) rotate(45deg); transition: transform .2s ease;
+    }
+    .mobile-sub-toggle[aria-expanded="true"] .mobile-chevron { transform: translateY(2px) rotate(-135deg); }
+    .mobile-sub-btn {
+      display: flex; align-items: baseline; gap: 14px; width: 100%;
+      padding: 10px 0 10px 4px; text-align: left; font-size: 13px; color: #D8DEE9;
+    }
+    .mobile-sub-btn.is-current { color: #F5A638; }
+    @media (prefers-reduced-motion: reduce) {
+      .nav-sub, .mobile-chevron { transition: none; }
+    }
   </style>
   <!-- Tailwindのコンパイル済みCSS。独自の<style>より後に読み込む（以前のCDN版と同じ優先順位にするため） -->
   <link rel="stylesheet" href="tailwind.css" />
@@ -485,12 +524,26 @@
         <button type="button" data-nav="overview" data-scroll-to="overview" class="nav-btn text-[11px] font-mono-tech tracking-[0.22em] uppercase text-[#F4EFE6] transition-colors whitespace-nowrap">
           TOP
         </button>
-        <button type="button" data-nav="areas" data-scroll-to="areas-intro" class="nav-btn text-[11px] font-mono-tech tracking-[0.22em] uppercase text-[#8F9BB0] hover:text-[#F4EFE6] transition-colors whitespace-nowrap">
-          AREAS
-        </button>
-        <button type="button" data-nav="prompt" data-scroll-to="prompt" class="nav-btn text-[11px] font-mono-tech tracking-[0.22em] uppercase text-[#8F9BB0] hover:text-[#F4EFE6] transition-colors whitespace-nowrap">
-          PROMPT
-        </button>
+        <div class="nav-item" data-nav-item>
+          <button type="button" data-nav="areas" data-nav-parent data-scroll-to="areas-intro" aria-haspopup="true" aria-expanded="false" class="nav-btn text-[11px] font-mono-tech tracking-[0.22em] uppercase text-[#8F9BB0] hover:text-[#F4EFE6] transition-colors whitespace-nowrap">
+            AREAS
+          </button>
+          <div class="nav-sub" role="group" aria-label="エリアの一覧">
+            <div class="nav-sub-inner" id="nav-sub-areas"></div>
+          </div>
+        </div>
+        <div class="nav-item" data-nav-item>
+          <button type="button" data-nav="prompt" data-nav-parent data-scroll-to="prompt" aria-haspopup="true" aria-expanded="false" class="nav-btn text-[11px] font-mono-tech tracking-[0.22em] uppercase text-[#8F9BB0] hover:text-[#F4EFE6] transition-colors whitespace-nowrap">
+            PROMPT
+          </button>
+          <div class="nav-sub" role="group" aria-label="プロンプトの一覧">
+            <div class="nav-sub-inner" id="nav-sub-prompt">
+              <button type="button" class="nav-sub-btn" data-scroll-to="muse-builder">プロンプトメーカー</button>
+              <button type="button" class="nav-sub-btn" data-scroll-to="x-post-card">Xの投稿文</button>
+              <button type="button" class="nav-sub-btn" data-scroll-to="gemini-style">Gemini用スタイル</button>
+            </div>
+          </div>
+        </div>
         <button type="button" data-nav="materials" data-scroll-to="materials" class="nav-btn text-[11px] font-mono-tech tracking-[0.22em] uppercase text-[#8F9BB0] hover:text-[#F4EFE6] transition-colors whitespace-nowrap">
           ASSETS
         </button>
@@ -536,21 +589,41 @@
     role="dialog"
     aria-modal="true"
     aria-label="モバイルメニュー"
-    class="fixed inset-0 z-40 hidden md:hidden bg-[#0B1422]/94 backdrop-blur-md pt-24 px-6 pb-10 flex-col justify-between"
+    class="fixed inset-0 z-40 hidden md:hidden bg-[#0B1422]/94 backdrop-blur-md pt-24 px-6 pb-10 flex-col justify-between overflow-y-auto"
   >
     <nav aria-label="モバイルセクションナビゲーション" class="flex flex-col border-t border-[#1E3354]">
       <button type="button" data-nav="overview" data-scroll-to="overview" data-close-mobile-nav class="mobile-nav-btn flex items-baseline justify-between py-4 border-b border-[#1E3354]/80 text-left transition-colors">
         <span class="mobile-nav-label text-xs font-mono-tech tracking-[0.24em] uppercase text-[#F5A638]">TOP</span>
         <span class="text-[11px] text-[#8F9BB0]">はじめに・遊び方</span>
       </button>
-      <button type="button" data-nav="areas" data-scroll-to="areas-intro" data-close-mobile-nav class="mobile-nav-btn flex items-baseline justify-between py-4 border-b border-[#1E3354]/80 text-left transition-colors">
-        <span class="mobile-nav-label text-xs font-mono-tech tracking-[0.24em] uppercase text-[#F4EFE6]">AREAS</span>
-        <span class="text-[11px] text-[#8F9BB0]">会場案内</span>
-      </button>
-      <button type="button" data-nav="prompt" data-scroll-to="prompt" data-close-mobile-nav class="mobile-nav-btn flex items-baseline justify-between py-4 border-b border-[#1E3354]/80 text-left transition-colors">
-        <span class="mobile-nav-label text-xs font-mono-tech tracking-[0.24em] uppercase text-[#F4EFE6]">PROMPT</span>
-        <span class="text-[11px] text-[#8F9BB0]">プロンプト</span>
-      </button>
+      <div class="mobile-nav-group border-b border-[#1E3354]/80">
+        <div class="flex items-stretch">
+          <button type="button" data-nav="areas" data-scroll-to="areas-intro" data-close-mobile-nav class="mobile-nav-btn flex-1 flex items-baseline justify-between py-4 text-left transition-colors">
+            <span class="mobile-nav-label text-xs font-mono-tech tracking-[0.24em] uppercase text-[#F4EFE6]">AREAS</span>
+            <span class="text-[11px] text-[#8F9BB0]">会場案内</span>
+          </button>
+          <button type="button" class="mobile-sub-toggle w-12 shrink-0 flex items-center justify-center text-[#8F9BB0] hover:text-[#F5A638] transition-colors" aria-expanded="false" aria-controls="mobile-sub-areas" aria-label="AREASの中身を開く">
+            <span class="mobile-chevron" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div id="mobile-sub-areas" class="mobile-sub hidden pb-3"></div>
+      </div>
+      <div class="mobile-nav-group border-b border-[#1E3354]/80">
+        <div class="flex items-stretch">
+          <button type="button" data-nav="prompt" data-scroll-to="prompt" data-close-mobile-nav class="mobile-nav-btn flex-1 flex items-baseline justify-between py-4 text-left transition-colors">
+            <span class="mobile-nav-label text-xs font-mono-tech tracking-[0.24em] uppercase text-[#F4EFE6]">PROMPT</span>
+            <span class="text-[11px] text-[#8F9BB0]">プロンプト</span>
+          </button>
+          <button type="button" class="mobile-sub-toggle w-12 shrink-0 flex items-center justify-center text-[#8F9BB0] hover:text-[#F5A638] transition-colors" aria-expanded="false" aria-controls="mobile-sub-prompt" aria-label="PROMPTの中身を開く">
+            <span class="mobile-chevron" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div id="mobile-sub-prompt" class="mobile-sub hidden pb-3">
+          <button type="button" class="mobile-sub-btn" data-scroll-to="muse-builder">プロンプトメーカー</button>
+          <button type="button" class="mobile-sub-btn" data-scroll-to="x-post-card">Xの投稿文</button>
+          <button type="button" class="mobile-sub-btn" data-scroll-to="gemini-style">Gemini用スタイル</button>
+        </div>
+      </div>
       <button type="button" data-nav="materials" data-scroll-to="materials" data-close-mobile-nav class="mobile-nav-btn flex items-baseline justify-between py-4 border-b border-[#1E3354]/80 text-left transition-colors">
         <span class="mobile-nav-label text-xs font-mono-tech tracking-[0.24em] uppercase text-[#F4EFE6]">ASSETS</span>
         <span class="text-[11px] text-[#8F9BB0]">素材</span>
@@ -844,7 +917,7 @@
 
         <!-- Muse指示文ビルダー ＆ X告知テンプレート -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <div id="muse-builder" class="p-7 sm:p-8 stitched-box bg-[#101D30]/90 flex flex-col">
+          <div id="muse-builder" data-scroll-offset class="p-7 sm:p-8 stitched-box bg-[#101D30]/90 flex flex-col">
             <div class="flex items-center justify-between gap-3 mb-5">
               <span class="flex items-center gap-2 text-xs font-mono-tech tracking-[0.2em] text-[#F5A638] uppercase">
                 <i data-lucide="sparkles" class="w-4 h-4"></i>
@@ -950,7 +1023,7 @@
             <pre id="muse-output" class="flex-1 whitespace-pre-wrap text-xs leading-relaxed text-[#D8DEE9] p-4 bg-[#0B1422] font-sans"></pre>
           </div>
 
-          <div id="x-post-card" class="p-7 sm:p-8 stitched-box bg-[#101D30]/90 flex flex-col">
+          <div id="x-post-card" data-scroll-offset class="p-7 sm:p-8 stitched-box bg-[#101D30]/90 flex flex-col">
             <div class="flex items-center justify-between gap-3 mb-5">
               <span class="flex items-center gap-2 text-xs font-mono-tech tracking-[0.2em] text-[#F5A638] uppercase">
                 <i data-lucide="feather" class="w-4 h-4"></i>
@@ -2219,6 +2292,81 @@
         });
       }
 
+      // ヘッダーのサブメニュー（PC・タブレット）
+      const navItems = Array.from(document.querySelectorAll('[data-nav-item]'));
+      const canHover = () => window.matchMedia('(hover: hover)').matches;
+      function setNavItem(item, open) {
+        item.classList.toggle('is-open', open);
+        const parent = item.querySelector('[data-nav-parent]');
+        if (parent) parent.setAttribute('aria-expanded', String(open));
+      }
+      let navSkipFocusOpen = false;
+      function closeNavItems(except) {
+        navItems.forEach((it) => { if (it !== except) setNavItem(it, false); });
+      }
+      navItems.forEach((item) => {
+        let timer = null;
+        const parent = item.querySelector('[data-nav-parent]');
+        item.addEventListener('mouseenter', () => {
+          if (!canHover()) return;
+          clearTimeout(timer);
+          closeNavItems(item);
+          setNavItem(item, true);
+        });
+        item.addEventListener('mouseleave', () => {
+          if (!canHover()) return;
+          timer = setTimeout(() => setNavItem(item, false), 140);
+        });
+        // キーボードで入ったときだけ開く（クリックやタップのフォーカスでは開かない）
+        item.addEventListener('focusin', (e) => {
+          if (!navSkipFocusOpen && e.target.matches(':focus-visible')) { closeNavItems(item); setNavItem(item, true); }
+        });
+        item.addEventListener('focusout', (e) => {
+          if (!item.contains(e.relatedTarget)) setNavItem(item, false);
+        });
+        item.addEventListener('click', (e) => {
+          // タッチ画面：1回目のタップはサブメニューを開くだけ。2回目で親の項目へ飛ぶ
+          if (!canHover() && e.target.closest('[data-nav-parent]') === parent && !item.classList.contains('is-open')) {
+            e.preventDefault();
+            e.stopPropagation();
+            closeNavItems(item);
+            setNavItem(item, true);
+            return;
+          }
+          // 飛んだあとはサブメニューを閉じる（マウスが乗ったままでも閉じる）
+          if (e.target.closest('[data-scroll-to]')) {
+            clearTimeout(timer);
+            setNavItem(item, false);
+            if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+          }
+        });
+      });
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('[data-nav-item]')) closeNavItems(null);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        const open = navItems.find((it) => it.classList.contains('is-open'));
+        if (!open) return;
+        const hadFocus = open.contains(document.activeElement);
+        setNavItem(open, false);
+        if (hadFocus) {
+          navSkipFocusOpen = true;
+          open.querySelector('[data-nav-parent]').focus();
+          navSkipFocusOpen = false;
+        }
+      });
+
+      // スマホのメニュー：▾でサブメニューを開閉する
+      document.querySelectorAll('.mobile-sub-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.getAttribute('aria-controls'));
+          const open = btn.getAttribute('aria-expanded') !== 'true';
+          btn.setAttribute('aria-expanded', String(open));
+          if (target) target.classList.toggle('hidden', !open);
+        });
+      });
+
       // Site BGM Controller (Hummable Circus Waltz, gentle fade in/out)
       const bgmAudio = document.getElementById('site-bgm');
       const bgmBtn = document.getElementById('bgm-toggle-btn');
@@ -2358,7 +2506,22 @@
       }, document.readyState === 'complete' ? 150 : 600);
     }
 
+    // ヘッダーのサブメニュー：AREASの中身は AREAS から作る
+    function renderNavSubmenus() {
+      const desk = document.getElementById('nav-sub-areas');
+      const mob = document.getElementById('mobile-sub-areas');
+      if (desk) {
+        desk.innerHTML = AREAS.map((a) => `<button type="button" class="nav-sub-btn" data-scroll-to="${a.id}"><span class="nav-sub-no font-mono-tech">${a.shortNo}</span><span>${a.shortLabel}</span></button>`).join('');
+      }
+      if (mob) {
+        mob.innerHTML = AREAS.map((a) => `<button type="button" class="mobile-sub-btn" data-scroll-to="${a.id}"><span class="font-mono-tech text-[11px] tracking-[0.18em] text-[#F5A638]">${a.shortNo}</span><span>${a.shortLabel}</span></button>`).join('');
+      }
+    }
+
     function syncActiveUI() {
+      document.querySelectorAll('.nav-sub-btn, .mobile-sub-btn').forEach((btn) => {
+        btn.classList.toggle('is-current', btn.getAttribute('data-scroll-to') === state.activeRail);
+      });
       // Header nav (Desktop & Mobile)
       document.querySelectorAll('.nav-btn').forEach((btn) => {
         const isActive = btn.getAttribute('data-nav') === state.activeNav;
@@ -2824,6 +2987,7 @@ ${ocLine}${memoLine}
         topLink: 'updates',
         items: [
           { text: 'Gemini用スタイルに、イラスト調の共有スタイルを追加しました。作例も2点あります。', link: 'gemini-style' },
+          { text: 'ヘッダーのAREASとPROMPTに、サブメニューを追加しました。各エリアやGemini用スタイルへ、そのまま飛べます。' },
           { text: '各エリアのプロンプトから「人物なし」の指定を外しました。自分のキャラクターを入れるときに、指定がぶつからないようになります。', link: 'area-01' },
         ],
       },
@@ -2906,6 +3070,7 @@ ${ocLine}${memoLine}
       renderAreaBackgrounds();
       renderAreas();
       renderSiteUpdate(); // エリアのセクションが出来てから（エリアへのリンクを張るため）
+      renderNavSubmenus();
       renderAreaDownloads();
       const venueItems = [
         { src: 'images/top_circus_bg.jpg', title: '夜のサーカス全景', code: 'TOP', filename: 'cirque_top_background.jpg' },
