@@ -1174,22 +1174,8 @@
 
             <div class="mt-8">
               <h4 class="text-sm text-[#F4EFE6] mb-1">作例</h4>
-              <p class="text-[11px] text-[#9BA6B8] mb-4">共有スタイルで生成した例です。</p>
-              <div class="grid grid-cols-1 md:grid-cols-[3fr_8fr] gap-4 items-start">
-                <figure class="m-0 min-w-0 w-2/3 mx-auto md:w-full">
-                  <button type="button" data-open-style-sample="4" aria-label="生成例（団長）を拡大表示" class="block w-full overflow-hidden border border-transparent hover:border-[#F5A638] transition-colors focus:outline-none">
-                    <img src="images/style_sample_illust_ringmaster.webp" width="1200" height="1600" alt="スポットライトの中で両手を広げる、頭のない団長の操り人形" loading="lazy" decoding="async" class="block w-full h-auto" />
-                  </button>
-                  <figcaption class="text-[11px] text-[#9BA6B8] mt-2">生成例（団長）</figcaption>
-                </figure>
-                <figure class="m-0 min-w-0">
-                  <button type="button" data-open-style-sample="5" aria-label="生成例（背景）を拡大表示" class="block w-full overflow-hidden border border-transparent hover:border-[#F5A638] transition-colors focus:outline-none">
-                    <img src="images/style_sample_illust_caravan.webp" width="1600" height="900" alt="星空の下、旗飾りと電飾に囲まれた赤と青緑の幌の古い木造キャラバン" loading="lazy" decoding="async" class="block w-full h-auto" />
-                  </button>
-                  <figcaption class="text-[11px] text-[#9BA6B8] mt-2">生成例（背景）</figcaption>
-                </figure>
-              </div>
-              <h5 class="text-xs text-[#F4EFE6] mt-8 mb-2">2Dフラットイラストのキャラクター</h5>
+              <p class="text-[11px] text-[#9BA6B8] mb-4">1枚目が元の画像、2枚目が共有スタイルで生成した例です。</p>
+              <h5 class="text-xs text-[#F4EFE6] mb-2">2Dフラットイラストのキャラクター</h5>
               <div class="grid grid-cols-1 md:grid-cols-[3fr_8fr] gap-4 items-start">
                 <figure class="m-0 min-w-0 w-2/3 mx-auto md:w-full">
                   <button type="button" data-open-style-sample="2" aria-label="元の画像（2D）を拡大表示" class="block w-full overflow-hidden border border-transparent hover:border-[#F5A638] transition-colors focus:outline-none">
@@ -1198,7 +1184,7 @@
                   <figcaption class="text-[11px] text-[#9BA6B8] mt-2">元の画像（2D）</figcaption>
                 </figure>
                 <figure class="m-0 min-w-0">
-                  <button type="button" data-open-style-sample="6" aria-label="生成例（2D・イラスト調）を拡大表示" class="block w-full overflow-hidden border border-transparent hover:border-[#F5A638] transition-colors focus:outline-none">
+                  <button type="button" data-open-style-sample="4" aria-label="生成例（2D・イラスト調）を拡大表示" class="block w-full overflow-hidden border border-transparent hover:border-[#F5A638] transition-colors focus:outline-none">
                     <img src="images/style_sample_illust_character.webp" width="1600" height="900" alt="イラスト調で、団長たちの人形と並んでサーカスの広場に立つ巻き角の子" loading="lazy" decoding="async" class="block w-full h-auto" />
                   </button>
                   <figcaption class="text-[11px] text-[#9BA6B8] mt-2">生成例（2D・イラスト調）</figcaption>
@@ -3001,7 +2987,7 @@ ${ocLine}${memoLine}
         top: 'Gemini用スタイルにイラスト調を追加しました。',
         topLink: 'gemini-style-illust',
         items: [
-          { text: 'Gemini用スタイルに、イラスト調の共有スタイルを追加しました。作例も3点あります。', link: 'gemini-style-illust' },
+          { text: 'Gemini用スタイルに、イラスト調の共有スタイルを追加しました。作例も載せています。', link: 'gemini-style-illust' },
           { text: 'ヘッダーのAREASとPROMPTに、サブメニューを追加しました。各エリアやGemini用スタイルへ、そのまま飛べます。' },
           { text: '各エリアのプロンプトから「人物なし」の指定を外しました。自分のキャラクターを入れるときに、指定がぶつからないようになります。', link: 'area-01' },
         ],
@@ -3293,8 +3279,6 @@ ${ocLine}${memoLine}
         { src: 'images/style_sample_wolf_result.jpg', title: '共有スタイルの生成例', code: 'STYLE SAMPLE', filename: 'cirque_style_sample_result.jpg' },
         { src: 'images/style_sample_2d_source.jpg', title: '元の画像（2D）', code: 'STYLE SAMPLE', filename: 'cirque_style_sample_2d_source.jpg' },
         { src: 'images/style_sample_2d_result.jpg', title: '共有スタイルの生成例（2D）', code: 'STYLE SAMPLE', filename: 'cirque_style_sample_2d_result.jpg' },
-        { src: 'images/style_sample_illust_ringmaster.jpg', title: 'イラスト調スタイルの生成例（団長）', code: 'STYLE SAMPLE', filename: 'cirque_style_sample_illust_ringmaster.jpg' },
-        { src: 'images/style_sample_illust_caravan.jpg', title: 'イラスト調スタイルの生成例（背景）', code: 'STYLE SAMPLE', filename: 'cirque_style_sample_illust_caravan.jpg' },
         { src: 'images/style_sample_illust_character.jpg', title: 'イラスト調スタイルの生成例（2D）', code: 'STYLE SAMPLE', filename: 'cirque_style_sample_illust_character.jpg' },
       ];
       document.querySelectorAll('[data-open-style-sample]').forEach((btn) => {
