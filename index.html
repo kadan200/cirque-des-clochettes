@@ -943,6 +943,15 @@
               </button>
             </div>
 
+            <div class="mb-3">
+              <span class="block text-[11px] font-mono-tech tracking-widest text-[#8F9BB0] uppercase mb-1.5">表現スタイル</span>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" data-art-style="photo" class="art-style-btn px-2 py-2 text-[11px] font-mono-tech bg-[#F5A638]/20 border border-[#F5A638] text-[#F4EFE6] transition-colors">舞台写真調</button>
+                <button type="button" data-art-style="illust" class="art-style-btn px-2 py-2 text-[11px] font-mono-tech bg-[#0B1422] border border-[#2A4369] text-[#9BA6B8] hover:border-[#F5A638]/60 transition-colors">イラスト調</button>
+              </div>
+              <p class="text-[11px] text-[#8F9BB0] mt-1.5">Gemini用スタイルの種類に合わせて選べます。</p>
+            </div>
+
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
               <div>
                 <label for="muse-area-select" class="block text-[11px] font-mono-tech tracking-widest text-[#8F9BB0] uppercase mb-1.5">エリア選択</label>
@@ -1804,6 +1813,7 @@
       customPose: '',
       ocCount: 'solo',
       mood: 'standard',
+      artStyle: 'photo',
       xMode: 'participant',
       ocName: '',
       memo: '',
@@ -2607,6 +2617,14 @@
           : 'prompt-mode-btn px-3 py-2 text-xs font-mono-tech bg-[#0B1422] border border-[#2A4369] text-[#9BA6B8] hover:border-[#F5A638]/60 transition-colors';
       });
 
+      document.querySelectorAll('.art-style-btn').forEach((b) => {
+        const active = b.getAttribute('data-art-style') === state.artStyle;
+        b.setAttribute('aria-pressed', String(active));
+        b.className = active
+          ? 'art-style-btn px-2 py-2 text-[11px] font-mono-tech bg-[#F5A638]/20 border border-[#F5A638] text-[#F4EFE6] transition-colors'
+          : 'art-style-btn px-2 py-2 text-[11px] font-mono-tech bg-[#0B1422] border border-[#2A4369] text-[#9BA6B8] hover:border-[#F5A638]/60 transition-colors';
+      });
+
       document.querySelectorAll('.oc-count-btn').forEach((b) => {
         const active = b.getAttribute('data-oc-count') === state.ocCount;
         b.setAttribute('aria-pressed', String(active));
@@ -2661,14 +2679,22 @@
       const view = getSelectedViewAsset(area);
       const poseText = state.customPose.trim() || state.selectedPose;
 
-      let moodClause = '背景の暖かい琥珀色の灯りと夜の青みのある光に合わせて、キャラクターの足元や体にも自然な影と照り返しをなじませてください。';
+      const isIllust = state.artStyle === 'illust';
+      let moodClause = isIllust
+        ? '背景の暖かい琥珀色の灯りと夜の青みに合わせて、キャラクターにも同じ色合いの陰影とハイライトをなじませ、背景と同じイラストのタッチで描いてください。'
+        : '背景の暖かい琥珀色の灯りと夜の青みのある光に合わせて、キャラクターの足元や体にも自然な影と照り返しをなじませてください。';
       let bgMoodExtra = '';
       if (state.mood === 'paper') {
         moodClause += '全体にごく控えめなマットな紙の質感と、ツヤを抑えた柔らかな発色を調和させてください。';
         bgMoodExtra = '全体にごく控えめなマットな紙の質感と、ツヤを抑えた柔らかな発色で仕上げてください。';
       } else if (state.mood === 'craft') {
-        moodClause += '背景の厚紙・ウールフェルト・古材・真鍮の鈴といった手仕事ミニチュアの質感や被写界深度に、キャラクターの陰影を自然になじませてください。';
-        bgMoodExtra = '厚紙・ウールフェルト・古材・真鍮の鈴といった手仕事ミニチュアの質感と奥行きのある被写界深度を強調してください。';
+        if (isIllust) {
+          moodClause += '背景の厚紙・ウールフェルト・古材・真鍮の鈴といった手仕事の素材感を、キャラクターの塗りにも同じタッチで取り入れてください。';
+          bgMoodExtra = '厚紙・ウールフェルト・古材・真鍮の鈴といった手仕事の素材感を、イラストの塗りとテクスチャで強調してください。';
+        } else {
+          moodClause += '背景の厚紙・ウールフェルト・古材・真鍮の鈴といった手仕事ミニチュアの質感や被写界深度に、キャラクターの陰影を自然になじませてください。';
+          bgMoodExtra = '厚紙・ウールフェルト・古材・真鍮の鈴といった手仕事ミニチュアの質感と奥行きのある被写界深度を強調してください。';
+        }
       }
 
       let prompt = '';
@@ -2677,10 +2703,16 @@
         const charClause = state.ocCount === 'pair'
           ? '2枚目のキャラクターたち（2人）を自然に並べて配置してください。2人は'
           : '2枚目のキャラクターを自然に配置してください。キャラクターは';
-        prompt = `1枚目の背景画像（サーカスの「${area.title}${viewSuffix}」）の中に、${charClause}${poseText}様子です。${moodClause}背景の建物や小物の配置・質感は1枚目のまま維持してください。`;
+        const keepClause = isIllust
+          ? '全体を2Dフラットなイラスト調に統一し、背景の建物や小物の配置・形は1枚目のまま維持してください。'
+          : '背景の建物や小物の配置・質感は1枚目のまま維持してください。';
+        prompt = `1枚目の背景画像（サーカスの「${area.title}${viewSuffix}」）の中に、${charClause}${poseText}様子です。${moodClause}${keepClause}`;
       } else {
-        const baseArtDirection = '【アートディレクション基盤】手仕事と不完全性のある夜間ミニチュア舞台セット写真調（古材・厚紙・太い手縫いステッチのウールフェルト・マットな紙細工・木製糸巻き・真鍮の小さな鈴・ベルベットリボン）。冷たいプルシアンブルーの夜空と濃い琥珀色のランタン光による光温度対比、深紅・青緑・深緑・山吹色を基調とした落ち着いた手仕事発色。歯車は描かない。';
-        const bgDesc = getViewBgDescriptionJa(area, view.label);
+        const baseArtDirection = isIllust
+          ? '【アートディレクション基盤】手仕事の夜のサーカスを、2Dフラットなイラスト調で描く（べた塗り中心で、控えめな紙の質感。古材・太い手縫いステッチのウールフェルト・紙細工・木製糸巻き・真鍮の小さな鈴・ベルベットリボンを、平面的な形と素材感のある塗りで表現）。冷たいプルシアンブルーの夜空と濃い琥珀色のランタン光による色温度の対比、深紅・青緑・深緑・山吹色を基調とした落ち着いた発色。歯車は描かない。'
+          : '【アートディレクション基盤】手仕事と不完全性のある夜間ミニチュア舞台セット写真調（古材・厚紙・太い手縫いステッチのウールフェルト・マットな紙細工・木製糸巻き・真鍮の小さな鈴・ベルベットリボン）。冷たいプルシアンブルーの夜空と濃い琥珀色のランタン光による光温度対比、深紅・青緑・深緑・山吹色を基調とした落ち着いた手仕事発色。歯車は描かない。';
+        let bgDesc = getViewBgDescriptionJa(area, view.label);
+        if (isIllust) bgDesc = bgDesc.replace('手仕事と紙細工の夜間ステージ写真調、', '');
         if (state.ocCount === 'none') {
           const extraLine = bgMoodExtra ? `\n${bgMoodExtra}` : '';
           prompt = `${baseArtDirection}\n\n【情景】${bgDesc}人物なし。${extraLine}`;
@@ -2988,6 +3020,7 @@ ${ocLine}${memoLine}
         topLink: 'gemini-style-illust',
         items: [
           { text: 'Gemini用スタイルに、イラスト調の共有スタイルを追加しました。作例も載せています。', link: 'gemini-style-illust' },
+          { text: 'プロンプトメーカーに「表現スタイル」の切り替え（舞台写真調／イラスト調）を追加しました。Gemini用スタイルに合わせて選べます。', link: 'muse-builder' },
           { text: 'ヘッダーのAREASとPROMPTに、サブメニューを追加しました。各エリアやGemini用スタイルへ、そのまま飛べます。' },
           { text: '各エリアのプロンプトから「人物なし」の指定を外しました。自分のキャラクターを入れるときに、指定がぶつからないようになります。', link: 'area-01' },
         ],
@@ -3241,6 +3274,13 @@ ${ocLine}${memoLine}
       document.getElementById('muse-pose-select').addEventListener('change', (e) => {
         state.selectedPose = e.target.value;
         updateMusePrompt();
+      });
+
+      document.querySelectorAll('.art-style-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.artStyle = btn.getAttribute('data-art-style');
+          updateMusePrompt();
+        });
       });
 
       document.getElementById('muse-mood-select').addEventListener('change', (e) => {
