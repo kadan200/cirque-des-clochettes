@@ -2837,6 +2837,7 @@ ${ocLine}${memoLine}
       const nextBtn = document.getElementById('lightbox-next');
 
       codeEl.textContent = item.code || '';
+      codeEl.style.textTransform = item.noDownload ? 'none' : ''; // アカウント名は大文字にしない
       titleEl.textContent = item.title || '';
 
       content.innerHTML = `
@@ -2864,14 +2865,15 @@ ${ocLine}${memoLine}
     // ============================================================
     // みんなの散策記録（トップ直下のカルーセル）
     // 許可をもらった作品を、下のカッコの中に1件ずつ足してください。
-    //   { img: 'images/stroll/noel.webp', user: '@ユーザー名', note: 'ノエル', url: 'https://x.com/ユーザー名/status/1234567890123456789' },
+    //   { img: 'images/stroll/noel.webp', user: 'お名前さん（@ユーザー名）', note: 'ノエル', url: 'https://x.com/ユーザー名/status/1234567890123456789' },
     //   img  : images/stroll/ に置いた画像（WebP推奨・長辺1200px前後）
-    //   user : 表示する名前（@から）
+    //   user : 表示する名前（例: のまさん（@dngr_acorn））
     //   note : 一言（キャラクター名など。なくてもOK）
     //   url  : 元のXの投稿のURL（なくてもOK）
     // 1件でも入ると、空の表示が消えてカルーセルが出ます。
     // ============================================================
     const STROLL_POSTS = [
+      { img: 'images/stroll/dngr_acorn-01.webp', user: 'のまさん（@dngr_acorn）', note: 'ゴースト（仮）— チケット売場にて', url: 'https://x.com/dngr_acorn/status/2136150226838999142' },
       // 開始前の賑やかし（作例）。本物の記録が集まったら、この4件は消してください。
       { img: 'images/stroll/sample-01.webp', user: '作例', note: 'チケット売場にて' },
       { img: 'images/stroll/sample-02.webp', user: '作例', note: '回転木馬のそばで' },
@@ -3054,6 +3056,7 @@ ${ocLine}${memoLine}
         top: 'Gemini用スタイルにイラスト調を追加しました。',
         topLink: 'gemini-style-illust',
         items: [
+          { text: '「みんなの散策記録」に、参加作品の掲載を始めました。', link: 'stroll-log' },
           { text: 'Gemini用スタイルに、イラスト調の共有スタイルを追加しました。作例も載せています。', link: 'gemini-style-illust' },
           { text: 'プロンプトメーカーに「表現スタイル」の切り替え（舞台写真調／イラスト調）を追加しました。Gemini用スタイルに合わせて選べます。', link: 'muse-builder' },
           { text: 'プロンプトメーカーのポーズが、選んだエリアと外観・内観に合わせて変わるようになりました。', link: 'muse-builder' },
