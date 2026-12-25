@@ -3007,23 +3007,30 @@ ${ocLine}${memoLine}
         nextBtn.disabled = i === items.length - 1;
       }
 
+      // ボタンで移動している間の行き先。着くまでは、途中の位置で名前を書き換えない
+      let target = null;
+      let idleTimer = 0;
+
       function goTo(i, instant) {
         const k = Math.max(0, Math.min(items.length - 1, i));
         const c = cards[k];
+        target = k;
         track.scrollTo({
           left: c.offsetLeft - (track.clientWidth - c.offsetWidth) / 2,
           behavior: instant || reduceMotion.matches ? 'auto' : 'smooth',
         });
         setActive(k);
+        watchIdle();
       }
 
       // スクロール（スワイプ）に合わせて、いちばん中央に近いカードを選ぶ
       let ticking = false;
-      track.addEventListener('scroll', () => {
+      function syncToCenter() {
         if (ticking) return;
         ticking = true;
         requestAnimationFrame(() => {
           ticking = false;
+          if (target !== null) return;
           const center = track.scrollLeft + track.clientWidth / 2;
           let best = 0;
           let bestDist = Infinity;
@@ -3033,7 +3040,17 @@ ${ocLine}${memoLine}
           });
           if (best !== active) setActive(best);
         });
-      }, { passive: true });
+      }
+      // 動きが止まったら、ボタンでの移動は終わり。実際の位置に合わせ直す
+      function watchIdle() {
+        clearTimeout(idleTimer);
+        idleTimer = setTimeout(() => { target = null; syncToCenter(); }, 200);
+      }
+      track.addEventListener('scroll', () => { syncToCenter(); watchIdle(); }, { passive: true });
+      // 移動の途中で指やホイールで触られたら、すぐにその動きに従う
+      ['touchstart', 'pointerdown', 'wheel'].forEach((type) => {
+        track.addEventListener(type, () => { target = null; }, { passive: true });
+      });
 
       prevBtn.addEventListener('click', () => goTo(active - 1));
       nextBtn.addEventListener('click', () => goTo(active + 1));
