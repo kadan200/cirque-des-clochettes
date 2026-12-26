@@ -2872,8 +2872,6 @@ ${ocLine}${memoLine}
       { img: 'images/stroll/g_eskeles-01.webp', w: 898, h: 1200, user: 'Annaさん（@G_Eskeles）', url: 'https://x.com/g_eskeles/status/2136094406050476097' },
       { img: 'images/stroll/g_eskeles-02.webp', w: 800, h: 1200, user: 'Annaさん（@G_Eskeles）', url: 'https://x.com/g_eskeles/status/2136095321101062533' },
       { img: 'images/stroll/dngr_acorn-01.webp', w: 1200, h: 675, user: 'のまさん（@dngr_acorn）', url: 'https://x.com/dngr_acorn/status/2136150226838999142' },
-      // 開始前の賑やかし（作例）。本物の記録が集まったら、この1件は消してください。
-      { img: 'images/stroll/sample-04.webp', w: 1200, h: 675, user: '作例', note: '主天幕のステージにて' },
     ];
 
     function renderStrollLog() {
@@ -2913,16 +2911,24 @@ ${ocLine}${memoLine}
         link: it.url,
         noDownload: true,
       }));
-      let active = 0;
+      // 端で途切れないように、同じ並びを前後に1組ずつ複製し、ふだんは真ん中の組を見せる。
+      // 動きが止まったら、見た目を変えずに真ん中の組へ戻す（2件以下のときは複製しない）
+      const n = items.length;
+      const loop = n >= 3;
+      const base = loop ? n : 0;
+      let active = 0;   // 何番目の作品か（0〜n-1）
+      let pos = base;   // 複製も含めた並びの中での位置
 
       // 枠を作品の形（横÷縦）に合わせる
-      const setRatio = (card, i, ratio) => {
-        card.style.setProperty('--r', ratio);
+      const setRatio = (i, ratio) => {
+        cards.forEach((c, k) => { if (k % n === i) c.style.setProperty('--r', ratio); });
         if (i === 0) track.style.setProperty('--r-first', ratio);
         if (i === items.length - 1) track.style.setProperty('--r-last', ratio);
       };
 
-      const cards = items.map((it, i) => {
+      const cards = (loop ? [...items, ...items, ...items] : items).map((it, p) => {
+        const i = p % n;
+        const isCopy = p < base || p >= base + n;
         const card = document.createElement('button');
         card.type = 'button';
         card.className = 'stroll-card';
@@ -2933,21 +2939,23 @@ ${ocLine}${memoLine}
         fg.dataset.src = it.img;
         fg.decoding = 'async';
         card.append(fg);
-        if (it.ratio) {
-          setRatio(card, i, it.ratio);
-        } else {
+        if (isCopy) {
+          card.tabIndex = -1;
+          card.setAttribute('aria-hidden', 'true');
+        } else if (!it.ratio) {
           fg.addEventListener('load', () => {
-            setRatio(card, i, fg.naturalWidth / fg.naturalHeight);
-            goTo(active, true);
+            setRatio(i, fg.naturalWidth / fg.naturalHeight);
+            goTo(base + active, true);
           }, { once: true });
         }
         card.addEventListener('click', () => {
-          if (i === active) openLightbox(lbItems, i);
-          else goTo(i);
+          if (p === pos) openLightbox(lbItems, i);
+          else goTo(p);
         });
         track.appendChild(card);
         return card;
       });
+      items.forEach((it, i) => { if (it.ratio) setRatio(i, it.ratio); });
 
       // 10枚までは丸いドット、それより多いときは「3 / 12」の数字
       const useDots = items.length <= 10;
@@ -2958,7 +2966,7 @@ ${ocLine}${memoLine}
             d.className = 'stroll-dot';
             d.setAttribute('aria-label', `${i + 1}枚目を表示`);
             d.innerHTML = '<span></span>';
-            d.addEventListener('click', () => goTo(i));
+            d.addEventListener('click', () => { recenter(); goTo(base + i); });
             dotsEl.appendChild(d);
             return d;
           })
@@ -2969,11 +2977,14 @@ ${ocLine}${memoLine}
         dotsEl.appendChild(counterEl);
       }
 
-      function setActive(i) {
+      function setActive(k0) {
+        const i = k0 % n;
+        pos = k0;
         active = i;
         cards.forEach((c, k) => {
-          c.classList.toggle('is-active', k === i);
-          if (k === i) c.setAttribute('aria-current', 'true');
+          // 複製にも同じ見た目を付けておく（真ん中の組へ戻すときに、ちらつかせないため）
+          c.classList.toggle('is-active', k % n === i);
+          if (k === base + i) c.setAttribute('aria-current', 'true');
           else c.removeAttribute('aria-current');
         });
         dots.forEach((d, k) => d.setAttribute('aria-current', k === i ? 'true' : 'false'));
@@ -2988,16 +2999,37 @@ ${ocLine}${memoLine}
         } else {
           linkEl.hidden = true;
         }
-        prevBtn.disabled = i === 0;
-        nextBtn.disabled = i === items.length - 1;
+        prevBtn.disabled = nextBtn.disabled = n < 2;
       }
 
       // ボタンで移動している間の行き先。着くまでは、途中の位置で名前を書き換えない
       let target = null;
       let idleTimer = 0;
 
+      let touching = false;
+
+      // 複製の組にいたら、同じ作品のまま真ん中の組へずらす
+      function recenter() {
+        if (!loop || (pos >= base && pos < base + n)) return;
+        const dir = pos < base ? 1 : -1;
+        const setWidth = cards[n].offsetLeft - cards[0].offsetLeft;
+        const focusedCopy = cards.includes(document.activeElement);
+        track.style.scrollSnapType = 'none'; // 移動の途中でずらしても、吸い付いて跳ねないように
+        track.scrollLeft += dir * setWidth;
+        pos += dir * n;
+        if (target !== null) target += dir * n;
+        if (focusedCopy) cards[pos].focus({ preventScroll: true });
+      }
+
+      // PREV / NEXT。最後の次は最初へ、最初の前は最後へ
+      function step(delta) {
+        if (n < 2) return;
+        if (loop) { recenter(); goTo(pos + delta); }
+        else goTo((pos + delta + n) % n);
+      }
+
       function goTo(i, instant) {
-        const k = Math.max(0, Math.min(items.length - 1, i));
+        const k = Math.max(0, Math.min(cards.length - 1, i));
         const c = cards[k];
         target = k;
         track.scrollTo({
@@ -3023,29 +3055,39 @@ ${ocLine}${memoLine}
             const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - center);
             if (d < bestDist) { bestDist = d; best = k; }
           });
-          if (best !== active) setActive(best);
+          if (best !== pos) setActive(best);
         });
       }
       // 動きが止まったら、ボタンでの移動は終わり。実際の位置に合わせ直す
       function watchIdle() {
         clearTimeout(idleTimer);
-        idleTimer = setTimeout(() => { target = null; syncToCenter(); }, 200);
+        idleTimer = setTimeout(() => {
+          if (touching) return; // 指で触れている間は動かさない
+          target = null;
+          recenter();
+          track.style.scrollSnapType = '';
+          syncToCenter();
+        }, 200);
       }
       track.addEventListener('scroll', () => { syncToCenter(); watchIdle(); }, { passive: true });
       // 移動の途中で指やホイールで触られたら、すぐにその動きに従う
       ['touchstart', 'pointerdown', 'wheel'].forEach((type) => {
-        track.addEventListener(type, () => { target = null; }, { passive: true });
+        track.addEventListener(type, () => { target = null; track.style.scrollSnapType = ''; }, { passive: true });
+      });
+      track.addEventListener('touchstart', () => { touching = true; }, { passive: true });
+      ['touchend', 'touchcancel'].forEach((type) => {
+        track.addEventListener(type, (e) => { touching = e.touches.length > 0; watchIdle(); }, { passive: true });
       });
 
-      prevBtn.addEventListener('click', () => goTo(active - 1));
-      nextBtn.addEventListener('click', () => goTo(active + 1));
+      prevBtn.addEventListener('click', () => step(-1));
+      nextBtn.addEventListener('click', () => step(1));
       wrap.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(active - 1); }
-        else if (e.key === 'ArrowRight') { e.preventDefault(); goTo(active + 1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
       });
-      window.addEventListener('resize', () => goTo(active, true));
+      window.addEventListener('resize', () => goTo(base + active, true));
 
-      setActive(0);
+      goTo(base, true);
 
       // 画像は、記録欄が見えてくるまで読み込まない（TOPの初回表示を軽くするため）
       const loadStrollImages = () => {
