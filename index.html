@@ -2868,6 +2868,7 @@ ${ocLine}${memoLine}
     // ============================================================
     const STROLL_POSTS = [
       { img: 'images/stroll/nezusq-01.webp', w: 1200, h: 675, user: 'ねずさん（@Nezusq）', url: 'https://x.com/nezusq/status/2136668487246573773' },
+      { img: 'images/stroll/coco_nerusp-01.webp', w: 1088, h: 612, user: 'coco neruさん（@coco_nerusp）', url: 'https://x.com/coco_nerusp/status/2138556771270807893' },
       { img: 'images/stroll/masukarasulove-01.webp', w: 1200, h: 675, user: 'さつきさん（@masukarasulove）', url: 'https://x.com/masukarasulove/status/2138112589791994245' },
       { img: 'images/stroll/masukarasulove-02.webp', w: 1200, h: 675, user: 'さつきさん（@masukarasulove）', url: 'https://x.com/masukarasulove/status/2138112589791994245' },
       { img: 'images/stroll/g_eskeles-04.webp', w: 1200, h: 673, user: 'Annaさん（@G_Eskeles）', url: 'https://x.com/g_eskeles/status/2137803798857023926' },
@@ -2960,8 +2961,8 @@ ${ocLine}${memoLine}
       });
       items.forEach((it, i) => { if (it.ratio) setRatio(i, it.ratio); });
 
-      // 10枚までは丸いドット、それより多いときは「3 / 12」の数字
-      const useDots = items.length <= 10;
+      // 8枚までは丸いドット、それより多いときは「3 / 9」の数字
+      const useDots = items.length <= 8;
       const dots = useDots
         ? items.map((_, i) => {
             const d = document.createElement('button');
